@@ -18,8 +18,10 @@ out = [
     '  <title id="tm-title">Datenflussdiagramm: Konto und Login in der fertigen App</title>',
     '  <desc id="tm-desc">Julia meldet sich im Browser beim Konto-Dienst an und bekommt ein Token. Mit dem Token ändert sie '
     'ihre Reservierung beim Reservierungs-Dienst. Beide Dienste nutzen eine Datenbank und einen Cache. Den Link zum '
-    'Zurücksetzen des Passworts verschickt der Konto-Dienst über einen fremden E-Mail-Dienst in Julias Postfach. '
-    'Vier Trust Boundaries: Julias Gerät, unser Server, Drittanbieter, Mail-Anbieter. Gelbe Marken T1 bis T11 zeigen, wo eine Bedrohung ansetzt.</desc>',
+    'Zurücksetzen des Passworts verschickt der Konto-Dienst, den Link zu ihrer Reservierung der Reservierungs-Dienst, '
+    'jeder mit eigenem API-Schlüssel über einen fremden E-Mail-Dienst in Julias Postfach. '
+    'Die Hotline kann für Anrufer im Support-Tool am Konto arbeiten. Fünf Trust Boundaries: Julias Gerät, unser Server, '
+    'Drittanbieter, Mail-Anbieter, Hotline. Gelbe Marken T1 bis T16 zeigen, wo eine Bedrohung ansetzt.</desc>',
     f"""  <style>
     text {{ font-family: {FONT}; fill: {INK}; }}
     .name {{ font-size: 15px; font-weight: 700; }}
@@ -115,48 +117,61 @@ boundary(24, 14, 392, 104, "Julias Gerät", 36, 34)
 boundary(484, 14, 172, 104, "Mail-Anbieter", 496, 34)
 boundary(24, 254, 436, 356, "Unser Server", 448, 598, "end")
 boundary(484, 254, 172, 164, "Drittanbieter", 644, 406, "end")
+boundary(484, 436, 172, 152, "Hotline", 496, 456)
 out.append(f'  <text class="note" x="36" y="240" font-style="italic">Internet</text>')
 
 # flows
 flow([(130, 106), (130, RES[1] - R)])                                              # 2
 flow([(350, 106), (350, KONTO[1] - R)])                                            # 1, 3
-flow([(KONTO[0] + R, KONTO[1]), (498, KONTO[1])])                                  # 8
+flow([(KONTO[0] + R, KONTO[1]), (498, KONTO[1])])                                  # 8 (Konto-Dienst)
+flow([(RES[0] + 30, RES[1] - chord(R, 30)), (RES[0] + 30, 264), (470, 264), (470, 318), (498, 318)])  # 8 (Reservierungs-Dienst)
 flow([(MAILX, 306), (MAILX, 106)])                                                 # 9
 flow([(498, 76), (402, 76)])                                                       # 10
 flow([(RES[0] - 20, RES[1] + chord(R, 20)), (RES[0] - 20, 480)])                   # 6
 flow([(KONTO[0] + 20, KONTO[1] + chord(R, 20)), (KONTO[0] + 20, 476)])             # 4
 flow([(KONTO[0] - 30, KONTO[1] + chord(R, 30)), (KONTO[0] - 30, 436), (195, 436), (195, 480)])  # 5
 flow([(RES[0] - R, RES[1]), (36, RES[1]), (36, 572), (330, 572), (330, 542)])      # 7
+flow([(498, 498), (446, 498), (446, KONTO[1] + 30), (KONTO[0] + chord(R, 30), KONTO[1] + 30)])  # 11
 
 # flow labels
 label(146, 150, "2", "Reservieren, ändern")
-line(146, 170, "HTTPS · mit Token")
-label(366, 150, "1", "Anmelden, Konto anlegen")
+line(146, 170, "HTTPS · mit Token,")
+line(146, 190, "ohne Konto: Mail-Link")
+label(366, 150, "1", "Anmelden, Konto anlegen, ändern")
 line(366, 170, "HTTPS · zurück kommt ein Token")
 label(366, 198, "3", "Passwort zurücksetzen")
 line(366, 218, "HTTPS · Link aus der Mail")
 label(431, 314, "8", "Mail", "middle")
 line(431, 329, "mit Link", "middle")
+label(200, 288, "8", "Mail")
+line(200, 303, "mit Link")
 label(582, 214, "9", "Mail")
 label(450, 68, "10", "Link", "middle")
 label(382, 458, "4", "Konten")
-label(205, 428, "5", "Zähler, Sperrliste")
-label(122, 462, "6", "gesperrt?")
+label(205, 454, "5", "Zähler, Sperrliste,")
+line(205, 470, "Startmarker")
+label(122, 446, "6", "gesperrt?")
+line(122, 462, "Marker da?")
 label(186, 564, "7", "Reservierungen", "middle")
+label(570, 552, "11", "Konto ändern", "middle")
+line(570, 570, "HTTPS · Support-Login", "middle")
 
 # elements
 actor(40, 46, 362, 60, "Julia", "im Browser")
 actor(498, 46, 144, 60, "Julias Postfach", "bei ihrem Anbieter")
 actor(498, 306, 144, 60, "E-Mail-Dienst", "verschickt für uns")
+actor(498, 468, 144, 60, "Hotline", "Support-Tool")
 process(*RES, R, ["Reservie-", "rungs-Dienst"])
 process(*KONTO, R, ["Konto-", "Dienst"], cls="main")
 store(130, 476, "Cache", "Zähler · Sperrliste", w=160)
 store(350, 476, "Datenbank", "Konten · Reservierungen")
 
 # threat marks: where each threat hits
-chip(306, 136, "T1"); chip(306, 160, "T3"); chip(306, 184, "T2"); chip(306, 208, "T6")
-chip(86, 136, "T7"); chip(86, 160, "T8")
-chip(366, 22, "T4")
+chip(306, 124, "T1"); chip(306, 148, "T3"); chip(306, 172, "T2"); chip(306, 196, "T6")
+chip(86, 124, "T7"); chip(86, 148, "T8"); chip(86, 172, "T14"); chip(86, 196, "T16")
+chip(366, 22, "T4"); chip(324, 22, "T12")
+chip(86, 220, "T13")
+chip(606, 444, "T15")
 chip(606, 22, "T5")
 chip(398, 270, "T9")
 chip(54, 448, "T10")

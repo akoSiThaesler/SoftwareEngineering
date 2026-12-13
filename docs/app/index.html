@@ -3,15 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lagerraum Box-Check</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
+<title>Lagerraum Abteil-Check</title>
 <style>
-/* Lagerraum Box-Check. Tokens: Beton (Grund), Asphalt (Text), Tor-Blau (Aktion), Warnband-Gelb (nur "knapp"). */
+/* Schriften liegen neben der Seite (fonts/, SIL OFL 1.1): kein Aufruf an Dritte, kein Warten auf fremde Server. */
+@font-face{font-family:"Barlow";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/barlow-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/barlow-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2")}
+/* Lagerraum Abteil-Check, Richtung "C hybrid": Antwort zuerst als Satz in Umzugskartons, Messlatte mit Knappzone, Auswege unten.
+   Tokens: Kalk (Grund), Papier (Flächen), Schiefer (Text), Petrol (die eine Aktion).
+   Urteilsfarben: Rot für jedes "passt nicht" (auch knapp), Bernstein nur für "passt, knapp", Grün nur für "passt" mit Reserve. */
 :root{
-  --beton:#E9EBED; --paper:#FFFFFF; --ink:#171B20; --muted:#515A65; --line:#D6DADF; --field:#7A848F;
-  --tor:#1F4E8C; --tor-dark:#163A69; --tor-tint:#EDF3FA; --band:#F4C20D;
-  --ok:#1B6B4A; --no:#A1241F; --warn-bg:#FFEFB8; --warn-fg:#3A2A00;
+  --kalk:#ECEFEE; --paper:#FFFFFF; --ink:#18211F; --muted:#56615E; --line:#DDE3E1; --field:#7C8885;
+  --petrol:#0D5566; --petrol-dark:#09404D; --petrol-tint:#E3EEF0;
+  --ok:#1B6B46; --ok-bg:#E2F1E8; --amber:#7A4B00; --amber-bg:#FBEBC8; --amber-edge:#E0A93A; --no:#A3261F; --no-bg:#F8E2DF;
+  --carton:#B98A52; --r-lg:20px; --r-md:14px;
   --bar-h:56px; --tabs-h:64px;
   --display:"Barlow Condensed","Arial Narrow","Segoe UI",system-ui,sans-serif;
   --text:"Barlow","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
@@ -19,27 +26,29 @@
 *{box-sizing:border-box}
 html,body{margin:0}
 html{scroll-padding-bottom:260px;scroll-padding-top:var(--bar-h)}
-body{background:#C9CED4;color:var(--ink);font:17px/1.45 var(--text);overflow-wrap:break-word;-webkit-tap-highlight-color:transparent}
+body{background:#D5DBD9;color:var(--ink);font:17px/1.45 var(--text);overflow-wrap:break-word;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit}
-h1,h2,p{margin:0}
-:focus-visible{outline:3px solid #0B63CE;outline-offset:2px}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:3px solid var(--petrol);outline-offset:2px}
+.num,td:last-child{font-variant-numeric:tabular-nums}
 
 /* App-Rahmen */
 .stage{display:flex;justify-content:center;align-items:flex-start;gap:24px}
-.shell{flex:0 1 430px;min-width:0;min-height:100vh;background:var(--paper);display:flex;flex-direction:column;box-shadow:0 0 40px rgba(23,27,32,.18)}
-.appbar{position:sticky;top:0;z-index:10;height:var(--bar-h);background:var(--paper);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:4px;padding:0 8px 0 4px}
-.appbar .back{width:48px;height:48px;border:0;background:transparent;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.shell{flex:0 1 430px;min-width:0;min-height:100vh;background:var(--kalk);display:flex;flex-direction:column;box-shadow:0 0 40px rgba(24,33,31,.14)}
+.appbar{position:sticky;top:0;z-index:10;height:var(--bar-h);background:var(--kalk);display:flex;align-items:center;gap:2px;padding:0 12px 0 8px}
+.appbar .back{width:44px;height:44px;border:0;background:transparent;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--petrol)}
 .appbar [hidden]{display:none !important}
-.appbar .title{font:600 20px/1 var(--display);letter-spacing:.01em;padding-left:4px}
-.appbar .mark{display:flex;align-items:center;gap:10px;padding-left:12px;font:700 24px/1 var(--display);letter-spacing:.01em}
-.appbar .mark svg{flex:none}
-.appbar .proto{margin-left:auto;margin-right:8px;font-size:13px;color:var(--muted)}
+.appbar .title{font-weight:600;font-size:18px;color:var(--petrol)}
+.appbar .mark{display:flex;align-items:center;gap:9px;padding-left:12px;font:700 23px/1 var(--display);letter-spacing:.01em}
+.appbar .mark svg{flex:none;display:block}
+.appbar .proto{margin-left:auto;font-size:13px;color:var(--muted)}
 #app{flex:1;display:flex;flex-direction:column;min-width:0;overflow-x:clip}
-main{flex:1;padding:8px 20px 28px;display:flex;flex-direction:column;min-width:0}
+main{flex:1;padding:4px 20px 28px;display:flex;flex-direction:column;min-width:0}
 .tabs{position:sticky;bottom:0;z-index:10;height:var(--tabs-h);background:var(--paper);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-.tab{border:0;background:transparent;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13px;font-weight:600;color:var(--muted);border-top:3px solid transparent;min-width:0}
+.tab{border:0;background:transparent;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13px;font-weight:600;color:var(--muted);min-width:0}
 .tab .nm{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 6px}
-.tab[aria-current="page"]{color:var(--tor);border-top-color:var(--tor)}
+.tab[aria-current="page"]{color:var(--petrol)}
+.tab[aria-current="page"] svg{stroke-width:2.4}
 @media (prefers-reduced-motion:no-preference){
   #app.fwd main{animation:in-fwd .18s ease-out}
   #app.bwd main{animation:in-bwd .18s ease-out}
@@ -51,154 +60,257 @@ main{flex:1;padding:8px 20px 28px;display:flex;flex-direction:column;min-width:0
 @keyframes sheet-up{from{transform:translateY(40px);opacity:.6}to{transform:none;opacity:1}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 
-/* Typografie */
-h1{font:700 34px/1.05 var(--display);letter-spacing:.005em;padding:14px 0 6px}
+/* Typografie: eine Familie, Fragen als ruhige Überschriften */
+h1{font:600 28px/1.12 var(--text);letter-spacing:-.01em;padding:10px 0 6px}
 h1:focus{outline:none}
-h2{font-size:15px;font-weight:700;color:var(--muted)}
+h2{font-size:15px;font-weight:600;color:var(--muted)}
+.intro{font-size:16px;color:var(--muted)}
 .lead{color:var(--muted);font-size:15px}
 .small{font-size:14px;color:var(--muted);font-weight:500}
 main p{min-width:0}
-main>.lead{padding:10px 0}
+main>.lead{padding:12px 0 0}
+.q{margin-top:22px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.q>h2,.q>.qh{font:600 21px/1.2 var(--text);color:var(--ink)}
+.qh small,.q>h2 small{display:block;font-size:15px;font-weight:500;color:var(--muted);margin-top:2px}
+.qh label{display:block;color:var(--ink);font-size:21px;font-weight:600}
 
-/* Abschnitte: weisse Fläche mit Haarlinie statt Kartenstapel */
-.card{padding:18px 0;display:flex;flex-direction:column;gap:12px;border-bottom:1px solid var(--line);min-width:0}
+/* Antwortflächen: weiss auf Kalk, ein Radius */
+.card{background:var(--paper);border-radius:var(--r-lg);padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0;margin-top:12px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
-.row h2{font:700 22px/1 var(--display);color:var(--ink)}
+.row h2{font:600 19px/1.2 var(--text);color:var(--ink)}
 
-/* Bedarf */
-.needrow{display:flex;align-items:center;gap:8px}
-.needrow input{width:112px;text-align:center;font:700 26px var(--display)}
-.needrow .unit{font:700 22px var(--display);margin-right:auto;white-space:nowrap}
-.sq{flex:none;width:52px;height:52px;border:0;border-radius:50%;background:var(--beton);cursor:pointer;display:flex;align-items:center;justify-content:center}
-.sq:active,.chip:active,.btn:active,.btn2:active,.tab:active{transform:scale(.98)}
+/* Bedarf: Stepper, Wert in der Mitte, Kartons darunter */
+.needcard{margin-top:0;gap:6px}
+.needrow{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:10px}
+.needval{display:flex;align-items:baseline;justify-content:center;gap:4px;min-width:0}
+.needrow input{width:118px;text-align:center;font:600 32px/1 var(--text);letter-spacing:-.01em;height:54px}
+.needval .unit{font-size:20px;font-weight:600;white-space:nowrap}
+.needcard #needHint{text-align:center}
+.sq{flex:none;width:48px;height:48px;border:0;border-radius:50%;background:var(--kalk);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.sq:active,.chip:active,.btn:active,.btn2:active,.tab:active,.fx:active{transform:scale(.98)}
 
-/* Hinweiszeilen: Vorschlag (blau), Status (grau), Reservierung (dunkel) */
-.reco{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:12px 14px;border-radius:12px;background:var(--tor-tint);margin-top:12px}
+/* Statuszeilen: Vorschlag (Petrol-Ton), Status (weiss), Reservierung (Petrol-Rand) */
+.reco{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:12px 14px;border-radius:var(--r-md);background:var(--petrol-tint);margin-top:12px}
 .reco:empty{display:none}
 .reco>span:first-child{flex:1 1 180px;min-width:0}
-.reco.info{background:var(--beton)}
-.reco.res{background:var(--ink);color:#fff}
-.reco.res .small{color:#C9D0D8}
-.reco.res .link{color:#fff;border-color:#8792A0}
+.reco.info{background:var(--paper)}
+.reco.res{background:var(--paper);box-shadow:inset 0 0 0 2px var(--petrol)}
 .pair{display:flex;gap:6px;flex:none}
-.link{min-height:44px;padding:0 14px;border:1.5px solid var(--tor);border-radius:999px;background:transparent;color:var(--tor);font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap}
+.link{min-height:44px;padding:0 14px;border:1.5px solid var(--petrol);border-radius:999px;background:transparent;color:var(--petrol);font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap}
 .reco.info .link{border-color:var(--field);color:var(--ink)}
 
-/* Grössenwahl: Boxen massstäblich gezeichnet, Person als Vergleich */
-.chips{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
-.chip{position:relative;text-align:left;padding:8px 44px 8px 12px;border:1.5px solid var(--line);border-radius:14px;background:var(--paper);cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-content:center;min-width:0}
-.chip svg{grid-row:1 / span 3;width:118px;height:96px;display:block}
-.chip b,.chip strong,.chip span{grid-column:2}
-.chip b{align-self:end}
-.chip span{align-self:start}
-.pays .chip,.chip.wide{display:flex;flex-direction:column;padding:8px 14px}
-.chip b{font:700 20px/1.1 var(--display)}
-.chip strong{font-size:16px;font-weight:600}
-.chip span{font-size:14px;color:var(--muted)}
-.chip.wide{grid-column:1 / -1;min-height:52px;justify-content:center;font-weight:600}
-.chip[aria-pressed="true"]{border-color:var(--tor);box-shadow:inset 0 0 0 1.5px var(--tor);background:var(--tor-tint)}
-.chip[aria-pressed="true"]::after{content:"";position:absolute;top:50%;margin-top:-11px;right:12px;width:22px;height:22px;border-radius:50%;background:var(--tor) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat}
-.pays{display:flex;flex-direction:column;gap:8px}
-.pays .chip{min-height:56px;justify-content:center}
-.pays .chip strong{font-size:17px}
+/* Grössenwahl: Zeilen in einer Fläche, Lagerabteil von vorn (Rolltor) neben einer Person (1.62 m), darunter ein Alltagsvergleich */
+.chips{display:flex;flex-direction:column;background:var(--paper);border-radius:var(--r-lg);padding:4px 0}
+.chip{position:relative;text-align:left;padding:6px 44px 6px 12px;border:0;border-top:1px solid var(--line);background:transparent;cursor:pointer;display:grid;grid-template-columns:76px minmax(0,1fr);column-gap:12px;align-items:center;min-width:0;min-height:64px}
+.chip:first-child{border-top:0}
+.chip svg{grid-row:1 / span 4;width:76px;height:52px;display:block}
+.chip>b,.chip>strong,.chip>span,.chip>em{grid-column:2}
+.chip>b{font-size:18px;font-weight:600;line-height:1.2}
+.chip>strong{font-size:15px;font-weight:500;color:var(--ink);line-height:1.3}
+.chip>span{font-size:14px;color:var(--muted);line-height:1.3}
+.chip>em{font-size:13px;font-style:normal;font-weight:500;color:var(--muted);line-height:1.25}
+.pays .chip,.chip.wide{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:8px 44px 8px 16px}
+.chip[aria-pressed="true"]{background:var(--petrol-tint);box-shadow:inset 0 0 0 2px var(--petrol);border-radius:var(--r-md);border-top-color:transparent}
+.chip[aria-pressed="true"]+.chip{border-top-color:transparent}
+.chip[aria-pressed="true"]::after{content:"";position:absolute;top:50%;margin-top:-11px;right:14px;width:22px;height:22px;border-radius:50%;background:var(--petrol) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat}
+.pays{display:flex;flex-direction:column;background:var(--paper);border-radius:var(--r-lg);padding:4px 0}
+.pays .chip{min-height:60px}
+.pays .chip strong{font-size:17px;font-weight:600}
 
 /* Felder */
 .dims{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted);font-weight:500}
 .fl{display:flex;flex-direction:column;gap:4px;min-width:0}
-input[type=text],input[type=email],input[type=date],input[type=tel]{height:52px;width:100%;min-width:0;border:1.5px solid var(--field);border-radius:12px;padding:0 14px;font:600 18px var(--text);color:var(--ink);background:var(--paper)}
-input:focus{border-color:var(--tor)}
-input.bad{border-color:var(--no);border-width:2.5px}
+input[type=text],input[type=email],input[type=date],input[type=tel],input[type=password]{height:52px;width:100%;min-width:0;border:1.5px solid var(--field);border-radius:12px;padding:0 14px;font:600 18px var(--text);color:var(--ink);background:var(--paper)}
+.needrow input[type=text]{width:118px;font:600 32px/1 var(--text);padding:0 8px;border-color:var(--line);background:var(--kalk)}
+input:focus{border-color:var(--petrol)}
+input.bad,.needrow input.bad{border-color:var(--no);border-width:2.5px}
 .err{color:var(--no);font-size:15px;font-weight:600}
 .err:empty{display:none}
-.hintwarn{background:var(--warn-bg);color:var(--warn-fg);border-radius:10px;padding:10px 12px;font-size:15px;font-weight:600}
+.hintwarn{background:var(--petrol-tint);color:var(--ink);border-radius:10px;padding:10px 12px;font-size:15px;font-weight:500}
 .hintwarn:empty{display:none}
 .two{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px}
 
 /* Schaltflächen */
-.btn{min-height:54px;width:100%;border:0;border-radius:14px;background:var(--tor);color:#fff;font-weight:700;font-size:18px;cursor:pointer;padding:8px 18px;display:flex;align-items:center;justify-content:center;text-align:center}
-.btn[disabled]{background:var(--beton);color:var(--muted);cursor:default}
-.btn2{min-height:50px;width:100%;border:0;border-radius:14px;background:var(--beton);color:var(--ink);font-weight:600;cursor:pointer;padding:8px 18px;text-align:center}
+.btn{min-height:56px;width:100%;border:0;border-radius:16px;background:var(--petrol);color:#fff;font-weight:600;font-size:18px;cursor:pointer;padding:8px 18px;display:flex;align-items:center;justify-content:center;gap:6px;text-align:center}
+.btn small{font-weight:500;font-size:16px;opacity:.88}
+.btn[disabled]{background:#D3DAD8;color:var(--muted);cursor:default}
+.btn2{min-height:52px;width:100%;border:0;border-radius:16px;background:var(--paper);color:var(--ink);font-weight:600;cursor:pointer;padding:8px 18px;text-align:center}
 .btn2[disabled]{opacity:.5}
-.btn small,.btn2 small{display:block;font-weight:500;font-size:14px}
-/* In Abschnitten sind Nebenaktionen Listenzeilen mit Pfeil, keine Knopfstapel */
-.card>.btn2,.note>.btn2{background:transparent;border-radius:0;text-align:left;padding:12px 28px 12px 0;min-height:52px;border-top:1px solid var(--line);position:relative}
+.btn2 small{display:block;font-weight:500;font-size:14px;color:var(--muted)}
+/* In Flächen sind Nebenaktionen Listenzeilen mit Pfeil, keine Knopfstapel */
+.card>.btn2,.note>.btn2{background:transparent;border-radius:0;text-align:left;padding:12px 28px 12px 0;min-height:56px;border-top:1px solid var(--line);position:relative}
 .card>h2+.btn2{border-top:0}
-.card>.btn2::after,.note>.btn2::after{content:"";position:absolute;right:4px;top:50%;width:9px;height:9px;border-right:2.5px solid var(--field);border-top:2.5px solid var(--field);transform:translateY(-50%) rotate(45deg)}
-.card>.btn2 small{color:var(--muted)}
-.note>.btn2{border-top-color:rgba(58,42,0,.25);margin-top:10px}
-.ghost{min-height:52px;margin-top:14px;border:1.5px dashed var(--field);border-radius:14px;background:transparent;font-weight:600;cursor:pointer;text-align:left;padding:0 16px}
-.quiet{min-height:48px;border:0;background:transparent;color:var(--no);font-weight:600;text-align:left;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.actions{position:sticky;bottom:var(--tabs-h);z-index:5;background:var(--paper);border-top:1px solid var(--line);padding:10px 20px 12px;display:flex;flex-direction:column;gap:8px}
+.card>.btn2::after,.note>.btn2::after{content:"";position:absolute;right:6px;top:50%;width:9px;height:9px;border-right:2.2px solid var(--field);border-top:2.2px solid var(--field);transform:translateY(-50%) rotate(45deg)}
+.note>.btn2{border-top-color:rgba(24,33,31,.15);margin-top:10px;padding-left:0}
+.ghost{min-height:64px;margin-top:10px;border:1.5px dashed #A9B4B1;border-radius:var(--r-lg);background:transparent;font-weight:600;cursor:pointer;text-align:left;padding:8px 18px;display:flex;align-items:center;gap:12px}
+.ghost small{display:block;font-weight:500;font-size:15px;color:var(--muted)}
+.quiet{min-height:48px;border:0;background:transparent;color:var(--no);font-weight:600;text-align:left;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;margin-top:18px;align-self:flex-start}
+.actions{position:sticky;bottom:var(--tabs-h);z-index:5;background:var(--kalk);border-top:1px solid var(--line);padding:10px 20px 12px;display:flex;flex-direction:column;gap:8px;margin:auto -20px -28px}
+main>:nth-last-child(2){margin-bottom:28px}
+.danger{min-height:52px;width:100%;border:0;border-top:1px solid var(--line);background:transparent;color:var(--no);font-weight:600;cursor:pointer;padding:12px 0;text-align:left;text-decoration:underline;text-underline-offset:3px}
+.spin{display:inline-block;width:18px;height:18px;margin-right:4px;border:2.5px solid currentColor;border-right-color:transparent;border-radius:50%;flex:none}
+@media (prefers-reduced-motion:no-preference){.spin{animation:rot .8s linear infinite}}
+@keyframes rot{to{transform:rotate(360deg)}}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Umschalter pro Box: Katalog-Grösse oder eigene Masse */
+.seg2{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:#DCE2E0}
+.seg2 button{min-height:44px;border:0;border-radius:10px;background:transparent;font-size:15px;font-weight:600;color:var(--muted);cursor:pointer}
+.seg2 button[aria-pressed="true"]{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px rgba(24,33,31,.16)}
+.boxq{display:flex;flex-direction:column;gap:10px;min-width:0}
+.boxq+.boxq{margin-top:18px}
+.boxq .dimcard{margin-top:0}
+.price{font-weight:600;color:var(--ink)}
 .actions:empty{display:none}
 .alert{color:var(--no);font-weight:600;font-size:15px}
+.alert:empty{display:none}
 .saved{color:var(--ok);font-weight:700;font-size:15px}
 .saved:empty{display:none}
+.sumrow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sumrow:empty{display:none}
+.actions.compact{padding:8px 20px}
+.fine{font-size:15px;color:var(--muted);margin-top:14px}
+main a{color:var(--petrol);font-weight:600}
+@media (max-width:859px){
+  body.typing .tabs{display:none}
+  body.typing .actions{bottom:0}
+}
 
-/* Ergebnis: Band über die ganze Breite */
-.hero{margin:0 -20px;padding:20px 20px 22px;display:flex;flex-direction:column;gap:6px}
-.hero .v{display:flex;align-items:center;gap:12px}
-.hero h1{font-size:44px !important;padding:0}
-.hero p{font-size:18px}
-.hero.ok{background:var(--ok);color:#fff}
-.hero.warn{background:var(--band);color:var(--warn-fg)}
-.hero.no{background:var(--no);color:#fff}
-.note{margin-top:14px;padding:14px 14px 14px 20px;border-radius:12px;background:var(--warn-bg);color:var(--warn-fg);position:relative;overflow:hidden}
-/* Warnband-Streifen: steht nur an Hinweisen zur Knappheit und zu Auffälligem */
-.note::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:repeating-linear-gradient(135deg,var(--ink) 0 6px,var(--band) 6px 12px)}
-.viz{position:relative;height:88px}
-.viz .bar{position:absolute;left:0;right:0;top:24px;height:44px;background:var(--beton);border-radius:6px;overflow:hidden;display:flex}
-.viz .seg{color:#fff;font:700 15px var(--display);display:flex;align-items:center;justify-content:center;border-right:2px solid #fff;overflow:hidden}
-.viz .band{position:absolute;top:24px;height:44px;background:repeating-linear-gradient(135deg,rgba(23,27,32,.85) 0 4px,var(--band) 4px 9px);opacity:.85}
-.viz .mark{position:absolute;top:18px;height:56px;width:3px;margin-left:-1.5px;background:var(--ink);box-shadow:0 0 0 1.5px #fff}
-.viz .lbl{position:absolute;top:0;transform:translateX(-50%);font-size:14px;font-weight:700;white-space:nowrap}
-.viz .ax{position:absolute;top:70px;font-size:13px;color:var(--muted)}
+/* Ergebnis: Pille (Wort + Zeichen + Farbe + Quadrat), Satz in Kartons, exakte Zahlen darunter */
+.hero{padding:6px 0 4px;display:flex;flex-direction:column;align-items:flex-start;gap:0}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:4px 14px 4px 12px;border-radius:999px;font:700 16px/1.2 var(--text);letter-spacing:0;margin-top:6px}
+.pill svg{flex:none}
+.pill .sqm{flex:none;width:12px;height:12px;background:currentColor}
+.pill .sqm.half{background:linear-gradient(90deg,currentColor 50%,transparent 50%);box-shadow:inset 0 0 0 2px currentColor}
+.hero.ok .pill{background:var(--ok-bg);color:var(--ok)}
+.hero.warn .pill{background:var(--amber-bg);color:var(--amber);box-shadow:inset 0 0 0 1.5px var(--amber-edge)}
+.hero.near .pill,.hero.no .pill{background:var(--no-bg);color:var(--no)}
+.hero.near .pill{box-shadow:inset 0 0 0 1.5px #D98A83}
+.say{font:600 28px/1.14 var(--text);letter-spacing:-.012em;margin-top:12px}
+.hero .cmp{font-size:17px;color:var(--muted);margin-top:8px;font-variant-numeric:tabular-nums}
+.hero .cmp b{color:var(--ink);font-weight:600}
+.hero .who{font-size:16px;color:var(--muted);margin-top:8px}
+.hero .recheck{font-size:16px;color:var(--muted);margin-top:8px}
+/* Beleg: Lückenzahl gross und tabellarisch in der Urteilsfarbe, Messlatte, Kartonraster */
+.evidence{gap:10px}
+.gap{display:flex;align-items:center;gap:14px;font-variant-numeric:tabular-nums lining-nums}
+.gap .fig{font:500 48px/.95 var(--text);letter-spacing:-.03em;white-space:nowrap}
+.gap .fig small{font-size:22px;font-weight:500;margin-left:3px;letter-spacing:0}
+.gap p{font-size:15px;line-height:1.3;color:var(--muted)}
+.gap p strong{display:block;color:var(--ink);font-size:17px;font-weight:600}
+.t-ok{color:var(--ok)} .t-warn{color:var(--amber)} .t-no{color:var(--no)}
+.gauge{position:relative;height:104px;margin:4px 0 0}
+.gauge .axis{position:absolute;left:0;right:0;top:50px;height:1.5px;background:var(--ink)}
+.gauge .zone{position:absolute;top:36px;height:30px;background:repeating-linear-gradient(135deg,#E3E8E6 0 5px,#F2F4F3 5px 10px);border-left:1.5px dashed var(--field);border-right:1.5px dashed var(--field)}
+.gauge .tick{position:absolute;top:44px;width:1.5px;height:13px;background:var(--ink)}
+.gauge .tnum{position:absolute;top:62px;transform:translateX(-50%);font-size:13px;color:var(--muted)}
+.gauge .needm{position:absolute;top:18px;width:2.5px;height:50px;margin-left:-1.25px;background:var(--ink)}
+.gauge .needl{position:absolute;top:0;transform:translateX(-50%);font-size:14px;font-weight:600;white-space:nowrap}
+.gauge .you{position:absolute;top:42px;width:18px;height:18px;margin-left:-9px;border-radius:50%;border:3px solid var(--paper);background:currentColor;box-shadow:0 0 0 1px currentColor}
+.gauge .youl{position:absolute;top:84px;transform:translateX(-50%);font-size:14px;font-weight:600;white-space:nowrap}
 .legend{display:flex;align-items:flex-start;gap:8px;font-size:14px;color:var(--muted)}
-.legend i{flex:none;margin-top:4px;width:22px;height:12px;background:repeating-linear-gradient(135deg,rgba(23,27,32,.85) 0 4px,var(--band) 4px 9px)}
-table{width:100%;border-collapse:collapse}
-td{padding:12px 0;border-bottom:1px solid var(--line);vertical-align:baseline}
+.legend i{flex:none;margin-top:4px;width:22px;height:12px;background:repeating-linear-gradient(135deg,#C9D1CF 0 4px,#F2F4F3 4px 8px);border:1px dashed var(--field)}
+/* Lagerabteile offen: Rolltor oben aufgerollt, Kartons stehen auf der Bodenlinie; was nicht passt, steht draussen davor. */
+.cartons{display:flex;align-items:flex-end;gap:8px;padding-top:4px;min-width:0;border-bottom:2px solid #56615E}
+.cbox{display:flex;flex-direction:column;gap:3px;min-width:0}
+.cbox .cl{font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+.cbox .unit{position:relative;padding:11px 3px 0;border:2px solid var(--petrol);border-bottom:0;border-radius:3px 3px 0 0;background:#F4F6F5}
+.cbox .unit::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:repeating-linear-gradient(180deg,var(--petrol) 0 1.6px,#6E979F 1.6px 2.7px)}
+.cbox .cg{display:grid;grid-template-rows:repeat(5,1fr);grid-auto-flow:column;gap:1.5px;height:50px;transform:scaleY(-1)}
+.cbox .cg i{display:block;border-radius:1px;background:var(--carton);min-width:0}
+.cbox .cg i.e{background:transparent;box-shadow:inset 0 0 0 1px #C9D1CF}
+.cbox.out .unit{border:0;padding:0;background:transparent}
+.cbox.out .unit::before{display:none}
+.cbox.out .cg i{box-shadow:inset 0 0 0 1px var(--no)}
+.cbox.out .cl{color:var(--no);font-weight:700}
+.cnote{font-size:14px;color:var(--muted)}
+.calc{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:52px;border:0;border-top:1px solid var(--line);background:transparent;padding:4px 0 0;cursor:pointer;text-align:left;font-weight:600}
+.calc span{display:flex;align-items:center;gap:6px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+.calc svg{transition:transform .15s}
+.calc[aria-expanded="true"] svg{transform:rotate(90deg)}
+/* Hinweise: Bernstein nur bei "passt, knapp", Rot-Ton bei "passt nicht, knapp", sonst neutral */
+.note{margin-top:12px;border-radius:var(--r-lg);background:var(--paper);color:var(--ink);padding:14px 16px;font-size:16px}
+.note.warn{background:var(--amber-bg);color:#3D2800}
+.note.no{background:var(--no-bg);color:#4A0F0B}
+.note strong{font-weight:700}
+/* Auswege als Fläche am Ende des Ergebnisses (kein überlagerndes Sheet): verdeckt nie das Urteil */
+.fixes{margin:16px -20px 0;background:var(--paper);border-radius:26px 26px 0 0;padding:10px 20px 12px;box-shadow:0 -8px 30px rgba(24,33,31,.08);display:flex;flex-direction:column}
+.fixes::before{content:"";align-self:center;width:40px;height:5px;border-radius:3px;background:#C9D1CF;margin-bottom:12px}
+.fixes h2{font:600 22px/1.2 var(--text);color:var(--ink)}
+.fixes .lead{margin-top:2px}
+.fixes+.actions{border-top:0;background:var(--paper)}
+.fx{display:grid;grid-template-columns:minmax(0,1fr) 20px;align-items:center;column-gap:10px;width:100%;min-height:64px;border:0;border-top:1px solid var(--line);background:transparent;padding:10px 0;text-align:left;cursor:pointer}
+.fx .t{min-width:0}
+.fx .tag{display:block;font-size:14px;font-weight:600;color:var(--petrol)}
+.fx b{display:block;font-size:17px;font-weight:600}
+.fx .d{display:block;font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+.fx .p{display:block;font-size:15px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;margin-top:2px}
+.fx::after{content:"";width:9px;height:9px;border-right:2.2px solid var(--field);border-top:2.2px solid var(--field);transform:rotate(45deg)}
+.fx.top{margin-top:12px;border-top:0;border-radius:var(--r-md);background:var(--petrol-tint);padding:12px 12px 12px 14px;margin-left:-6px;margin-right:-6px;width:calc(100% + 12px)}
+.fx.top+.fx{border-top:0}
+.fxnone{margin-top:10px}
+
+/* Rechnung (eingeklappt) */
+table{width:100%;border-collapse:collapse;font-size:16px}
+td{padding:9px 0;border-top:1px solid var(--line);vertical-align:baseline}
 td:first-child{min-width:0;word-break:break-word}
-td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;padding-left:12px}
+td:last-child{text-align:right;white-space:nowrap;font-weight:600;padding-left:12px}
 tr.sum td{font-weight:700}
-tr.diff td{font:700 26px/1.1 var(--display);border-bottom:0;padding-top:14px}
+tr.diff td{font:600 22px/1.15 var(--text);padding-top:12px}
 .ex{display:inline-block;padding:0 6px;border:1px dashed var(--field);border-radius:4px;font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
-.hero .ex{border-color:currentColor;color:inherit}
+
+/* Bestätigung: Ticket mit Nummer, Liste, Übergabe */
+.ticket{padding:0;gap:0;overflow:hidden}
+.ticket .code{padding:16px 18px 14px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;border-bottom:1.5px dashed var(--line)}
+.ticket .code b{display:block;font:700 26px/1.1 var(--text);letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.ticket dl{margin:0;padding:6px 18px 8px;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px}
+.ticket dt{color:var(--muted);font-size:15px;padding:7px 0}
+.ticket dd{margin:0;text-align:right;font-weight:600;padding:7px 0;font-size:16px;min-width:0}
+.ticket .place{border-top:1px solid var(--line);padding:12px 18px 14px;font-size:16px;display:flex;flex-direction:column;gap:8px}
+.ticket .place p{font-size:15px}
 
 /* Konto */
 .who{display:flex;align-items:center;gap:14px}
 .who div{min-width:0;word-break:break-word}
-.who .big{flex:none;width:60px;height:60px;border-radius:50%;background:var(--tor);color:#fff;display:flex;align-items:center;justify-content:center;font:700 24px var(--display)}
-.who .tag{display:inline-block;margin-top:4px;padding:1px 8px;border:1px solid var(--field);border-radius:999px;font-size:13px;color:var(--muted);font-weight:600}
-.empty{padding:28px 0;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
-.empty svg{width:132px;height:auto}
+.who .big{flex:none;width:56px;height:56px;border-radius:50%;background:var(--petrol);color:#fff;display:flex;align-items:center;justify-content:center;font:600 22px var(--text)}
+.empty{padding:20px 0;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.empty svg{width:120px;height:auto}
 
 /* Rückfrage als Bottom-Sheet, Meldungen als Toast */
-.scrim{position:fixed;inset:0;z-index:30;background:rgba(23,27,32,.5)}
-.sheet{position:fixed;left:50%;bottom:0;z-index:31;width:min(430px,100%);margin-left:max(-215px,-50%);background:var(--paper);border-radius:20px 20px 0 0;padding:10px 20px 24px;display:flex;flex-direction:column;gap:12px}
-.sheet::before{content:"";align-self:center;width:40px;height:4px;border-radius:2px;background:var(--line)}
-.sheet h2{font:700 26px/1.1 var(--display);color:var(--ink)}
+.scrim{position:fixed;inset:0;z-index:30;background:rgba(24,33,31,.4)}
+.sheet{position:fixed;left:50%;bottom:0;z-index:31;width:min(430px,100%);margin-left:max(-215px,-50%);background:var(--paper);border-radius:26px 26px 0 0;padding:10px 20px 24px;display:flex;flex-direction:column;gap:12px;box-shadow:0 -8px 30px rgba(24,33,31,.14)}
+.sheet::before{content:"";align-self:center;width:40px;height:5px;border-radius:3px;background:#C9D1CF}
+.sheet h2{font:600 22px/1.2 var(--text);color:var(--ink)}
+.sheet .btn2{background:var(--kalk)}
 .toast{position:fixed;left:50%;bottom:calc(var(--tabs-h) + 92px);z-index:40;transform:translateX(-50%);max-width:min(380px,90vw);background:var(--ink);color:#fff;border-radius:999px;padding:12px 18px;font-size:15px;font-weight:600;pointer-events:none;opacity:0;transition:opacity .15s}
 .toast.show{opacity:1}
 
-/* Simulation (nur ?test) */
-.sim{display:none}
-.sim.on{display:flex;flex-direction:column;gap:14px;flex:0 0 280px;position:sticky;top:16px;margin-top:16px;background:#fff;border:2px dashed var(--muted);border-radius:12px;padding:14px;font-size:15px}
-.sim h2{font:700 22px var(--display);color:var(--ink)}
-.sim .hint{font-size:13px;color:var(--muted)}
-.sim select{height:44px;width:100%;font:inherit;border:1.5px solid var(--field);border-radius:8px;background:#fff;color:var(--ink);padding:0 8px}
-.sim label{color:var(--ink);font-size:15px}
-.sim .chk{flex-direction:row;align-items:center;gap:10px;min-height:44px;font-weight:500}
-.sim .chk input{width:20px;height:20px;flex:none}
-.simtab{display:none}
+/* Vorführung (nur mit ?demo oder ?test): Griff oben rechts in der Kopfzeile, Schublade darunter. */
+.demo[hidden]{display:none}
+.demo{position:fixed;top:6px;right:0;z-index:50;display:flex;flex-direction:column;align-items:flex-end;font-size:15px}
+.demo-on .appbar .proto{margin-right:64px}
+.demo .handle{display:flex;align-items:center;gap:4px;min-height:44px;padding:0 12px 0 10px;border:0;border-radius:12px 0 0 12px;background:var(--ink);color:#fff;font-weight:700;font-size:16px;cursor:pointer;box-shadow:-3px 3px 12px rgba(24,33,31,.22)}
+.demo .handle svg{transition:transform .2s ease}
+.demo.open .handle svg{transform:rotate(180deg)}
+.demo .panel{display:none;width:min(288px,82vw);max-height:calc(100vh - 70px);overflow-y:auto;margin-top:6px;background:var(--paper);border:1px solid var(--line);border-right:0;border-radius:var(--r-lg) 0 0 var(--r-lg);box-shadow:-10px 10px 28px rgba(24,33,31,.18);padding:12px 14px 16px;flex-direction:column;gap:8px}
+.demo.open .panel{display:flex}
+.demo .ph{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.demo .ph h2{font:600 20px/1.2 var(--text);color:var(--ink)}
+.demo .ver{font-size:14px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--petrol-tint);color:var(--petrol)}
+.demo h3{margin:8px 0 0;font-size:13px;font-weight:600;color:var(--muted)}
+.demo .cases{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+.demo .case{min-height:48px;border:0;border-radius:12px;background:var(--kalk);font-size:14px;font-weight:600;line-height:1.2;text-align:left;padding:6px 10px;cursor:pointer}
+.demo .case[aria-pressed="true"]{background:var(--petrol-tint);box-shadow:inset 0 0 0 2px var(--petrol)}
+.demo .chk{flex-direction:row;align-items:center;gap:10px;min-height:44px;color:var(--ink);font-size:15px;font-weight:600}
+.demo .chk input{width:20px;height:20px;flex:none;accent-color:var(--petrol)}
+.demo .btn2{margin-top:6px;background:var(--kalk)}
 @media (max-width:859px){
-  body{background:var(--paper)}
+  body{background:var(--kalk)}
   .shell{box-shadow:none}
-  .sim.on{position:fixed;top:0;right:0;bottom:0;width:min(300px,86vw);margin:0;border-radius:0;border-width:0 0 0 2px;overflow-y:auto;transform:translateX(100%);visibility:hidden;transition:transform .2s ease,visibility .2s;z-index:50}
-  .sim.on.open{transform:none;visibility:visible;box-shadow:-8px 0 24px rgba(20,33,61,.25)}
-  .simtab.on{display:block;position:fixed;right:0;top:72px;z-index:51;min-height:44px;padding:0 12px;border:0;border-radius:10px 0 0 10px;background:var(--ink);color:#fff;font-weight:700;font-size:13px;cursor:pointer}
-  .sim.on.open ~ .simtab{right:min(300px,86vw)}
 }
-@media (prefers-reduced-motion:reduce){.sim.on,.toast{transition:none}}
+@media (prefers-reduced-motion:reduce){.demo .handle svg,.toast,.calc svg{transition:none}}
+.card>h2{font:600 19px/1.2 var(--text);color:var(--ink)}
+.card>.calc:first-child{border-top:0;padding-top:0}
 </style>
 </head>
 <body>
@@ -206,20 +318,20 @@ tr.diff td{font:700 26px/1.1 var(--display);border-bottom:0;padding-top:14px}
 <div class="shell">
   <header class="appbar">
     <button type="button" class="back" id="back" aria-label="Zurück" hidden><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <div class="mark" id="mark"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28"><rect x="2" y="4" width="24" height="22" rx="2" fill="#1F4E8C"/><path d="M5 10h18M5 14h18M5 18h18M5 22h18" stroke="#fff" stroke-opacity=".55" stroke-width="1.6"/><rect x="2" y="4" width="24" height="4" rx="2" fill="#163A69"/></svg>Lagerraum</div>
+    <div class="mark" id="mark"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26"><path d="M3 10 13 4l10 6v13H3z" fill="none" stroke="#18211F" stroke-width="2.2" stroke-linejoin="round"/><path d="M7.5 23v-8.5h11V23M7.5 17.5h11M7.5 20.3h11" fill="none" stroke="#0D5566" stroke-width="1.8"/></svg>Lagerraum</div>
     <div class="title" id="title" hidden></div>
     <span class="proto" id="proto">Prototyp</span>
+    <p class="vh" id="live" role="status" aria-live="polite"></p>
   </header>
   <div id="app"></div>
   <nav class="tabs" aria-label="Bereiche">
-    <button type="button" class="tab" id="tab-check" data-tab="check"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5v8l-9 5-9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span class="nm">Prüfen</span></button>
-    <button type="button" class="tab" id="tab-booking" data-tab="booking"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span class="nm">Reservierung</span></button>
-    <button type="button" class="tab" id="acct" data-tab="account"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="nm" id="acct-nm">Anmelden</span></button>
+    <button type="button" class="tab" id="tab-check" data-tab="check"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8l9-4.5L21 8v13"/><path d="M7 21v-9.5h10V21M7 14.5h10M7 17.5h10"/></svg><span class="nm">Prüfen</span></button>
+    <button type="button" class="tab" id="tab-booking" data-tab="booking"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span class="nm">Reservierung</span></button>
+    <button type="button" class="tab" id="acct" data-tab="account"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c1.2-4 4.1-6 7.5-6s6.3 2 7.5 6"/></svg><span class="nm" id="acct-nm">Konto</span></button>
   </nav>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
-<aside id="test" class="sim" aria-label="Simulation"></aside>
-<button type="button" id="simtab" class="simtab" aria-expanded="false" aria-controls="test">Simulation</button>
+<aside id="demo" class="demo" aria-label="Vorführung" hidden></aside>
 </div>
 <script>
 'use strict';
@@ -228,62 +340,90 @@ const DEFAULT_NEED = '14.0', ZONE = 0.7;
 /* Der Steckbrief nennt 1 oder 2 Boxen. MAX_BOXES erweitert das bewusst; auf 2 setzen für das Steckbrief-Verhalten. */
 const MAX_BOXES = 4;
 /* Plätze heissen Box 1-4, Katalog-Grössen S/M/L/XL: zwei Benennungen, die sich nicht überschneiden. */
-const NAMES = ['Box 1', 'Box 2', 'Box 3', 'Box 4'];
+const NAMES = ['Abteil 1', 'Abteil 2', 'Abteil 3', 'Abteil 4'];
 const sizeName = (id) => 'Grösse ' + id;
+/* Alltagsvergleich pro Grösse, nach Grundfläche (Länge × Breite): S 2 m², M 2.25 m², L 4 m², XL 7.5 m²; eine Einzelgarage hat etwa 18 m². */
+const LIKE = { S: '≈ begehbarer Schrank', M: '≈ kleines Kellerabteil', L: '≈ Kellerabteil', XL: '≈ halbe Garage' };
 const COLORS = ['#163A69', '#3F74B8', '#6B4E9B', '#7A5200'];
 const LABELS = { l: 'Länge', b: 'Breite', h: 'Höhe' };
-/* Katalog = Beispielboxen aus dem Fallsteckbrief. Volumen hier nur zur Orientierung, geprüft wird über die API. */
+/* Katalog = Boxen aus dem Fallsteckbrief. Volumen hier nur zur Orientierung, geprüft wird über die API. */
 const CATALOG = [
   { id: 'S', vol: 4.0, l: '2.0', b: '1.0', h: '2.0' },
   { id: 'M', vol: 4.5, l: '1.5', b: '1.5', h: '2.0' },
   { id: 'L', vol: 10.0, l: '2.0', b: '2.0', h: '2.5' },
   { id: 'XL', vol: 18.0, l: '3.0', b: '2.5', h: '2.4' }
 ];
-const EXAMPLES = {
-  'Normalfall (22.5 m³)': [['3.0', '2.5', '2.4'], ['1.5', '1.5', '2.0']],
-  'Genau auf der Grenze (14.0 m³)': [['2.0', '2.0', '2.5'], ['2.0', '1.0', '2.0']],
-  'Knapp darunter (13.6 m³)': [['2.0', '2.0', '2.5'], ['1.8', '1.0', '2.0']],
-  'Knapp darüber (14.4 m³)': [['2.0', '2.0', '2.5'], ['2.0', '1.1', '2.0']],
-  'Rundungsfalle (13.98 m³)': [['2.0', '2.0', '2.5'], ['1.99', '1.0', '2.0']],
-  'Ungültige Eingabe': [['3.0', '-2', '2.4']],
-  'Nur eine Box (10.0 m³)': [['2.0', '2.0', '2.5']]
-};
+const MODES = ['own'].concat(CATALOG.map((c) => c.id));
+const okMode = (m) => (MODES.includes(m) ? m : null);
+/* Monatsmiete: eine Preisformel für Katalog und eigene Masse (Grundpreis pro Box + Preis pro m³).
+   Eigene Annahme, keine Vorgabe aus dem Steckbrief: S 62, M 66, L 117, XL 191 Euro. */
+const price = (vol) => Math.round(25 + 9.2 * vol);
+const eur = (n) => n.toLocaleString('de-CH') + ' €';
+const priceOf = (vols) => vols.reduce((a, v) => a + price(v), 0);
+/* Pflichtfälle für die Vorführung: füllen nur die Eingaben, geprüft wird mit dem echten "Prüfen". */
+const PRESETS = [
+  { id: 'normal', name: 'Normalfall', boxes: [['3.0', '2.5', '2.4'], ['1.5', '1.5', '2.0']] },
+  { id: 'exact', name: 'Exakter Grenzwert', boxes: [['2.0', '2.0', '2.5'], ['2.0', '1.0', '2.0']] },
+  { id: 'below', name: 'Knapp darunter', boxes: [['2.0', '2.0', '2.5'], ['1.8', '1.0', '2.0']] },
+  { id: 'above', name: 'Knapp darüber', boxes: [['2.0', '2.0', '2.5'], ['1.5', '1.5', '2.0']] },
+  { id: 'invalid', name: 'Ungültige Eingabe', boxes: [['3.0', '2.5', '-2.4']] },
+  { id: 'round', name: 'Rundung', boxes: [['2.0', '2.0', '2.5'], ['1.99', '1.0', '2.0']] }
+];
 const emptyBox = () => ({ mode: null, l: '', b: '', h: '' });
 const fresh = () => ({ step: 1, needStr: DEFAULT_NEED, boxes: [emptyBox()], busy: false, apiErr: false, showErr: false, res: null,
   form: { date: '', until: '', name: '', mail: '', pay: 'invoice' }, formErr: false, bookBusy: false, bookErr: false, resNo: '',
   editing: false, editForm: false, confirmCancel: false });
+/* Die eine Fachregel: passt, wenn Summe >= Bedarf; knapp, wenn |Summe - Bedarf| <= 0.7 (Ränder 13.3 und 14.7 gehören dazu).
+   Entschieden wird auf dem exakten API-Wert, nie auf einer Anzeige. EPS fängt nur Gleitkomma-Rauschen ab
+   (Eingaben haben höchstens 2 Nachkommastellen, echte Abstände sind >= 1e-6). */
+const EPS = 1e-9;
+function decide(total, need) {
+  const diff = total - need;
+  return { diff: diff, fits: diff >= -EPS, knapp: Math.abs(diff) <= ZONE + EPS, zero: Math.abs(diff) <= EPS };
+}
 /* Bestehende Reservierung (eine pro Gerät), nur lokal gespeichert. */
 const KEY_R = 'lagerraum-box-check-reservierung-v1';
-let BOOKING = null, UNDO = null, FLASH = '';
+let BOOKING = null, UNDO = null, FLASH = '', DRAFT = null;
 try { BOOKING = JSON.parse(localStorage.getItem(KEY_R) || 'null'); } catch (e) { BOOKING = null; }
-/* Stornierte Reservierung bleibt wiederherstellbar, auch nach Neuladen, bis sie ausgeblendet oder neu reserviert wird. */
+/* Stornierte Reservierung bleibt wiederherstellbar, auch nach Neuladen, bis sie ausgeblendet oder neu reserviert wird.
+   Gespeichert wird dafür nur das Nötigste: Nummer, Boxen, Ergebnis, Zeitraum, Zahlungsart. Name und E-Mail nicht. */
 const KEY_U = 'lagerraum-box-check-storniert-v1';
 try { UNDO = JSON.parse(localStorage.getItem(KEY_U) || 'null'); } catch (e) { UNDO = null; }
-function saveUndo() { try { if (UNDO) localStorage.setItem(KEY_U, JSON.stringify(UNDO)); else localStorage.removeItem(KEY_U); } catch (e) { /* ohne Speicher nur bis zum Neuladen */ } }
-/* Ältere gespeicherte Reservierungen ohne neue Felder ergänzen. */
+const minimal = (b) => ({ resNo: b.resNo, needStr: b.needStr, boxes: b.boxes, res: b.res, form: { date: b.form.date, until: b.form.until, pay: b.form.pay, name: '', mail: '' } });
+function saveUndo() { try { if (UNDO) localStorage.setItem(KEY_U, JSON.stringify(minimal(UNDO))); else localStorage.removeItem(KEY_U); } catch (e) { /* ohne Speicher nur bis zum Neuladen */ } }
+/* Gespeicherte Reservierungen prüfen: nur bekannte Boxarten, Ergebnis neu nach der einen Regel. */
 function normBooking(b) {
   const okStr = (x) => typeof x === 'string';
-  if (!b || typeof b !== 'object' || !okStr(b.resNo) || !b.form || !b.res || !Array.isArray(b.boxes) || !b.boxes.length) return null;
+  if (!b || typeof b !== 'object' || !okStr(b.resNo) || !b.form || !b.res || !Array.isArray(b.boxes) || !b.boxes.length || b.boxes.length > MAX_BOXES) return null;
   b.form = Object.assign({ date: '', until: '', name: '', mail: '', pay: 'invoice' }, b.form);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(String(b.form.date)) || !okStr(b.form.name) || !okStr(b.form.mail)) return null;
   if (b.form.until && !/^\d{4}-\d{2}-\d{2}$/.test(String(b.form.until))) b.form.until = '';
-  if (!Array.isArray(b.res.vols) || b.res.vols.length !== b.boxes.length || typeof b.res.total !== 'number' || typeof b.res.need !== 'number') return null;
-  b.res = Object.assign({ odd: [], over: null }, b.res);
+  if (!PAYS.some((p) => p.id === b.form.pay)) b.form.pay = 'invoice';
+  b.boxes = b.boxes.map((x) => ({ mode: okMode(x && x.mode), l: String((x && x.l) || ''), b: String((x && x.b) || ''), h: String((x && x.h) || '') }));
+  if (b.boxes.some((x) => !x.mode)) return null;
+  if (!Array.isArray(b.res.vols) || b.res.vols.length !== b.boxes.length || !b.res.vols.every((v) => typeof v === 'number' && isFinite(v)) || typeof b.res.total !== 'number' || typeof b.res.need !== 'number') return null;
+  b.res = Object.assign({ odd: [], over: null }, b.res, decide(b.res.total, b.res.need));
   b.needStr = String(b.needStr || b.res.need);
   return b;
 }
-BOOKING = normBooking(BOOKING); UNDO = normBooking(UNDO);
 function saveBooking() { try { if (BOOKING) localStorage.setItem(KEY_R, JSON.stringify(BOOKING)); else localStorage.removeItem(KEY_R); } catch (e) { /* ohne Speicher gilt die Reservierung nur bis zum Neuladen */ } }
-/* Demo-Konto mit erfundenen Angaben der Persona. Kein Passwort, nichts verlässt das Gerät. Konto ist optional. */
+/* Demo-Konto mit erfundenen Angaben der Persona. Anmelden nimmt jede nicht leere E-Mail und jedes Passwort an;
+   das Passwort wird nirgends gespeichert, nichts verlässt das Gerät. Konto ist optional. */
 const KEY_A = 'lagerraum-box-check-konto-v1';
-const DEMO = { name: 'Julia Brandt', mail: 'julia.brandt@beispiel.ch', phone: '+49 7621 555 01 23', street: 'Musterstrasse 12', zip: '79576', city: 'Weil am Rhein', pay: 'card' };
+/* Übergabe-Standort, erfunden: steht in der Bestätigung und im Kalendereintrag. */
+const SITE = { name: 'Lagerraum Basel Nord', street: 'Rheinlagerweg 7', city: '4057 Basel', hours: 'Mo–Fr 7.00–19.00 Uhr, Sa 8.00–14.00 Uhr', code: 'Mit Zugangscode täglich 6.00–22.00 Uhr, auch ausserhalb der Hotline-Zeiten', phone: '+41 61 555 47 20' };
+const DEMO = { name: 'Julia Brandt', mail: 'julia.brandt@rheinpost.de', phone: '+49 7621 555 01 23', street: 'Musterstrasse 12', zip: '79576', city: 'Weil am Rhein', pay: 'card' };
 /* Zahlungsarten: nur vorgegebene Demo-Einträge zur Auswahl. Bewusst kein Feld für Karten- oder Kontonummern,
    damit im Test niemand echte Zahlungsdaten eintippt. */
 const PAYS = [
   { id: 'invoice', label: 'Rechnung per E-Mail', sub: 'Kein Zahlungsmittel hinterlegt' },
-  { id: 'card', label: 'Kreditkarte', sub: 'Endet auf 1234 (Demo)' },
-  { id: 'debit', label: 'Lastschrift', sub: 'Konto endet auf 5678 (Demo)' }
+  { id: 'card', label: 'Kreditkarte', sub: 'Endet auf 1234' },
+  { id: 'debit', label: 'Lastschrift', sub: 'Konto endet auf 5678' }
 ];
+BOOKING = normBooking(BOOKING); UNDO = normBooking(UNDO);
+/* Ein Storno-Eintrag aus v1 enthielt noch Name und E-Mail: beim Laden auf die Minimalfassung bringen, unlesbare Einträge entfernen. */
+if (UNDO) { UNDO.form.name = ''; UNDO.form.mail = ''; }
+try { if (localStorage.getItem(KEY_U) !== null) saveUndo(); } catch (e) { /* ohne Speicher nichts zu bereinigen */ }
 const payLabel = (id) => { const p = PAYS.find((x) => x.id === id) || PAYS[0]; return p.label + (p.id === 'invoice' ? '' : ' · ' + p.sub); };
 const payHtml = (cur) => '<div class="pays" role="group" aria-label="Zahlungsart">' + PAYS.map((p) => '<button type="button" class="chip" aria-pressed="' + (cur === p.id) + '" data-act="pay" data-id="' + p.id + '"><strong>' + p.label + '</strong><span>' + p.sub + '</span></button>').join('') + '</div>';
 let ACCOUNT = null;
@@ -300,15 +440,33 @@ function saveAccount() { try { if (ACCOUNT) localStorage.setItem(KEY_A, JSON.str
 const initials = (n) => String(n).trim().split(/\s+/).map((w) => w[0] || '').join('').slice(0, 2).toUpperCase();
 const dateDe = (s) => { const d = String(s).split('-'); return d[2] + '.' + d[1] + '.' + d[0]; };
 let S = fresh();
-/* Simulation (nur mit ?test bedienbar): bleibt über "Neue Prüfung" hinweg erhalten. */
-const SIM = { apiErr: false, bookErr: false, delay: 500 };
+/* Simulation (nur mit ?demo/?test bedienbar): bleibt über "Neue Berechnung" hinweg erhalten.
+   fixed: feste Antwortzeit für automatische Tests, sonst 300-800 ms wie ein echtes Netz, langsam 3 s. */
+const SIM = { apiErr: false, bookErr: false, slow: false, fixed: null };
+const latency = () => (SIM.fixed !== null ? SIM.fixed : (SIM.slow ? 3000 : 300 + Math.round(Math.random() * 500)));
+/* Der Stand, dessen Prüfung gerade unterwegs ist: nur er darf "beschäftigt" sein. */
+let PENDING = null;
+/* Volumen zentimetergenau in ganzen Zahlen: 1.99 × 1.0 × 2.0 ergibt exakt 3.98, kein Gleitkomma-Rest. */
+const volCm = (l, b, h) => (Math.round(l * 100) * Math.round(b * 100) * Math.round(h * 100)) / 1e6;
 
-/* ---- API: hier den echten Endpunkt aus dem DevOps-Teil einsetzen. Ein Aufruf pro Box. ---- */
+/* ---- API: die Volumen-API des Kurses (math-formulas, POST /v1/cuboid/volume), ein Aufruf pro Box. ----
+   Der Aufruf geht an einen Server-Proxy auf julianthaesler.com; er hält den Basic-Zugang der API, der Browser sieht ihn nie.
+   Echte Anfrage im Normalbetrieb und mit ?demo; die Schalter im Demo-Panel (API-Fehler, langsam) wirken davor.
+   Simuliert nur für die automatischen Tests: ?test oder ?sim, oder lokal (localhost/Datei) ohne ?api=live. */
+const API_URL = 'https://julianthaesler.com/lagerraum-api/v1/cuboid/volume';
+const LOCAL = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+const API_SIMULATED = /[?&](test|sim)\b/.test(location.search) || (LOCAL && !/[?&]api=live\b/.test(location.search));
+function apiLive(l, b, h) {
+  return fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ a: l, b: b, c: h }), credentials: 'omit', cache: 'no-store' })
+    .then((r) => { if (!r.ok) throw new Error('API-Fehler ' + r.status); return r.json(); })
+    .then((j) => { if (j && j.messageOutputList && j.messageOutputList.length) throw new Error('API meldet: ' + j.messageOutputList.map((m) => m.message).join(', ')); return j; });
+}
 function apiVolume(l, b, h) {
   const call = new Promise((resolve, reject) => setTimeout(() => {
     if (SIM.apiErr) reject(new Error('API nicht erreichbar'));
-    else resolve({ volume: Math.round(l * b * h * 1e6) / 1e6 });
-  }, SIM.delay));
+    else if (API_SIMULATED) resolve({ volume: volCm(l, b, h) });
+    else apiLive(l, b, h).then(resolve, reject);
+  }, API_SIMULATED ? latency() : (SIM.slow ? 3000 : 0)));
   /* Hängt die Verbindung, endet der Aufruf nach 8 s im selben Fehlerzustand wie ein API-Fehler. */
   const timeout = new Promise((resolve, reject) => setTimeout(() => reject(new Error('Zeitüberschreitung')), 8000));
   return Promise.race([call, timeout]);
@@ -334,23 +492,32 @@ const dimNum = (s) => num(s, 100, 'm', '2.5');
 const needNum = () => num(S.needStr, 500, 'm³', '14 oder 12.5');
 const f2 = (v) => v.toFixed(2).replace(/0$/, '');
 /* Anzeige darf der Entscheidung nie widersprechen: 13.996 wird nicht zu "14.0". */
+/* Verglichen wird mit derselben Regel wie das Urteil (decide, mit EPS): 13.999999999999998 ist "14.0", nicht "knapp unter". */
+/* Auch die Knappzone zählt: 13.2996 ist ausserhalb und wird nicht zu "13.3" (Rand). Volumen sind kubikzentimetergenau, 6 Stellen reichen immer. */
 function fmtTotal(v, need) {
-  let s = f2(v);
-  if ((Number(s) >= need) !== (v >= need)) s = v.toFixed(3);
-  if ((Number(s) >= need) !== (v >= need)) s = 'knapp unter ' + f2(need);
-  return s;
+  const want = decide(v, need);
+  const same = (s) => { const x = decide(Number(s), need); return x.fits === want.fits && x.knapp === want.knapp; };
+  for (let d = 2; d <= 6; d++) { const s = d === 2 ? f2(v) : v.toFixed(d); if (same(s)) return s; }
+  return want.fits ? v.toFixed(6) : 'knapp unter ' + f2(need);
 }
-function fmtDiff(a) {
-  if (a === 0) return '0.0';
-  for (let d = 1; d <= 3; d++) { const s = a.toFixed(d); if (Number(s) > 0) return s; }
-  return 'unter 0.001';
+/* Differenz mit zwei Nachkommastellen: 0.35 bleibt 0.35, 0.71 ist nicht 0.7 (sonst sähen 14.7 und 14.71 gleich aus). */
+/* Mit knapp (true/false) bleibt die Differenz auf ihrer Seite des Zonenrands 0.7: 0.7004 ausserhalb wird nicht zu "0.7". */
+function fmtDiff(a, knapp) {
+  if (a <= EPS) return '0.0';
+  const side = (s) => knapp === undefined || (Number(s) <= ZONE + EPS) === knapp;
+  for (let d = 2; d <= 6; d++) {
+    const s = d === 2 ? f2(a) : a.toFixed(d);
+    if (Number(s) > 0 && side(s)) return s;
+    if (d === 3 && !(Number(s) > 0)) return 'unter 0.001';
+  }
+  return a.toFixed(6);
 }
 function boxBad(box) {
   if (!box.mode) return 'Bitte eine Grösse wählen';
   /* Jedes fehlerhafte Feld wird genannt, nicht nur das erste. */
   return ['l', 'b', 'h'].filter((x) => dimNum(box[x]).bad).map((k) => LABELS[k] + ': ' + dimNum(box[k]).bad).join(' · ');
 }
-/* Plausibilität: gültig für die Fachregel, aber unüblich für eine Lagerbox. Warnt nur, blockiert nie.
+/* Plausibilität: gültig für die Fachregel, aber unüblich für ein Lagerabteil. Warnt nur, blockiert nie.
    Schwellen sind eigene Annahmen (nicht aus dem Steckbrief): Seite über 10 m oder unter 0.3 m, Höhe über 4 m. */
 function plaus(box) {
   if (box.mode !== 'own') return '';
@@ -359,18 +526,19 @@ function plaus(box) {
   const v = { l: raw(box.l), b: raw(box.b), h: raw(box.h) };
   const ks = ['l', 'b', 'h'].filter((k) => v[k] !== undefined);
   const big = ks.find((k) => v[k] > 10);
-  if (big) return LABELS[big] + ' ' + f2(v[big]) + ' m ist sehr gross für eine Lagerbox. Masse bitte in Metern, z. B. 2.5 statt 250.';
+  if (big) return LABELS[big] + ' ' + f2(v[big]) + ' m ist sehr gross für ein Lagerabteil. Masse bitte in Metern, z. B. 2.5 statt 250.';
   const small = ks.find((k) => v[k] < 0.3);
-  if (small) return LABELS[small] + ' ' + f2(v[small]) + ' m ist sehr klein für eine Lagerbox. Masse bitte in Metern, z. B. 0.8.';
-  if (v.h > 4) return 'Höhe ' + f2(v.h) + ' m ist ungewöhnlich hoch für eine Lagerbox. Bitte prüfen.';
+  if (small) return LABELS[small] + ' ' + f2(v[small]) + ' m ist sehr klein für ein Lagerabteil. Masse bitte in Metern, z. B. 0.8.';
+  if (v.h > 4) return 'Höhe ' + f2(v.h) + ' m ist ungewöhnlich hoch für ein Lagerabteil. Bitte prüfen.';
   return '';
 }
 const fromCat = (c) => ({ mode: c.id, l: c.l, b: c.b, h: c.h });
 const dims = (b) => esc(b.l) + ' × ' + esc(b.b) + ' × ' + esc(b.h) + ' m';
-const boxLabel = (b, i) => NAMES[i] + (b.mode && b.mode !== 'own' ? ' (' + b.mode + ')' : '') + ' · ' + dims(b);
+const boxLabel = (b, i) => NAMES[i] + (b.mode && b.mode !== 'own' ? ' · ' + sizeName(esc(b.mode)) : '') + ' · ' + dims(b);
 const ICON_OK = '<svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>';
 const ICON_NO = '<svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M8 8l8 8M16 8l-8 8"/></svg>';
-const ARROW = ''; /* Hauptaktionen tragen nur ihren Text */
+const ICON_NEAR = '<svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18.2v.1"/></svg>';
+const ARROW = '';/* Hauptaktionen tragen nur ihren Text */
 const MINUS = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14"/></svg>';
 const PLUS = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
 
@@ -384,34 +552,36 @@ function recommend(need) {
   };
   rec(0, []);
   const sum = (o) => Math.round(o.reduce((s, c) => s + c.vol, 0) * 1e6) / 1e6;
-  const pick = (min) => opts.filter((o) => sum(o) >= min).sort((x, y) => x.length - y.length || sum(x) - sum(y))[0]; /* zuerst möglichst wenige Boxen, dann möglichst wenig Volumen */
-  const o = pick(need + ZONE + 1e-9) || pick(need);
+  const pick = (safe) => opts.filter((o) => { const d = decide(sum(o), need); return d.fits && (!safe || !d.knapp); }).sort((x, y) => x.length - y.length || sum(x) - sum(y))[0]; /* zuerst möglichst wenige Boxen, dann möglichst wenig Volumen */
+  const o = pick(true) || pick(false);
   return o ? { boxes: o.slice().sort((x, y) => y.vol - x.vol), total: sum(o) } : null;
 }
+/* Katalog-Vorschlag erst nach einem ersten Ergebnis (S.seen): vorher wirkt er wie ein Drängen zur grossen Box. */
 function recoHtml() {
   const n = needNum();
-  if (n.bad) return '';
+  if (n.bad || !S.seen) return '';
   const r = recommend(n.n);
   if (!r) return '<span>Für ' + f2(n.n) + ' m³ reicht keine Standardkombination. Gib eigene Masse ein.</span>';
   const same = S.boxes.length === r.boxes.length && r.boxes.every((c, i) => S.boxes[i].mode === c.id);
   if (same) return '';
-  const res = Math.round((r.total - n.n) * 1e6) / 1e6;
-  return '<span><span class="small">Vorschlag mit Reserve</span><br><strong>' + r.boxes.map((c) => sizeName(c.id)).join(' + ') + ', ' + f2(r.total) + ' m³</strong><br><span class="small">' + f2(res) + ' m³ mehr als dein Bedarf</span></span>' +
+  const res = r.total - n.n;
+  return '<span><span class="small">Kleinste Auswahl mit Reserve</span><br><strong>' + r.boxes.map((c) => sizeName(c.id)).join(' + ') + ', ' + f2(r.total) + ' m³</strong><br><span class="small">' + f2(res) + ' m³ Reserve · ' + eur(priceOf(r.boxes.map((c) => c.vol))) + ' pro Monat</span></span>' +
     '<button type="button" class="link" data-act="reco">Übernehmen</button>';
 }
 
 /* "Ist 14 viel?": Bedarf in Umzugskartons übersetzen (1 Karton ≈ 0.08 m³). */
-function needHint() { return needNum().bad ? '' : 'Zum Vergleich: Ein Umzugskarton fasst etwa 0.08 m³, Möbel kommen dazu.'; }
+function needHint() { const n = needNum(); return n.bad ? '' : '≈ ' + Math.round(n.n / 0.08) + ' Umzugskartons (1 Karton ≈ 0.08 m³)'; }
 /* Kalendereintrag der Reservierung als .ics-Datei (ganztägig am Einlagerungstag). */
 function downloadIcs() {
   const d = S.form.date.replace(/-/g, '');
   /* Mit Enddatum deckt der Eintrag den ganzen Zeitraum ab (DTEND ist bei ganztägigen Terminen exklusiv). */
   const next = new Date((S.form.until || S.form.date) + 'T00:00:00Z'); next.setUTCDate(next.getUTCDate() + 1);
   const d2 = next.toISOString().slice(0, 10).replace(/-/g, '');
-  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Lagerraum Box-Check Prototyp//DE', 'BEGIN:VEVENT',
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Lagerraum Abteil-Check Prototyp//DE', 'BEGIN:VEVENT',
     'UID:' + S.resNo + '@lagerraum-prototyp', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z',
     'DTSTART;VALUE=DATE:' + d, 'DTEND;VALUE=DATE:' + d2,
     'SUMMARY:Einlagern Lagerraum (' + S.resNo + ')',
+    'LOCATION:' + SITE.name + '\\, ' + SITE.street + '\\, ' + SITE.city,
     'DESCRIPTION:' + S.boxes.map((b, i) => NAMES[i] + ' ' + ['l', 'b', 'h'].map((k) => dimNum(b[k]).n).join(' x ') + ' m').join('\\, ') + '. Prototyp\\, keine echte Buchung.',
     'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
   const a = document.createElement('a');
@@ -424,13 +594,12 @@ function downloadIcs() {
 /* App-Rahmen: Startbereiche zeigen die Marke, tiefere Screens Zurück-Pfeil und Titel; unten drei Bereiche. */
 function renderSteps() {
   const deep = S.step === 2 || S.step === 3 || (S.step === 1 && S.editing && BOOKING);
-  const title = S.step === 1 ? 'Boxen ändern' : (S.step === 2 ? 'Ergebnis' : (S.editForm ? 'Reservierung ändern' : 'Reservieren'));
+  const title = S.step === 1 ? 'Abteile ändern' : (S.step === 2 ? 'Ergebnis' : (S.editForm ? 'Reservierung ändern' : 'Reservieren'));
   document.getElementById('back').hidden = !deep;
   document.getElementById('mark').hidden = deep;
-  document.getElementById('proto').hidden = deep;
   const t = document.getElementById('title'); t.hidden = !deep; t.textContent = deep ? title : '';
-  document.getElementById('acct-nm').textContent = ACCOUNT ? ACCOUNT.name.trim().split(/\s+/)[0] : 'Anmelden';
-  document.getElementById('acct').setAttribute('aria-label', ACCOUNT ? 'Konto von ' + ACCOUNT.name : 'Anmelden');
+  document.getElementById('acct-nm').textContent = ACCOUNT ? ACCOUNT.name.trim().split(/\s+/)[0] : 'Konto';
+  document.getElementById('acct').setAttribute('aria-label', ACCOUNT ? 'Konto von ' + ACCOUNT.name : 'Konto');
   const inBooking = S.step === 4 || S.editing || S.editForm;
   const cur = S.step === 5 ? 'acct' : (inBooking ? 'tab-booking' : 'tab-check');
   ['tab-check', 'tab-booking', 'acct'].forEach((id) => { const b = document.getElementById(id); if (id === cur) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
@@ -441,82 +610,107 @@ function toast(msg) {
   el.textContent = msg; el.classList.add('show');
   clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
 }
-/* Box massstäblich in Isometrie, daneben eine Person (1.75 m): Grösse sehen statt Kubikmeter lesen.
-   Alle Zeichnungen teilen denselben Massstab und Ausschnitt, damit S bis XL vergleichbar bleiben. */
-function isoBox(l, b, h) {
-  const s = 17, c = 0.866;
-  const P = (x, y, z) => ((x - y) * c * s).toFixed(1) + ',' + ((x + y) * 0.5 * s - z * s).toFixed(1);
-  const poly = (pts, fill) => '<polygon points="' + pts.join(' ') + '" fill="' + fill + '"/>';
+/* Box von vorn (Breite × Höhe) neben einer Person (1.62 m, beschriftet): Grösse sehen statt Kubikmeter lesen.
+   Alle Zeichnungen teilen denselben Massstab (13 px pro Meter), damit S bis XL vergleichbar bleiben. */
+function frontBox(l, h) {
+  /* Lagerabteil von vorn: Rahmen (0.12 m), geschlossenes Rolltor mit Lamellen alle 0.2 m und Griff, Bodenlinie. Tor = Front minus Rahmen. */
+  const s = 13, base = 50, w = l * s, ht = h * s, f = 0.12 * s, x0 = 1.5, y0 = base - ht, dw = w - 2 * f, dy = y0 + f;
   let slats = '';
-  for (let z = 0.3; z < h - 0.05; z += 0.3) slats += '<path d="M' + P(0, b, z).replace(',', ' ') + 'L' + P(l, b, z).replace(',', ' ') + '" stroke="#fff" stroke-opacity=".4" stroke-width="1"/>';
-  const fx = (3.0 + 0.55 - 0.0) * c * s, fy = (3.0 + 0.55) * 0.5 * s; /* Person steht immer an derselben Stelle rechts vorn */
-  const person = '<g fill="#171B20" fill-opacity=".8"><circle cx="' + (fx + 14).toFixed(1) + '" cy="' + (fy - 1.62 * s + 2).toFixed(1) + '" r="2.4"/><rect x="' + (fx + 11.2).toFixed(1) + '" y="' + (fy - 1.45 * s + 2).toFixed(1) + '" width="5.6" height="' + (1.45 * s).toFixed(1) + '" rx="2.4"/></g>';
-  return '<svg aria-hidden="true" viewBox="-40 -44 116 96" preserveAspectRatio="xMidYMax meet">' +
-    poly([P(0, 0, h), P(l, 0, h), P(l, b, h), P(0, b, h)], '#C7D6E8') +
-    poly([P(0, b, 0), P(l, b, 0), P(l, b, h), P(0, b, h)], '#1F4E8C') + slats +
-    poly([P(l, 0, 0), P(l, b, 0), P(l, b, h), P(l, 0, h)], '#163A69') + person + '</svg>';
+  for (let y = dy + 0.2 * s; y < base - 1; y += 0.2 * s) slats += '<path d="M' + (x0 + f).toFixed(1) + ' ' + y.toFixed(1) + 'h' + dw.toFixed(1) + '" stroke="#fff" stroke-opacity=".35" stroke-width=".8"/>';
+  const ph = 1.62 * s, px = 66;
+  return '<svg aria-hidden="true" viewBox="0 0 76 52" preserveAspectRatio="xMinYMax meet">' +
+    '<rect x="' + x0 + '" y="' + y0.toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + ht.toFixed(1) + '" fill="#DCE5E4" stroke="#0D5566" stroke-width="1.2"/>' +
+    '<rect x="' + (x0 + f).toFixed(1) + '" y="' + dy.toFixed(1) + '" width="' + dw.toFixed(1) + '" height="' + (base - dy).toFixed(1) + '" fill="#0D5566"/>' + slats +
+    '<rect x="' + (x0 + w / 2 - 2.5).toFixed(1) + '" y="' + (base - 2.6).toFixed(1) + '" width="5" height="1.2" rx=".6" fill="#fff" fill-opacity=".85"/>' +
+    '<path d="M0 50.5h76" stroke="#56615E" stroke-width="1.2"/>' +
+    '<g fill="#18211F" fill-opacity=".75"><circle cx="' + px + '" cy="' + (base - ph + 2.4).toFixed(1) + '" r="2.4"/><rect x="' + (px - 2.6) + '" y="' + (base - ph + 5.4).toFixed(1) + '" width="5.2" height="' + (ph - 5.4).toFixed(1) + '" rx="2.4"/></g>' +
+    '<text x="76" y="' + (base - ph - 3).toFixed(1) + '" text-anchor="end" font-size="12" font-weight="600" fill="#56615E">1.62 m</text></svg>';
 }
 
 function view1() {
   const nb = S.showErr ? needNum().bad : '';
   const boxes = S.boxes.map((b, i) => {
-    const chips = CATALOG.map((c) => '<button type="button" class="chip" aria-pressed="' + (b.mode === c.id) + '" data-act="size" data-i="' + i + '" data-id="' + c.id + '">' + isoBox(Number(c.l), Number(c.b), Number(c.h)) + '<b>' + sizeName(c.id) + '</b><strong>' + f2(c.vol) + ' m³</strong><span>' + c.l + ' × ' + c.b + ' × ' + c.h + ' m</span></button>').join('') +
-      '<button type="button" class="chip wide" aria-pressed="' + (b.mode === 'own') + '" data-act="own" data-i="' + i + '">Eigene Masse eingeben</button>';
+    const own = b.mode === 'own';
+    const chips = CATALOG.map((c) => '<button type="button" class="chip" aria-pressed="' + (b.mode === c.id) + '" data-act="size" data-i="' + i + '" data-id="' + c.id + '">' + frontBox(Number(c.l), Number(c.h)) + '<b>' + sizeName(c.id) + '</b><strong>' + f2(c.vol) + ' m³ · <span class="price">' + eur(price(c.vol)) + '</span> pro Monat</strong><span>' + c.l + ' × ' + c.b + ' × ' + c.h + ' m · <span style="white-space:nowrap">≈ ' + Math.round(c.vol / 0.08) + ' Kartons</span></span><em>' + LIKE[c.id] + '</em></button>').join('');
     const field = (k) => '<label>' + LABELS[k] + ' (m)<input type="text" inputmode="decimal" autocomplete="off" maxlength="8" aria-describedby="err' + i + ' warn' + i + '" data-i="' + i + '" data-k="' + k + '" value="' + esc(b[k]) + '"' + (S.showErr && dimNum(b[k]).bad ? ' class="bad" aria-invalid="true"' : '') + '></label>';
-    return '<section class="card" aria-label="' + NAMES[i] + '">' +
-      '<div class="row"><h2>' + NAMES[i] + '</h2>' + (S.boxes.length > 1 ? '<button type="button" class="link" data-act="remove" data-i="' + i + '">Entfernen</button>' : '') + '</div>' +
-      '<div class="chips">' + chips + '</div>' +
-      (b.mode === 'own' ? '<div class="dims">' + field('l') + field('b') + field('h') + '</div><p class="hintwarn" role="status" id="warn' + i + '">' + esc(plaus(b)) + '</p>' : '') +
-      '<p class="err" role="alert" id="err' + i + '">' + (S.showErr ? esc(boxBad(b)) : '') + '</p></section>';
+    return '<div class="boxq" role="group" aria-label="' + NAMES[i] + '">' +
+      /* Kopfzeile "Box n" erst ab zwei Boxen: mit einer Box spart das die Zeile, die auf kleinen Handys die erste Grösse unter die Leiste schiebt. */
+      (S.boxes.length > 1 ? '<div class="row"><h2>' + NAMES[i] + '</h2><button type="button" class="link" data-act="remove" data-i="' + i + '" aria-label="' + NAMES[i] + ' entfernen">Entfernen</button></div>' : '') +
+      (own ? '<div class="card dimcard"><div class="dims">' + field('l') + field('b') + field('h') + '</div><p class="hintwarn" role="status" id="warn' + i + '">' + esc(plaus(b)) + '</p></div>' : '<div class="chips">' + chips + '</div>') +
+      /* Umschalter unter der Liste: so steht die erste Grösse auch auf kleinen Handys über der Aktionsleiste. */
+      '<div class="seg2" role="group" aria-label="' + NAMES[i] + ': Angabe"><button type="button" aria-pressed="' + !own + '" data-act="modeCat" data-i="' + i + '">Grösse wählen</button><button type="button" aria-pressed="' + own + '" data-act="own" data-i="' + i + '">Eigene Masse</button></div>' +
+      '<p class="err" role="alert" id="err' + i + '">' + (S.showErr ? esc(boxBad(b)) : '') + '</p></div>';
   }).join('');
   return '<main>' +
-    '<h1 tabindex="-1">Passt dein Hausrat in die Box?</h1>' +
-    /* Drei Ebenen: Statuszeile (grau), Reservierung (dunkel), Vorschlag (gelb). */
+    '<h1 tabindex="-1">Passt dein Hausrat ins Lagerabteil?</h1><p class="intro">Zwei Fragen, dann weisst du es. Ohne Konto.</p>' +
+    /* Statuszeilen: Storno (weiss), Hinweis (weiss), Reservierung (Petrol-Rand), Vorschlag (Petrol-Ton). */
     (UNDO && !BOOKING ? '<div class="reco info" role="status"><span>Reservierung ' + esc(UNDO.resNo) + ' storniert.</span><span class="pair"><button type="button" class="link" data-act="undoCancel">Rückgängig</button><button type="button" class="link" data-act="hideUndo" aria-label="Hinweis zur stornierten Reservierung ausblenden">Ausblenden</button></span></div>' : '') +
     (FLASH ? '<div class="reco info" role="status"><span>' + esc(FLASH) + '</span></div>' : '') +
     (S.restored ? '<div class="reco info"><span>Deine letzte Eingabe ist noch da.</span><button type="button" class="link" data-act="reset">Neu beginnen</button></div>' : '') +
-    (BOOKING && S.editing ? '<div class="reco res"><span><span class="small">Du änderst die Boxen der Reservierung</span><br><strong>' + esc(BOOKING.resNo) + '</strong></span><button type="button" class="link" data-act="openBooking">Abbrechen</button></div>'
+    (BOOKING && S.editing ? '<div class="reco res"><span><span class="small">Du änderst die Abteile der Reservierung</span><br><strong>' + esc(BOOKING.resNo) + '</strong></span><button type="button" class="link" data-act="openBooking">Abbrechen</button></div>'
       : (BOOKING ? '<div class="reco res"><span><span class="small">Deine Reservierung</span><br><strong>' + esc(BOOKING.resNo) + ' · ab ' + esc(dateDe(BOOKING.form.date)) + '</strong></span><button type="button" class="link" data-act="openBooking">Ansehen</button></div>' : '')) +
-    '<section class="card"><label for="need" style="font-size:15px;color:var(--ink)">Dein Platzbedarf (geschätzt)</label>' +
-    '<div class="needrow"><input id="need" type="text" inputmode="decimal" autocomplete="off" maxlength="8" aria-describedby="needErr needHint" data-need="1" value="' + esc(S.needStr) + '"' + (nb ? ' class="bad" aria-invalid="true"' : '') + '><span class="unit">m³</span>' +
+    '<section class="q"><div class="qh"><label for="need">Wie viel hast du?<small>Die Schätzung deiner Umzugsfirma</small></label></div>' +
+    '<div class="card needcard"><div class="needrow">' +
     '<button type="button" class="sq" data-act="need-" aria-label="Platzbedarf um 0.5 Kubikmeter verkleinern">' + MINUS + '</button>' +
+    '<span class="needval"><input id="need" type="text" inputmode="decimal" autocomplete="off" maxlength="8" aria-describedby="needErr needHint" data-need="1" value="' + esc(S.needStr) + '"' + (nb ? ' class="bad" aria-invalid="true"' : '') + '><span class="unit">m³</span></span>' +
     '<button type="button" class="sq" data-act="need+" aria-label="Platzbedarf um 0.5 Kubikmeter vergrössern">' + PLUS + '</button></div>' +
-    '<p class="err" role="alert" id="needErr">' + esc(nb || '') + '</p><p class="small" id="needHint">' + needHint() + '</p></section>' +
+    '<p class="err" role="alert" id="needErr">' + esc(nb || '') + '</p><p class="small" id="needHint">' + needHint() + '</p></div></section>' +
     '<div class="reco" id="reco">' + recoHtml() + '</div>' +
-    boxes +
-    (S.boxes.length < MAX_BOXES ? '<button type="button" class="ghost" data-act="add">+ Weitere Box kombinieren</button>' : '<p class="lead" style="font-size:14px">Mehr als ' + MAX_BOXES + ' Boxen lassen sich online nicht kombinieren.</p>') +
-    '<p class="lead" style="font-size:14px">Geprüft wird das Volumen, nicht die Form deiner Möbel.</p>' +
-    '</main><div class="actions">' +
+    '<section class="q" aria-labelledby="qbox"><h2 id="qbox">Welches Abteil?<small>Bis zu ' + MAX_BOXES + ' Abteile lassen sich kombinieren.</small></h2>' + boxes + '</section>' +
+    (S.boxes.length < MAX_BOXES ? '<button type="button" class="ghost" data-act="add">' + PLUS + '<span>' + ['Zweites', 'Drittes', 'Viertes'][S.boxes.length - 1] + ' Abteil dazunehmen<small>Aus der Liste oder mit eigenen Massen</small></span></button>' : '<p class="fine">Mehr als ' + MAX_BOXES + ' Abteile lassen sich online nicht kombinieren.</p>') +
+    '<p class="fine">Geprüft wird das Volumen, nicht die Form deiner Möbel.</p>' +
+    '<div class="actions">' +
     (S.apiErr ? '<p class="alert" role="alert">' + NO_NET + '</p>' : '') +
-    '<p class="small" id="pickSum">' + pickSum() + '</p>' +
-    '<button type="button" class="btn" data-act="check"' + (S.busy || nothingPicked() ? ' disabled' : '') + '><span>' + (S.busy ? 'Wird geprüft …' : (nothingPicked() ? 'Zuerst eine Grösse wählen' : (S.apiErr ? 'Nochmal prüfen' : 'Prüfen, ob es passt'))) + '</span>' + ARROW + '</button></div>';
+    '<div class="small sumrow" id="pickSum">' + pickSum() + '</div>' +
+    '<button type="button" class="btn" data-act="check"' + (S.busy || nothingPicked() ? ' disabled' : '') + '>' + (S.busy ? SPIN : '') + '<span>' + (S.busy ? 'Wird geprüft …' : (nothingPicked() ? 'Zuerst unten eine Grösse wählen' : (S.apiErr ? 'Nochmal prüfen' : 'Prüfen, ob es passt'))) + '</span>' + ARROW + '</button></div></main>';
 }
+
+const SPIN = '<span class="spin" aria-hidden="true"></span>';
 const nothingPicked = () => S.boxes.every((b) => !b.mode);
-/* Zwischensumme vor dem Prüfen, nur aus Katalogwerten. Eigene Masse rechnet erst die API. */
+/* Vorschau-Volumen einer Box: Katalogwert oder eigene Masse, sobald alle drei gültig sind. Geprüft wird trotzdem über die API. */
+function boxVol(b) {
+  if (!b.mode) return null;
+  if (b.mode !== 'own') { const c = CATALOG.find((x) => x.id === b.mode); return c ? c.vol : null; }
+  const p = ['l', 'b', 'h'].map((k) => dimNum(b[k]));
+  return p.some((x) => x.bad) ? null : volCm(p[0].n, p[1].n, p[2].n);
+}
+/* Laufende Summe vor dem Prüfen: auch für eigene Masse, sobald alle Werte gültig sind. */
 function pickSum() {
   const picked = S.boxes.filter((b) => b.mode);
   if (!picked.length) return '';
-  if (picked.some((b) => b.mode === 'own')) return picked.length + (picked.length === 1 ? ' Box' : ' Boxen') + ' gewählt, Volumen nach dem Prüfen';
-  const sum = Math.round(picked.reduce((a, b) => a + CATALOG.find((c) => c.id === b.mode).vol, 0) * 1e6) / 1e6;
-  return 'Gewählt: ' + f2(sum) + ' m³ laut Katalog' + (needNum().bad ? '' : ' · Bedarf ' + f2(needNum().n) + ' m³');
+  /* Ausgefüllt, aber ungültig: den echten Fehler mit Feld nennen und den Sprung dorthin anbieten. "Fehlt noch" nur für leere Felder. */
+  for (let i = 0; i < S.boxes.length; i++) {
+    const b = S.boxes[i];
+    const k = b.mode === 'own' && ['l', 'b', 'h'].find((x) => String(b[x]).trim() !== '' && dimNum(b[x]).bad);
+    if (k) {
+      const m = dimNum(b[k]).bad;
+      return '<span>' + NAMES[i] + ': ' + LABELS[k] + (/^Muss /.test(m) ? ' muss' + m.slice(4) : ': ' + m) + '</span><button type="button" class="link" data-act="jump" data-i="' + i + '" data-field="' + k + '">Zum Feld</button>';
+    }
+  }
+  const vols = S.boxes.map(boxVol);
+  const open = vols.map((v, i) => (v === null ? NAMES[i] : '')).filter(Boolean);
+  if (open.length) return open.join(', ') + ': ' + (open.length === 1 ? 'Grösse oder Masse fehlt noch' : 'Grössen oder Masse fehlen noch');
+  const sum = vols.reduce((a, v) => a + v, 0), n = needNum();
+  return 'Gewählt: ' + (n.bad ? f2(sum) : fmtTotal(sum, n.n)) + ' m³' + (n.bad ? '' : ' · Bedarf ' + f2(n.n) + ' m³');
 }
 
+/* Persona denkt in Umzugskartons: 1 Karton ≈ 0.08 m³ (60 × 40 × 34 cm), nur als Übersetzungshilfe. */
+const kartons = (v) => { const k = v / 0.08; return k < 1 ? 'weniger als 1 Umzugskarton' : 'etwa ' + Math.round(k) + ' Umzugskarton' + (Math.round(k) === 1 ? '' : 's'); };
 function texts(r) {
-  const d = fmtDiff(Math.abs(r.diff)) + ' m³', need = f2(r.need) + ' m³';
-  let cls, head, sub;
-  /* Persona denkt in Umzugskartons: 1 Karton ≈ 0.08 m³ (60 × 40 × 34 cm), nur als Übersetzungshilfe. */
-  const k = Math.abs(r.diff) / 0.08;
-  const kartons = k < 1 ? 'weniger als 1 Umzugskarton' : 'etwa ' + Math.round(k) + ' Umzugskarton' + (Math.round(k) === 1 ? '' : 's');
-  if (r.fits && !r.knapp) { cls = 'ok'; head = 'Passt'; sub = 'Dein Hausrat hat Platz, mit ' + d + ' Reserve.'; }
-  else if (r.fits) { cls = 'warn'; head = 'Passt, aber knapp'; sub = r.diff === 0 ? 'Genau auf der Grenze: keine Reserve.' : 'Rechnerisch reicht es, die Reserve ist nur ' + d + '.'; }
-  /* Jedes "passt nicht" ist rot mit Kreuz, auch das knappe: Gelb bleibt allein für "passt, aber knapp". */
-  else if (r.knapp) { cls = 'no'; head = 'Passt nicht, knapp'; sub = 'Es fehlen ' + d + ', ' + kartons + '.'; }
-  else { cls = 'no'; head = 'Passt nicht'; sub = 'Es fehlen ' + d + ', ' + kartons + '.'; }
-  const bulky = ' Sperrige Stücke wie Sessel oder Fahrrad brauchen oft mehr Platz, als ihr Volumen zeigt.';
+  const a = Math.abs(r.diff), d = fmtDiff(a, r.knapp) + ' m³';
+  /* Antwort als Satz in Umzugskartons (say), darunter die exakten Zahlen. fehlt/fehlen nach der Kartonzahl. */
+  const k = kartons(a), one = a / 0.08 < 1.5;
+  let cls, head, sub, say, gapNote;
+  if (r.fits && !r.knapp) { cls = 'ok'; head = 'Passt'; sub = 'Dein Hausrat hat Platz, mit ' + d + ' Reserve.'; say = 'Ja. Dazu passen noch ' + k + '.'; gapNote = 'ausserhalb der Knappzone'; }
+  else if (r.fits) { cls = 'warn'; head = 'Passt, aber knapp'; sub = r.zero ? 'Genau auf der Grenze: keine Reserve.' : 'Es reicht, mit nur ' + d + ' Reserve (' + k + ').'; say = a < 0.08 ? 'Ja, aber auf Kante. Kein Platz für einen weiteren Karton.' : 'Ja, aber knapp. Dazu passen nur noch ' + k + '.'; gapNote = r.zero ? 'Genau auf der Grenze' : 'in der Knappzone'; }
+  /* Knapp daneben ist eine andere Lage als weit daneben: halbes Quadrat und eigener Satz, die Farbe bleibt Rot wie jedes "passt nicht". */
+  else if (r.knapp) { cls = 'near'; head = 'Passt nicht, knapp'; sub = 'Nur ' + d + ' zu wenig, ' + k + '.'; say = 'Fast. Es ' + (one ? 'fehlt ' : 'fehlen ') + k + '.'; gapNote = 'in der Knappzone'; }
+  else { cls = 'no'; head = 'Passt nicht'; sub = 'Es fehlen ' + d + ', ' + k + '.'; say = 'Nein. Es ' + (one ? 'fehlt ' : 'fehlen ') + k + '.'; gapNote = 'ausserhalb der Knappzone'; }
+  /* Knapp-Hinweis in höchstens zwei kurzen Sätzen: was es bedeutet (fett), was sich prüfen lässt. Kein "miss nach". */
   const knapp = r.fits
-    ? 'Deine ' + need + ' sind geschätzt. ' + (r.diff === 0 ? 'Schon etwas mehr Hausrat als geschätzt' : 'Mehr als ' + d + ' zusätzlicher Hausrat') + ' passt nicht mehr hinein.' + bulky + ' Miss nach oder nimm eine Grösse grösser.'
-    : 'Entscheidend ist der exakte Wert: ' + fmtTotal(r.total, r.need) + ' m³ liegt unter ' + need + '. Vielleicht lohnt sich Nachmessen, sonst brauchst du mehr Platz.';
-  return { d: d, cls: cls, head: head, sub: sub, knapp: knapp };
+    ? '<strong>Das reicht nur bei genauer Schätzung.</strong> Prüf deine Liste: Kommt noch etwas dazu, auch Sperriges wie ein Sessel?'
+    : '<strong>Fallen ' + d + ' weg, reicht es.</strong> Prüf deine Liste: Ist etwas dabei, das nicht sicher mitkommt?';
+  return { d: d, cls: cls, head: head, sub: sub, say: say, gapNote: gapNote, knapp: knapp, tone: cls === 'ok' ? 't-ok' : (cls === 'warn' ? 't-warn' : 't-no') };
 }
 
 /* Konkrete Auswege bei "passt nicht": mit einem Tipp übernehmen und neu prüfen. */
@@ -534,26 +728,65 @@ function fixes(r) {
   }));
   const rec = recommend(r.need);
   if (rec && n > 1) c.push({ label: 'Stattdessen nur ' + rec.boxes.map((x) => sizeName(x.id)).join(' + '), total: rec.total, n: rec.boxes.length, boxes: rec.boxes.map(fromCat) });
-  /* Reihenfolge: kleinste ausreichende Lösung zuerst (kein Drängen zur grossen Box), dann die kleinste mit Reserve. */
-  const ok = c.filter((x) => x.total >= r.need).sort((a, b) => a.total - b.total || a.n - b.n);
-  const safe = ok.filter((x) => x.total > r.need + ZONE).sort((a, b) => a.n - b.n || a.total - b.total)[0], first = ok[0];
+  /* Reihenfolge: die kleinste Lösung mit Reserve zuerst, dann die kleinste ausreichende. Eine Lösung ohne Reserve steht nie vor einer mit Reserve. */
+  c.forEach((x) => { x.v = decide(x.total, r.need); });
+  const ok = c.filter((x) => x.v.fits).sort((a, b) => a.total - b.total || a.n - b.n);
+  const safe = ok.filter((x) => !x.v.knapp).sort((a, b) => a.n - b.n || a.total - b.total)[0], first = ok[0];
   const out = [];
-  if (first) out.push(first);
-  if (safe && safe !== first) out.push(safe);
-  const reserve = (x) => { const d = rnd(x.total - r.need); return f2(x.total) + ' m³, ' + (d === 0 ? 'keine Reserve' : f2(d) + ' m³ Reserve') + (d <= ZONE ? ' (knapp)' : ''); };
-  return out.map((x) => ({ label: x.label, sub: reserve(x), boxes: x.boxes }));
+  if (safe) out.push(safe);
+  if (first && first !== safe) out.push(first);
+  /* Kandidaten behalten die Reihenfolge der Auswahl: eine eigene Box an Stelle k hat das geprüfte Volumen r.vols[k]. */
+  const vols = (x) => x.boxes.map((b, k) => { const cat = CATALOG.find((q) => q.id === b.mode); return cat ? cat.vol : r.vols[k]; });
+  const reserve = (x) => fmtTotal(x.total, r.need) + ' m³, ' + (x.v.zero ? 'keine Reserve' : fmtDiff(x.v.diff, x.v.knapp) + ' m³ Reserve') + (x.v.knapp ? ' (knapp)' : '') + ' · ' + eur(priceOf(vols(x))) + ' pro Monat';
+  return out.map((x) => ({ label: x.label, sub: reserve(x), boxes: x.boxes, knapp: x.v.knapp }));
 }
 
-function viz(r) {
-  const max = Math.ceil(Math.max(r.need * 1.4, r.total * 1.15));
-  const pct = (x) => Math.max(0, Math.min(100, (x / max) * 100)).toFixed(2) + '%';
-  const lo = Math.max(0, Math.round((r.need - ZONE) * 1e6) / 1e6);
-  const segs = r.vols.map((v, i) => '<div class="seg" style="width:' + pct(v) + ';background:' + COLORS[i] + '">' + NAMES[i].slice(-1) + '</div>').join('');
-  return '<div class="viz" role="img" aria-label="Gewählter Platz ' + fmtTotal(r.total, r.need) + ' Kubikmeter, benötigt ' + f2(r.need) + ' Kubikmeter">' +
-    '<span class="lbl" style="left:clamp(38px,' + pct(r.need) + ',calc(100% - 38px))">Bedarf ' + f2(r.need) + '</span><div class="bar">' + segs + '</div>' +
-    '<div class="band" style="left:' + pct(lo) + ';width:' + pct(r.need + ZONE - lo) + '"></div><div class="mark" style="left:' + pct(r.need) + '"></div>' +
-    '<span class="ax" style="left:0">0</span><span class="ax" style="right:0">' + max + ' m³</span></div>' +
-    '<div class="legend"><i></i>Knappzone ' + f2(lo) + ' bis ' + f2(r.need + ZONE) + ' m³: hier entscheidet deine Messgenauigkeit</div>';
+/* Urteil als Pille: Wort + Zeichen + Farbe + Quadrat (voll = klar, halb = knapp), damit kein Zustand nur an der Farbe hängt. */
+const ICON_CHECK = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>';
+const ICON_CROSS = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m5.5 5.5 9 9m0-9-9 9"/></svg>';
+const CHEV_R = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.5 5.5 5.5-5.5 5.5"/></svg>';
+const pill = (cls, word) => '<h1 class="pill" tabindex="-1"><span class="sqm' + (cls === 'warn' || cls === 'near' ? ' half' : '') + '" aria-hidden="true"></span>' + (cls === 'ok' || cls === 'warn' ? ICON_CHECK : ICON_CROSS) + word + '</h1>';
+
+/* Messlatte (aus Richtung A): Bedarf als Strich, Knappzone ±0.7 als Band, deine Summe als Punkt in der Urteilsfarbe, alles mit exakten Zahlen. */
+function ruler(r, tone) {
+  const zlo = Math.max(0, Math.round((r.need - ZONE) * 1e6) / 1e6), zhi = r.need + ZONE;
+  const lo0 = Math.min(r.need - 2, r.total), hi0 = Math.max(r.need + 2, r.total), pad = (hi0 - lo0) * 0.08;
+  const lo = Math.max(0, lo0 - pad), hi = hi0 + pad, span = hi - lo;
+  const pct = (x) => Math.max(0, Math.min(100, ((x - lo) / span) * 100));
+  const P = (x) => pct(x).toFixed(2) + '%';
+  const lab = (x) => 'left:clamp(64px,' + P(x) + ',calc(100% - 64px))';
+  const step = [0.5, 1, 2, 5, 10, 20, 50, 100].find((s) => span / s <= 6) || 200;
+  let ticks = '';
+  for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) ticks += '<span class="tick" style="left:' + P(v) + '"></span><span class="tnum" style="left:clamp(10px,' + P(v) + ',calc(100% - 10px))">' + (step < 1 ? v.toFixed(1) : String(Math.round(v))) + '</span>';
+  return '<div class="gauge" role="img" aria-label="Deine Abteile ' + fmtTotal(r.total, r.need) + ' Kubikmeter, Bedarf ' + f2(r.need) + ' Kubikmeter, Knappzone ' + f2(zlo) + ' bis ' + f2(zhi) + ' Kubikmeter">' +
+    '<div class="zone" style="left:' + P(zlo) + ';width:' + (pct(zhi) - pct(zlo)).toFixed(2) + '%"></div><div class="axis"></div>' + ticks +
+    '<span class="needm" style="left:' + P(r.need) + '"></span><span class="needl" style="' + lab(r.need) + '">Bedarf ' + f2(r.need) + '</span>' +
+    '<span class="you ' + tone + '" style="left:' + P(r.total) + '"></span><span class="youl ' + tone + '" style="' + lab(r.total) + '">Deine Abteile ' + fmtTotal(r.total, r.need) + '</span></div>' +
+    '<p class="legend"><i></i>Knappzone ±0.7: ' + f2(zlo) + ' bis ' + f2(zhi) + ' m³. Hier kann eine Schätzung schon danebenliegen.</p>';
+}
+
+/* Kartonbild (aus Richtung C): jedes Lagerabteil offen (Rolltor oben) mit seinen Kartons, von unten gestapelt (.cg ist gespiegelt) (1 Karton ≈ 0.08 m³), fehlende stehen "draussen".
+   Nur eine Übersetzungshilfe: es folgt immer dem Urteil (bei "passt nicht" steht mindestens ein Rest draussen, bei "passt" nie). */
+function cartonGrid(r) {
+  const K = 0.08, caps = r.vols.map((v) => Math.max(1, Math.round(v / K)));
+  const capT = caps.reduce((a, c) => a + c, 0), needC = Math.max(1, Math.round(r.need / K));
+  const missK = Math.abs(r.diff) / K, out = r.fits ? 0 : Math.max(1, Math.round(missK));
+  let left = r.fits ? Math.min(needC, capT) : capT;
+  const unit = Math.max(1, Math.ceil((capT + out) / 300));
+  const grid = (n, full, cls, label, w) => {
+    let cells = '';
+    for (let j = 0; j < n; j++) cells += j < full ? '<i></i>' : '<i class="e"></i>';
+    return '<div class="cbox' + cls + '" style="flex:' + w + '"><span class="cl">' + label + '</span><div class="unit"><div class="cg" style="grid-template-columns:repeat(' + Math.max(1, Math.ceil(n / 5)) + ',minmax(0,1fr))' + (cls ? ';width:' + (Math.ceil(n / 5) * 9) + 'px' : '') + '">' + cells + '</div></div></div>';
+  };
+  const parts = caps.map((c, i) => {
+    const n = Math.ceil(c / unit), used = Math.min(left, c); left -= used;
+    const b = S.boxes[i] || {};
+    return grid(n, Math.min(n, Math.ceil(used / unit)), '', NAMES[i] + ' · ' + (b.mode && b.mode !== 'own' ? esc(b.mode) : 'eigene'), '1 1 ' + Math.ceil(n / 5) + 'px');
+  });
+  if (out) { const n = Math.ceil(out / unit); parts.push(grid(n, n, ' out', (missK < 0.5 ? 'Rest' : Math.round(missK)) + ' draussen', '0 0 auto')); }
+  const placedTxt = r.fits ? 'Alle etwa ' + needC + ' Umzugskartons haben Platz' + (capT > needC ? ', ' + (capT - needC) + ' Plätze bleiben frei.' : ', kein Platz bleibt frei.') : 'Etwa ' + capT + ' von ' + needC + ' Umzugskartons haben Platz, ' + (missK < 0.5 ? 'ein Rest steht' : Math.round(missK) + ' stehen') + ' draussen.';
+  return '<div class="cartons" role="img" aria-label="' + placedTxt + '">' + parts.join('') + '</div>' +
+    (unit > 1 ? '<p class="cnote">1 Feld ≈ ' + unit + ' Umzugskartons</p>' : '');
 }
 
 function table(r, t) {
@@ -561,56 +794,87 @@ function table(r, t) {
   let rows = S.boxes.map((b, i) => '<tr><td>' + boxLabel(b, i) + '</td><td>' + (S.boxes.length === 1 ? fmtTotal(r.vols[i], r.need) : f2(r.vols[i])) + ' m³</td></tr>').join('');
   if (S.boxes.length > 1) rows += '<tr class="sum"><td>Zusammen</td><td>' + fmtTotal(r.total, r.need) + ' m³</td></tr>';
   rows += '<tr><td>Dein Bedarf (geschätzt)</td><td>' + f2(r.need) + ' m³</td></tr>';
+  rows += '<tr class="rent"><td>Miete pro Monat</td><td>' + eur(priceOf(r.vols)) + '</td></tr>';
   rows += '<tr class="diff"><td>' + (r.fits ? 'Reserve' : 'Es fehlen') + '</td><td>' + t.d + '</td></tr>';
-  return '<section class="card" style="padding:6px 0"><table>' + rows + '</table></section>';
+  return '<table>' + rows + '</table>';
+}
+/* Rechnung eingeklappt, die Summe steht schon in der Zeile. */
+function calcFold(r, t) {
+  const sum = (r.vols.length > 1 ? r.vols.map((v) => f2(v)).join(' + ') + ' = ' : '') + fmtTotal(r.total, r.need) + ' m³';
+  return '<button type="button" class="calc" data-act="calc" aria-expanded="' + !!S.calcOpen + '" aria-controls="calc">Rechnung<span>' + sum + CHEV_R + '</span></button>' +
+    '<div id="calc"' + (S.calcOpen ? '' : ' hidden') + '>' + table(r, t) + '</div>';
 }
 
 function view2() {
   const r = S.res, t = texts(r);
-  const resLabel = S.editing ? 'Änderung übernehmen' : (r.knapp ? 'Trotzdem reservieren' : (S.boxes.length > 1 ? 'Boxen reservieren' : 'Box reservieren'));
-  /* Aktionsleiste: höchstens eine Haupt- und eine Nebenaktion. Alternativen stehen als Karte auf der Seite. */
+  const resLabel = S.editing ? 'Änderung übernehmen' : 'Reservieren';
+  /* Aktionsleiste: höchstens eine Haupt- und eine Nebenaktion. Auswege stehen in der Fläche darüber. */
   const discard = S.editing ? '<button type="button" class="btn2" data-act="openBooking">Änderung verwerfen</button>' : '';
   const change = '<button type="button" class="btn2" data-act="back">Auswahl ändern</button>';
   let actions, changeInBar = true;
   if (r.fits && r.odd.length) {
     actions = '<button type="button" class="btn" data-act="back"><span>Masse prüfen</span>' + ARROW + '</button>' +
-      '<button type="button" class="btn2" data-act="toReserve">Masse stimmen, ' + (S.editing ? 'Änderung übernehmen' : 'trotzdem reservieren') + '</button>';
+      '<button type="button" class="btn2" data-act="toReserve">Masse stimmen, ' + (S.editing ? 'Änderung übernehmen' : 'reservieren') + '</button>';
   } else if (r.fits) {
-    actions = '<button type="button" class="btn" data-act="toReserve"><span>' + resLabel + '</span>' + ARROW + '</button>' + (discard || change);
+    actions = '<button type="button" class="btn" data-act="toReserve"><span>' + resLabel + '</span><small>· ' + eur(priceOf(r.vols)) + ' pro Monat</small></button>' + (discard || change);
     changeInBar = !discard;
   } else {
     actions = '<button type="button" class="btn" data-act="back"><span>Auswahl ändern</span>' + ARROW + '</button>' + discard;
   }
-  /* Auswege: bei "passt nicht" alle, bei "passt, aber knapp" nur die mit Reserve ausserhalb der Knappzone. */
-  S.fx = (!r.fits || r.knapp) ? fixes(r).filter((f) => !r.fits || !/\(knapp\)/.test(f.sub)) : [];
-  const fixCard = S.fx.length
-    ? '<section class="card"><h2>' + (r.fits ? 'Mehr Reserve' : 'So könnte es passen') + '</h2>' +
-      S.fx.map((f, i) => '<button type="button" class="btn2" data-act="fix" data-j="' + i + '">' + f.label + '<small>' + f.sub + '</small></button>').join('') + '</section>'
-    : (!r.fits ? '<section class="card"><h2>So könnte es passen</h2><p>Keine Standardkombination reicht für diesen Bedarf. Gib eigene Masse ein.</p></section>' : '');
-  const knappNote = r.knapp ? '<section class="note"><strong>Knappes Ergebnis.</strong> ' + t.knapp + '</section>' : '';
+  /* Auswege: bei "passt nicht" alle, bei "passt, aber knapp" nur die mit Reserve ausserhalb der Knappzone (füllt die Lücke unter dem Hinweis). */
+  const fx = (!r.fits || r.knapp) ? fixes(r).filter((f) => !r.fits || !f.knapp) : [];
+  /* Reihenfolge wie Richtung B: die kleinste ausreichende Lösung zuerst, die mit Reserve danach und so beschriftet.
+     fixes() liefert [mit Reserve, kleinste ausreichende]; hier wird nur die Anzeige umgedreht. */
+  S.fx = fx.length === 2 ? [fx[1], fx[0]] : fx;
+  const vols = (f) => f.boxes.map((b, k) => { const c = CATALOG.find((q) => q.id === b.mode); return c ? c.vol : r.vols[k]; });
+  const delta = (f) => { const d = priceOf(vols(f)) - priceOf(r.vols); return d === 0 ? 'gleicher Preis' : (d > 0 ? '+' : '−') + eur(Math.abs(d)) + ' pro Monat'; };
+  const tag = (f, i) => (f.knapp ? 'Kleinste Lösung, knapp' : (i === 0 && S.fx.length > 1 ? 'Kleinste Lösung, mit Reserve' : 'Mit Reserve'));
+  /* Knapp darunter: der Bedarf ist eine Schätzung und bleibt änderbar, also auch diesen Ausweg anbieten. */
+  const needRow = !r.fits && r.knapp ? '<button type="button" class="fx" data-act="editNeed"><span class="t"><b>Bedarf anpassen und neu prüfen</b><span class="d">Kommt weniger mit als geschätzt? Bedarf ändern, dann neu prüfen.</span></span></button>' : '';
+  const rows = S.fx.map((f, i) => '<button type="button" class="fx' + (i === 0 ? ' top' : '') + '" data-act="fix" data-j="' + i + '"><span class="t"><span class="tag">' + tag(f, i) + '</span><b>' + f.label + '</b><span class="d">' + f.sub + '</span><span class="p">' + delta(f) + '</span></span></button>').join('');
+  const fixCard = S.fx.length || needRow
+    ? '<section class="fixes" aria-labelledby="fx-h"><h2 id="fx-h">' + (r.fits ? 'Mehr Reserve' : 'So passt es') + '</h2><p class="lead">' + (r.fits ? 'Falls doch mehr mitkommt. Ein Tipp prüft neu.' : 'Ein Tipp übernimmt die Abteile und prüft neu.') + '</p>' + rows + needRow + '</section>'
+    : (!r.fits ? '<section class="fixes" aria-labelledby="fx-h"><h2 id="fx-h">So passt es</h2><p class="lead fxnone">Keine Standardkombination reicht für diesen Bedarf. Gib eigene Masse ein.</p></section>' : '');
+  const knappNote = r.knapp ? '<section class="note ' + (r.fits ? 'warn' : 'no') + '">' + t.knapp + '</section>' : '';
   return '<main>' +
-    '<section class="hero ' + t.cls + '" aria-live="polite"><div class="v">' + (r.fits ? ICON_OK : ICON_NO) + '<h1 tabindex="-1" style="font-size:28px">' + t.head + '</h1></div><p>' + t.sub + '</p></section>' +
-    (r.fits ? knappNote + fixCard : fixCard + knappNote) +
-    '<section class="card">' + viz(r) + '</section>' +
-    table(r, t) +
-    '<section class="card" style="border-bottom:0;padding-bottom:0"><button type="button" class="btn2" data-act="share">Ergebnis teilen</button></section>' +
-    (changeInBar ? '' : change) +
+    '<section class="hero ' + t.cls + '">' + pill(t.cls, t.head) + '<p class="say">' + t.say + '</p>' +
+    '<p class="cmp"><b>' + fmtTotal(r.total, r.need) + '</b> von ' + f2(r.need) + ' m³</p>' +
+    (r.recheck ? '<p class="recheck">Neu geprüft, weil wir mit dem genauen Wert rechnen.</p>' : '') + '</section>' +
+    '<section class="card evidence" aria-label="Zahlen"><div class="gap ' + t.tone + '"><span class="fig">' + fmtDiff(Math.abs(r.diff), r.knapp) + '<small>m³</small></span><p><strong>' + (r.fits ? 'Reserve' : 'fehlen') + '</strong>' + t.gapNote + '</p></div>' +
+    ruler(r, t.tone) + cartonGrid(r) + calcFold(r, t) + '</section>' +
+    knappNote +
     (r.odd.length ? '<section class="note"><strong>Ungewöhnliche Masse.</strong> ' + r.odd.map(esc).join(' ') + '</section>' : '') +
     (r.fits && r.over && !r.odd.length ? '<section class="note"><strong>Deutlich mehr Platz als nötig.</strong> Du würdest ' + t.d + ' ungenutzt mieten. Für ' + f2(r.need) + ' m³ reicht ' + r.over.boxes.map((c) => sizeName(c.id)).join(' + ') + ' mit ' + f2(r.over.total) + ' m³.' +
-      '<button type="button" class="btn2" data-act="recoFix" style="margin-top:10px">Kleinere Auswahl prüfen</button></section>' : '') +
-    '</main><div class="actions">' + (S.apiErr ? '<p class="alert" role="alert">' + NO_NET + ' Deine bisherige Auswahl ist unverändert.</p>' : '') + actions + '</div>';
+      '<button type="button" class="btn2" data-act="recoFix">Kleinere Auswahl prüfen</button></section>' : '') +
+    '<button type="button" class="btn2" data-act="share" style="margin-top:12px">Ergebnis teilen</button>' +
+    (changeInBar ? '' : '<div style="margin-top:8px;display:flex;flex-direction:column">' + change + '</div>') +
+    fixCard +
+    '<div class="actions">' + (S.apiErr ? '<p class="alert" role="alert">' + NO_NET + ' Deine bisherige Auswahl ist unverändert.</p>' : '') + actions + '</div></main>';
 }
 
 /* Heutiges Datum in Ortszeit (nicht UTC), damit "heute" kurz nach Mitternacht stimmt. */
 function todayLocal() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
 const FORM_LABELS = { date: 'Einlagern ab', until: 'Einlagern bis', name: 'Name', mail: 'E-Mail' };
+/* Datum als TT.MM.JJJJ tippen (sichtbares Format statt Browser-Format). Intern ISO (JJJJ-MM-TT); was sich nicht lesen lässt, bleibt als Text stehen. */
+const ISO = /^\d{4}-\d{2}-\d{2}$/;
+function parseDate(s) {
+  const t = String(s).trim();
+  if (ISO.test(t)) return t;
+  const m = /^(\d{1,2})[.,/](\d{1,2})[.,/](\d{4})$/.exec(t);
+  if (!m) return t;
+  const iso = m[3] + '-' + m[2].padStart(2, '0') + '-' + m[1].padStart(2, '0');
+  const d = new Date(iso + 'T00:00:00Z');
+  return !isNaN(d) && d.toISOString().slice(0, 10) === iso ? iso : t;
+}
+const showDate = (v) => (ISO.test(v) ? dateDe(v) : v);
 function formBad() {
   const f = S.form, today = todayLocal();
   /* Beim Ändern einer Reservierung darf das unveränderte, inzwischen vergangene Startdatum stehen bleiben. */
   const keptDate = S.editForm && BOOKING && f.date === BOOKING.form.date;
+  const fmt = 'Bitte als TT.MM.JJJJ eingeben, z. B. ' + dateDe(today);
   return {
-    date: !f.date ? 'Bitte ein Datum wählen' : (f.date < today && !keptDate ? 'Das Datum liegt in der Vergangenheit' : ''),
-    until: f.until && f.date && f.until < f.date ? 'Das Ende liegt vor dem Beginn' : '',
+    date: !f.date ? 'Bitte ein Datum eingeben' : (!ISO.test(f.date) ? fmt : (f.date < today && !keptDate ? 'Das Datum liegt in der Vergangenheit' : '')),
+    until: f.until && !ISO.test(f.until) ? fmt : (f.until && ISO.test(f.date) && f.until < f.date ? 'Das Ende liegt vor dem Beginn' : ''),
     name: f.name.trim().length < 2 ? 'Bitte deinen Namen eingeben' : '',
     mail: !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.mail.trim()) ? 'Bitte eine gültige E-Mail-Adresse eingeben, z. B. name@beispiel.ch' : ''
   };
@@ -620,35 +884,39 @@ function view3() {
   const today = todayLocal();
   const missing = Object.keys(FORM_LABELS).filter((k) => bad[k]).map((k) => FORM_LABELS[k]);
   /* Fehlermeldung steht ausserhalb des Labels und ist per aria-describedby mit dem Feld verbunden. */
-  const fld = (k, label, type, extra) => '<div class="fl"><label for="f-' + k + '">' + label + '</label><input id="f-' + k + '" type="' + type + '" data-f="' + k + '" value="' + esc(S.form[k]) + '" aria-describedby="ferr-' + k + '" ' + extra + (bad[k] ? ' class="bad" aria-invalid="true"' : '') + '><span class="err" id="ferr-' + k + '">' + bad[k] + '</span></div>';
+  const fld = (k, label, type, extra) => '<div class="fl"><label for="f-' + k + '">' + label + '</label><input id="f-' + k + '" type="' + type + '" data-f="' + k + '" value="' + esc(k === 'date' || k === 'until' ? showDate(S.form[k]) : S.form[k]) + '" aria-describedby="ferr-' + k + '" ' + extra + (bad[k] ? ' class="bad" aria-invalid="true"' : '') + '><span class="err" id="ferr-' + k + '">' + bad[k] + '</span></div>';
+  const dateExtra = 'inputmode="decimal" autocomplete="off" maxlength="10" placeholder="TT.MM.JJJJ"';
   return '<main>' +
     '<h1 tabindex="-1">' + (S.editForm ? 'Reservierung ändern' : 'Reservierung abschliessen') + '</h1>' +
+    (FLASH ? '<div class="reco info" role="status"><span>' + esc(FLASH) + '</span></div>' : '') +
     (BOOKING && !S.editForm ? '<section class="note">Du hast bereits die Reservierung ' + esc(BOOKING.resNo) + '. Sie wird durch diese neue Reservierung ersetzt.</section>' : '') +
     '<section class="card"><span class="small">Deine Auswahl</span>' + S.boxes.map((b, i) => '<p>' + boxLabel(b, i) + '</p>').join('') +
-    '<p><strong>' + fmtTotal(r.total, r.need) + ' m³ für ' + f2(r.need) + ' m³ Bedarf</strong></p></section>' +
+    '<p><strong>' + fmtTotal(r.total, r.need) + ' m³ für ' + f2(r.need) + ' m³ Bedarf</strong><br><span class="price">' + eur(priceOf(r.vols)) + '</span> pro Monat</p></section>' +
     '<section class="card">' +
     '<h2>Zeitraum</h2>' +
-    fld('date', 'Einlagern ab', 'date', 'min="' + today + '"') +
-    fld('until', 'Einlagern bis (optional)', 'date', 'min="' + esc(S.form.date || today) + '"') +
+    fld('date', 'Einlagern ab (TT.MM.JJJJ)', 'text', dateExtra) +
+    fld('until', 'Einlagern bis (TT.MM.JJJJ, optional)', 'text', dateExtra) +
     '</section><section class="card"><h2>Kontakt</h2>' +
     (ACCOUNT ? '<p class="small">Aus deinem Konto übernommen, hier änderbar.</p>' : '') +
     fld('name', 'Vor- und Nachname', 'text', 'autocomplete="name" maxlength="60"') +
     fld('mail', 'E-Mail für die Bestätigung', 'email', 'autocomplete="email" inputmode="email" maxlength="80"') +
-    '</section><section class="card"><h2>Zahlungsart</h2><p class="small">Vorausgewählt, du musst nichts ändern. Bezahlt wird erst bei Mietbeginn <span class="ex">Beispielregel</span></p>' + payHtml(S.form.pay) + '</section>' +
-    '<p class="lead">Die Reservierung ist kostenlos und unverbindlich <span class="ex">Beispielregel</span></p>' +
-    '<p class="lead">Prototyp: Es wird nichts gebucht, bitte keine echten Zahlungsdaten verwenden.</p>' +
-    '</main><div class="actions">' +
-    (missing.length ? '<p class="alert" role="alert">Bitte prüfen: ' + missing.join(', ') + '</p>' : '') +
+    '</section><section class="card"><h2>Zahlungsart</h2><p class="small">Vorausgewählt, du musst nichts ändern. Bezahlt wird erst bei Mietbeginn.</p>' + payHtml(S.form.pay) + '</section>' +
+    '<p class="lead">Die Reservierung ist kostenlos und unverbindlich.</p>' +
+    /* Nebenaktion steht auf der Seite (Zurück-Pfeil oben gibt es auch): die feste Leiste trägt nur die Hauptaktion. */
+    '<button type="button" class="btn2" style="margin-top:16px" data-act="' + (S.editForm ? 'openBooking' : 'toResult') + '"' + (S.bookBusy ? ' disabled' : '') + '>' + (S.editForm ? 'Abbrechen' : 'Zurück zum Ergebnis') + '</button>' +
+    '<div class="actions compact">' +
+    '<p class="alert" role="alert" id="formSum">' + (missing.length ? 'Bitte prüfen: ' + missing.join(', ') : '') + '</p>' +
     (S.bookErr ? '<p class="alert" role="alert">Keine Verbindung: Die Reservierung wurde nicht gesendet. Deine Angaben sind noch da.</p>' : '') +
-    '<button type="button" class="btn" data-act="reserve"' + (S.bookBusy ? ' disabled' : '') + '><span>' + (S.bookBusy ? 'Reservierung wird gesendet …' : (S.bookErr ? 'Nochmal senden' : (S.editForm ? 'Änderungen speichern' : 'Jetzt reservieren'))) + '</span>' + ARROW + '</button>' +
-    '<button type="button" class="btn2" data-act="' + (S.editForm ? 'openBooking' : 'toResult') + '"' + (S.bookBusy ? ' disabled' : '') + '>' + (S.editForm ? 'Abbrechen' : 'Zurück zum Ergebnis') + '</button></div>';
+    '<button type="button" class="btn" data-act="reserve"' + (S.bookBusy ? ' disabled' : '') + '>' + (S.bookBusy ? SPIN : '') + '<span>' + (S.bookBusy ? 'Reservierung wird gesendet …' : (S.bookErr ? 'Nochmal senden' : (S.editForm ? 'Änderungen speichern' : 'Jetzt reservieren'))) + '</span>' + ARROW + '</button></div></main>';
 }
+const WEEKDAYS = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+const weekday = (iso) => WEEKDAYS[new Date(iso + 'T00:00:00Z').getUTCDay()];
 function view4() {
   if (!BOOKING || !S.res) {
-    return '<main><h1 tabindex="-1">Reservierung</h1><div class="empty">' + isoBox(2.0, 2.0, 2.5) +
-      '<p>Du hast noch nichts reserviert. Prüfe zuerst, welche Box für deinen Hausrat reicht.</p></div>' +
+    return '<main><h1 tabindex="-1">Reservierung</h1><div class="empty">' + frontBox(2.0, 2.5) +
+      '<p>Du hast noch nichts reserviert. Prüfe zuerst, welches Lagerabteil für deinen Hausrat reicht.</p></div>' +
       (UNDO ? '<div class="reco info" role="status"><span>Reservierung ' + esc(UNDO.resNo) + ' storniert.</span><span class="pair"><button type="button" class="link" data-act="undoCancel">Rückgängig</button></span></div>' : '') +
-      '</main><div class="actions"><button type="button" class="btn" data-act="back"><span>Box prüfen</span></button></div>';
+      '<div class="actions"><button type="button" class="btn" data-act="back"><span>Lagerabteil prüfen</span></button></div></main>';
   }
   const r = S.res, t = texts(r);
   const sheet = S.confirmCancel
@@ -657,44 +925,58 @@ function view4() {
       '<button type="button" class="btn" data-act="cancelNo"><span>Nein, behalten</span></button>' +
       '<button type="button" class="btn2" data-act="cancelYes" style="color:var(--no)">Ja, stornieren</button></div>'
     : '';
-  return sheet + '<main>' +
+  const who = S.form.name.trim() ? ' für ' + esc(S.form.name.trim()) : '';
+  const mail = S.form.mail.trim() ? ' Die Bestätigung geht an ' + esc(S.form.mail.trim()) + '.' : ' Name und E-Mail fehlen noch.';
+  const d = String(S.form.date).split('-');
+  const boxesShort = S.boxes.map((b) => (b.mode === 'own' ? 'eigene Masse' : sizeName(b.mode))).join(' + ');
+  return '<main>' + sheet +
     (FLASH ? '<div class="reco info" role="status"><span>' + esc(FLASH) + '</span></div>' : '') +
-    '<section class="hero ok"><div class="v">' + ICON_OK + '<h1 tabindex="-1" style="font-size:26px">Reserviert</h1></div>' +
-    '<p>' + esc(period(S.form).replace(/^ab/, 'Ab')) + ' für ' + esc(S.form.name.trim()) + '. Die Bestätigung geht an ' + esc(S.form.mail.trim()) + ' <span class="ex">im Prototyp ohne Versand</span></p></section>' +
-    '<section class="card"><span class="small">Reservierungsnummer <span class="ex">Beispiel</span></span><p style="font-size:22px;font-weight:700;font-variant-numeric:tabular-nums">' + esc(S.resNo || '') + '</p>' +
-    '<p><span class="small">Zahlungsart</span><br>' + esc(payLabel(S.form.pay)) + '</p>' +
-    '<p class="lead">Wir halten die Auswahl 7 Tage für dich frei. Bring die Nummer zur Schlüsselübergabe mit. <span class="ex">Beispielregel</span></p></section>' +
-    table(r, t) +
-    (r.knapp ? '<section class="note"><strong>Denk daran:</strong> Die Reserve ist knapp. Miss deinen Hausrat vor dem Einlagern noch einmal nach.</section>' : '') +
+    '<section class="hero ok">' + pill('ok', 'Reserviert') +
+    '<p class="say">' + (S.boxes.length > 1 ? 'Deine Abteile sind' : 'Dein Abteil ist') + ' ab ' + esc(weekday(S.form.date)) + ', ' + esc(d[2] + '.' + d[1] + '.') + ' bereit.</p>' +
+    '<p class="who">' + esc(period(S.form).replace(/^ab/, 'Ab')) + who + '.' + mail + '</p></section>' +
+    '<section class="card ticket"><div class="code"><span><span class="small">Reservierungsnummer</span><b>' + esc(S.resNo || '') + '</b></span><span class="small">Bei der Übergabe zeigen</span></div>' +
+    '<dl><dt>' + (S.boxes.length > 1 ? 'Abteile' : 'Abteil') + '</dt><dd>' + esc(boxesShort) + '</dd><dt>Zeitraum</dt><dd>' + esc(period(S.form)) + '</dd>' +
+    '<dt>Miete</dt><dd><span class="price">' + eur(priceOf(r.vols)) + '</span> pro Monat, ab Mietbeginn</dd><dt>Zahlung</dt><dd>' + esc(payLabel(S.form.pay)) + '</dd></dl>' +
+    '<div class="place"><p><strong>' + SITE.name + '</strong><br>' + SITE.street + ', ' + SITE.city + '</p>' +
+    '<p><span class="small">Öffnungszeiten</span><br>' + SITE.hours + '<br>' + SITE.code + '</p>' +
+    '<p><span class="small">Telefon</span><br><a href="tel:' + SITE.phone.replace(/\s/g, '') + '">' + SITE.phone + '</a></p>' +
+    '<p class="small">Bring die Reservierungsnummer zur Schlüsselübergabe mit.</p></div></section>' +
+    '<p class="lead">' + (S.boxes.length > 1 ? 'Die Abteile sind' : 'Das Abteil ist') + ' ab ' + esc(dateDe(S.form.date)) + ' für dich reserviert. Bis dahin kannst du kostenlos stornieren.</p>' +
+    (r.knapp ? '<section class="note ' + (r.fits ? 'warn' : 'no') + '"><strong>Knapp reserviert.</strong> ' + (r.fits ? (r.zero ? 'Es bleibt keine Reserve.' : 'Es bleiben ' + t.d + ' Reserve, ' + kartons(Math.abs(r.diff)) + '.') : 'Es fehlen ' + t.d + '.') + ' Kommt bis zum Einlagern noch etwas dazu, kannst du die Abteile hier ändern.</section>' : '') +
     '<section class="card"><h2>Reservierung</h2>' +
     '<button type="button" class="btn2" data-act="shareBooking">Reservierung teilen</button>' +
     '<button type="button" class="btn2" data-act="editForm">Zeitraum oder Kontakt ändern</button>' +
-    '<button type="button" class="btn2" data-act="editBoxes">Boxen ändern</button></section>' +
-    '<button type="button" class="quiet" data-act="reset" style="color:var(--ink)">Neue Prüfung starten</button>' +
-    '<button type="button" class="quiet" data-act="cancelAsk">Reservierung stornieren</button>' +
-    '<p class="lead">Prototyp: Es wurde nichts gebucht. Die Reservierung ist nur auf diesem Gerät gespeichert.</p>' +
-    '</main><div class="actions">' +
-    '<button type="button" class="btn" data-act="ics"><span>Termin in Kalender speichern</span></button></div>';
+    '<button type="button" class="btn2" data-act="editBoxes">Abteile ändern</button>' +
+    '<button type="button" class="btn2" data-act="reset">Neue Berechnung<small>Reservierung bleibt bestehen</small></button>' +
+    /* Stornieren steht in der Liste, getrennt von der Hauptaktion unten durch die Rechnung (kein Fehltipp neben "Kalender"). */
+    '<button type="button" class="danger" data-act="cancelAsk">Reservierung stornieren</button></section>' +
+    '<section class="card">' + calcFold(r, t) + '</section>' +
+    '<div class="actions">' +
+    '<button type="button" class="btn" data-act="ics">' + CAL + '<span>Termin in Kalender speichern</span></button></div></main>';
 }
+const CAL = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
 
 function view5() {
-  const back = '<button type="button" class="btn2" data-act="closeAccount">Zurück zum Box-Check</button>';
+  const back = '<button type="button" class="btn2" data-act="closeAccount">Zurück zum Abteil-Check</button>';
   if (!ACCOUNT) {
-    return '<main><h1 tabindex="-1">Anmelden</h1>' +
-      '<p class="lead">Mit Konto sind deine Angaben bei der Reservierung schon ausgefüllt. Du kannst auch ohne Konto prüfen und reservieren.</p>' +
-      '<section class="card"><span class="small">Demo-Konto</span><p><strong>' + DEMO.name + '</strong><br>' + DEMO.mail + '</p>' +
-      '<p class="lead" style="font-size:14px">Prototyp: Anmeldung ohne Passwort, mit erfundenen Angaben.</p></section>' +
-      '</main><div class="actions"><button type="button" class="btn" data-act="login"><span>Als Julia Brandt anmelden</span>' + ARROW + '</button>' + back + '</div>';
+    /* Anmeldung mit E-Mail und Passwort; der Prototyp nimmt jeden nicht leeren Wert an. Das Passwort lebt nur in dieser Ansicht. */
+    const L = S.login || (S.login = { mail: DEMO.mail, pass: '', err: false });
+    const lb = { mail: L.err && !L.mail.trim() ? 'Bitte E-Mail eingeben' : '', pass: L.err && !L.pass ? 'Bitte Passwort eingeben' : '' };
+    const lf = (k, label, type, extra) => '<div class="fl"><label for="l-' + k + '">' + label + '</label><input id="l-' + k + '" type="' + type + '" data-l="' + k + '" value="' + esc(L[k]) + '" maxlength="80" aria-describedby="lerr-' + k + '" ' + extra + (lb[k] ? ' class="bad" aria-invalid="true"' : '') + '><span class="err" id="lerr-' + k + '">' + lb[k] + '</span></div>';
+    return '<main><h1 tabindex="-1">Konto</h1>' +
+      '<p class="lead"><strong>Ein Konto ist freiwillig.</strong> Prüfen und reservieren geht auch ohne. Mit Konto sind deine Angaben bei der Reservierung schon ausgefüllt.</p>' +
+      '<section class="card"><h2>Anmelden</h2>' + lf('mail', 'E-Mail', 'email', 'autocomplete="username" inputmode="email"') + lf('pass', 'Passwort', 'password', 'autocomplete="current-password"') + '</section>' +
+      '<div class="actions"><button type="button" class="btn" data-act="login"><span>Anmelden</span>' + ARROW + '</button>' + back + '</div></main>';
   }
   const p = S.profile || ACCOUNT;
   const pb = S.profileErr ? profileBad(p) : {};
   const fld = (k, label, type, extra) => '<div class="fl"><label for="p-' + k + '">' + label + '</label><input id="p-' + k + '" type="' + type + '" data-p="' + k + '" value="' + esc(p[k]) + '" maxlength="80" aria-describedby="perr-' + k + '" ' + extra + (pb[k] ? ' class="bad" aria-invalid="true"' : '') + '><span class="err" id="perr-' + k + '">' + (pb[k] || '') + '</span></div>';
   return '<main><h1 tabindex="-1">Mein Konto</h1>' +
     '<section class="card"><div class="who"><span class="big" aria-hidden="true">' + esc(initials(ACCOUNT.name)) + '</span>' +
-    '<div><strong style="font-size:18px">' + esc(ACCOUNT.name) + '</strong><br><span class="lead" style="font-size:14px">' + esc(ACCOUNT.mail) + '</span><br><span class="tag">Demo-Konto</span></div></div></section>' +
+    '<div><strong style="font-size:18px">' + esc(ACCOUNT.name) + '</strong><br><span class="lead" style="font-size:14px">' + esc(ACCOUNT.mail) + '</span></div></div></section>' +
     '<section class="card"><h2>Meine Reservierung</h2>' +
     (BOOKING ? '<p><strong>' + esc(BOOKING.resNo) + '</strong> · ' + esc(period(BOOKING.form)) + '<br>' + BOOKING.boxes.map((b, i) => boxLabel(b, i)).join('<br>') + '</p><button type="button" class="btn2" data-act="openBooking">Ansehen und ändern</button>'
-      : '<p class="lead">Noch keine Reservierung.</p><button type="button" class="btn2" data-act="closeAccount">Box prüfen und reservieren</button>') + '</section>' +
+      : '<p class="lead">Noch keine Reservierung.</p><button type="button" class="btn2" data-act="closeAccount">Lagerabteil prüfen und reservieren</button>') + '</section>' +
     '<section class="card"><h2>Kontakt</h2>' +
     fld('name', 'Vor- und Nachname', 'text', 'autocomplete="name"') +
     fld('mail', 'E-Mail', 'email', 'autocomplete="email" inputmode="email"') +
@@ -702,12 +984,10 @@ function view5() {
     '<section class="card"><h2>Adresse</h2>' +
     fld('street', 'Strasse und Nummer', 'text', 'autocomplete="address-line1"') +
     '<div class="two">' + fld('zip', 'PLZ', 'text', 'autocomplete="postal-code" inputmode="numeric"') + fld('city', 'Ort', 'text', 'autocomplete="address-level2"') + '</div></section>' +
-    '<section class="card"><h2>Zahlungsart</h2><p class="small">Wird bei der Reservierung vorgeschlagen. Bezahlt wird erst bei Mietbeginn <span class="ex">Beispielregel</span></p>' + payHtml(p.pay) +
-    '<p class="lead" style="font-size:14px">Prototyp: nur Demo-Einträge, bitte keine echten Zahlungsdaten verwenden.</p></section>' +
+    '<section class="card"><h2>Zahlungsart</h2><p class="small">Wird bei der Reservierung vorgeschlagen. Bezahlt wird erst bei Mietbeginn.</p>' + payHtml(p.pay) + '</section>' +
     '<button type="button" class="quiet" data-act="logout">Abmelden</button>' +
-    '<p class="lead" style="font-size:14px">Prototyp: erfundene Angaben, nur auf diesem Gerät gespeichert.</p>' +
-    '</main><div class="actions">' + (FLASH ? '<p class="saved" role="status">' + esc(FLASH) + '</p>' : '') +
-    '<button type="button" class="btn" data-act="saveProfile"><span>Änderungen speichern</span></button>' + back + '</div>';
+    '<div class="actions">' + (FLASH ? '<p class="saved" role="status">' + esc(FLASH) + '</p>' : '') +
+    '<button type="button" class="btn" data-act="saveProfile"><span>Änderungen speichern</span></button>' + back + '</div></main>';
 }
 function profileBad(p) {
   return {
@@ -715,16 +995,24 @@ function profileBad(p) {
     mail: !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(p.mail).trim()) ? 'Bitte eine gültige E-Mail-Adresse eingeben' : ''
   };
 }
-/* Eingaben überstehen Neuladen und Unterbrechungen (nur Bedarf und Boxen, keine Personendaten). */
+/* Eingaben überstehen Neuladen und Unterbrechungen (nur Bedarf und Boxen, keine Personendaten).
+   Personendaten liegen nur in der aktiven Reservierung (KEY_R) und im freiwilligen Konto (KEY_A); nach dem Stornieren nicht mehr. */
 const KEY = 'lagerraum-box-check-v1';
-/* Vom Reservierungsformular bleiben Zeitraum und Zahlungsart erhalten; Name und E-Mail werden bewusst nicht gespeichert. */
-function save() { try { localStorage.setItem(KEY, JSON.stringify({ needStr: S.needStr, boxes: S.boxes, draft: { date: S.form.date, until: S.form.until, pay: S.form.pay } })); } catch (e) { /* ohne Speicher läuft die App normal weiter */ } }
+/* Vom Reservierungsformular bleiben Zeitraum und Zahlungsart erhalten; Name und E-Mail werden bewusst nicht gespeichert.
+   Eine geöffnete Reservierung überschreibt die laufende Eingabe nicht (S.isBooking). */
+/* Sitzung (sessionStorage, endet mit dem Tab): Schritt, Formular samt Name und E-Mail und Reservierungsnummer, damit ein Neuladen
+   Ergebnis und Formular zurückbringt. Name und E-Mail landen so nie in localStorage. */
+const KEY_S = 'lagerraum-box-check-sitzung-v1';
+function save() {
+  if (!S.isBooking) try { sessionStorage.setItem(KEY_S, JSON.stringify({ step: S.res && (S.step === 2 || S.step === 3) && !S.editForm ? S.step : 1, form: S.form, resNo: S.resNo })); } catch (e) { /* ohne Sitzungsspeicher kein Wiederherstellen */ }
+  if (S.isBooking) return; try { localStorage.setItem(KEY, JSON.stringify({ needStr: S.needStr, boxes: S.boxes, draft: { date: S.form.date, until: S.form.until, pay: S.form.pay } })); } catch (e) { /* ohne Speicher läuft die App normal weiter */ } }
 function load() {
   try {
     const d = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (!d || !Array.isArray(d.boxes) || !d.boxes.length || d.boxes.length > MAX_BOXES) return;
     S.needStr = String(d.needStr || DEFAULT_NEED);
-    S.boxes = d.boxes.map((b) => ({ mode: b.mode || null, l: String(b.l || ''), b: String(b.b || ''), h: String(b.h || '') }));
+    /* Nur bekannte Boxarten: eine umbenannte oder manipulierte Art wird zu "nichts gewählt" statt die App zu blockieren. */
+    S.boxes = d.boxes.map((b) => ({ mode: okMode(b && b.mode), l: String((b && b.l) || ''), b: String((b && b.b) || ''), h: String((b && b.h) || '') }));
     S.restored = S.boxes.some((b) => b.mode) || S.needStr !== DEFAULT_NEED;
     if (d.draft) Object.assign(S.form, { date: String(d.draft.date || ''), until: String(d.draft.until || ''), pay: PAYS.some((p) => p.id === d.draft.pay) ? d.draft.pay : 'invoice' });
   } catch (e) { /* defekter Eintrag: leer starten */ }
@@ -734,11 +1022,17 @@ function render(focus) {
   renderSteps();
   const app = document.getElementById('app');
   app.innerHTML = [view1, view2, view3, view4, view5][S.step - 1]();
+  const live = document.getElementById('live');
+  if (S.step === 2 && S.res && live.dataset.res !== S.resKey) { const t = texts(S.res); live.dataset.res = S.resKey; live.textContent = t.head + '. ' + t.sub; }
   if (focus) { const h = app.querySelector('h1'); if (h) h.focus({ preventScroll: true }); window.scrollTo(0, 0); app.classList.remove('fwd', 'bwd'); void app.offsetWidth; app.classList.add(S.step >= (render.last || 1) ? 'fwd' : 'bwd'); }
   render.last = S.step;
+  if (S.step === 2) S.waiting = false;
+  typing();
 }
 /* Browser-Zurück funktioniert zwischen den Schritten. */
 function go(step) {
+  /* Ein Ergebnis, das ankam, während woanders gearbeitet wurde, erscheint bei der Rückkehr zu "Prüfen". */
+  if (step === 1 && S.waiting && S.res) step = 2;
   FLASH = ''; S.confirmCancel = false; S.apiErr = false; S.restored = false;
   if (step !== 3) S.editForm = false;
   if (step > 2) S.editing = false;
@@ -753,15 +1047,28 @@ window.addEventListener('popstate', (e) => {
   let st = (e.state && e.state.step) || 1;
   /* Zurück auf die Reservierung zeigt immer den gespeicherten Stand, nie ungespeicherte Änderungen. */
   if (st === 4) { if (BOOKING) loadBooking(); }
-  else if (st > 1 && st < 5 && !S.res) st = 1;
+  else if (st < 4 && S.isBooking && !S.editing && !S.editForm) { S = DRAFT || fresh(); DRAFT = null; }
+  /* "Beschäftigt" nur, solange die Anfrage dieses Stands offen ist: ein geparkter Stand friert nie ein. */
+  S.busy = PENDING === S;
+  /* Zurück von der Bestätigung: kein zweites, änderbares Formular, sondern die bestehende Reservierung. */
+  if (st === 3 && BOOKING && !S.editForm && S.resNo && S.resNo === BOOKING.resNo) { loadBooking(); st = 4; history.replaceState({ step: 4 }, '', '#4'); }
+  if (st === 1 && S.waiting && S.res) { st = 2; history.replaceState({ step: 2 }, '', '#2'); }
+  if (st > 1 && st < 4 && !S.res) st = 1;
   if (st === 5) { S.profile = ACCOUNT ? Object.assign({}, ACCOUNT) : null; S.profileErr = false; }
   if (st !== 3) S.editForm = false;
   S.step = st; S.confirmCancel = false; S.apiErr = false; S.bookErr = false; S.bookBusy = false; FLASH = ''; render(true);
 });
 const copyBoxes = (bs) => bs.map((b) => Object.assign({}, b));
+/* Die Reservierung wird in eine eigene Ansicht geladen; eine laufende Prüfung wartet in DRAFT, bis "Prüfen" sie zurückholt. */
 function loadBooking() {
+  if (!S.isBooking) DRAFT = S;
   S = fresh();
-  Object.assign(S, { needStr: BOOKING.needStr, boxes: copyBoxes(BOOKING.boxes), res: BOOKING.res, form: Object.assign({}, BOOKING.form), resNo: BOOKING.resNo });
+  Object.assign(S, { isBooking: true, needStr: BOOKING.needStr, boxes: copyBoxes(BOOKING.boxes), res: BOOKING.res, form: Object.assign({}, BOOKING.form), resNo: BOOKING.resNo });
+}
+function backToCheck() {
+  if (S.isBooking) { S = DRAFT || fresh(); DRAFT = null; }
+  S.editing = false; S.editForm = false; S.busy = PENDING === S;
+  go(S.res && S.step === 2 ? 2 : 1);
 }
 function openBooking(msg) {
   loadBooking();
@@ -780,9 +1087,9 @@ function shareBooking() {
 function share() {
   const r = S.res, t = texts(r);
   const url = location.href.split(/[?#]/)[0] + '?n=' + encodeURIComponent(String(r.need)) + '&b=' + S.boxes.map((b) => ['l', 'b', 'h'].map((k) => String(dimNum(b[k]).n)).join('x')).join('_');
-  const text = 'Lagerraum Box-Check: ' + t.head + '. ' + S.boxes.map((b, i) => NAMES[i] + ' ' + b.l + ' × ' + b.b + ' × ' + b.h + ' m').join(', ') + ' = ' + fmtTotal(r.total, r.need) + ' m³ bei ' + f2(r.need) + ' m³ Bedarf.';
+  const text = 'Lagerraum Abteil-Check: ' + t.head + '. ' + S.boxes.map((b, i) => NAMES[i] + ' ' + b.l + ' × ' + b.b + ' × ' + b.h + ' m').join(', ') + ' = ' + fmtTotal(r.total, r.need) + ' m³ bei ' + f2(r.need) + ' m³ Bedarf.';
   const say = toast;
-  if (navigator.share) navigator.share({ title: 'Lagerraum Box-Check', text: text, url: url }).catch(() => {});
+  if (navigator.share) navigator.share({ title: 'Lagerraum Abteil-Check', text: text, url: url }).catch(() => {});
   else if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text + ' ' + url).then(() => say('Link kopiert.'), () => say(url));
   else say(url);
 }
@@ -804,35 +1111,49 @@ function check(candidate) {
   if (from === 2) {
     /* Ergebnis-Screen bleibt stehen, bis das neue Ergebnis da ist. */
     app.querySelectorAll('button').forEach((b) => { b.disabled = true; });
-    const s = app.querySelector('.actions .btn span'); if (s) s.textContent = 'Wird geprüft …';
+    const s = app.querySelector('.actions .btn span'); if (s) { s.textContent = 'Wird geprüft …'; s.insertAdjacentHTML('beforebegin', SPIN); }
     const a = app.querySelector('.actions .alert'); if (a) a.remove();
   } else render(false);
-  const started = S, sig = () => JSON.stringify([S.needStr, S.boxes]), sigAtStart = sig();
+  const started = S, sig = () => JSON.stringify([started.needStr, started.boxes]), sigAtStart = sig();
+  PENDING = started;
+  /* Die Antwort gehört dem Stand, der sie angefragt hat. Navigiert wird nur, wenn der Nutzer noch dort ist, wo er geprüft hat;
+     sonst wartet das Ergebnis (started.waiting), bis er zu "Prüfen" zurückkehrt. Ein verworfener Stand (Neu beginnen) bleibt still. */
+  const here = () => S === started && S.step === from;
+  const reachable = () => S === started || DRAFT === started;
+  /* Antwort prüfen, bevor sie zählt: nur eine endliche Zahl > 0 ist ein Volumen. Alles andere ist ein Fehler wie "keine Verbindung". */
+  const volumeOf = (x) => { const v = x && x.volume; if (typeof v !== 'number' || !isFinite(v) || v <= 0) throw new Error('Ungültige API-Antwort'); return v; };
   Promise.all(ps.map((p) => apiVolume(p[0].n, p[1].n, p[2].n))).then((rs) => {
-    if (S !== started) return; /* inzwischen zurückgesetzt oder Reservierung geöffnet: Ergebnis verwerfen */
+    if (PENDING === started) PENDING = null;
+    started.busy = false;
     /* Eingaben während der laufenden Prüfung geändert: das Ergebnis gehört nicht mehr dazu. */
-    if (sig() !== sigAtStart) { S.busy = false; render(false); return; }
-    S.boxes = boxes;
-    const vols = rs.map((x) => x.volume);
-    const total = Math.round(vols.reduce((a, x) => a + x, 0) * 1e6) / 1e6;
-    const diff = Math.round((total - n.n) * 1e6) / 1e6;
-    const odd = S.boxes.map((b, i) => (plaus(b) ? NAMES[i] + ': ' + plaus(b) : '')).filter(Boolean);
+    if (sig() !== sigAtStart) { if (here()) render(false); return; }
+    /* Jedes API-Volumen auf 6 Nachkommastellen (Mikro-m³) als ganze Zahl, dann summiert: Die API rechnet mit double
+       (3.0 × 3.8 kann 11.399999999999999 ergeben); so kippt 2.6 + 11.4 nicht unter 14.0. */
+    const vols = rs.map(volumeOf).map((v) => Math.round(v * 1e6) / 1e6);
+    const total = vols.reduce((a, x) => a + Math.round(x * 1e6), 0) / 1e6;
+    const v = decide(total, n.n);
+    started.boxes = boxes;
+    const odd = boxes.map((b, i) => (plaus(b) ? NAMES[i] + ': ' + plaus(b) : '')).filter(Boolean);
     const rec = recommend(n.n);
     /* "Zu viel Platz": mehr als das Doppelte des Bedarfs und der Katalog-Vorschlag wäre kleiner. */
-    const over = diff >= 0 && total >= 2 * n.n && rec && rec.total < total ? rec : null;
-    S.res = { need: n.n, vols: vols, total: total, diff: diff, fits: diff >= 0, knapp: Math.abs(diff) <= ZONE, odd: odd, over: over };
-    S.busy = false;
-    if (from === 2) { S.step = 2; render(true); } else go(2);
-  }, () => {
-    if (S !== started) return;
-    S.busy = false; S.apiErr = true;
+    const over = v.fits && total >= 2 * n.n && rec && rec.total < total ? rec : null;
+    started.res = Object.assign({ need: n.n, vols: vols, total: total, odd: odd, over: over, recheck: !!candidate }, v);
+    started.seen = true; started.resKey = String(Date.now()) + Math.random();
+    const resume = started.resume; started.resume = 0;
+    if (here()) { if (from === 2) { S.step = 2; render(true); } else { go(2); if (resume === 3) go(3); } }
+    else if (reachable()) { started.waiting = true; toast('Ergebnis ist da: unter «Prüfen».'); }
+  }).catch(() => {
+    if (PENDING === started) PENDING = null;
+    started.busy = false; started.apiErr = true; started.resume = 0;
     /* Fehler auf dem Ergebnis-Screen: dort bleiben, bisheriges Ergebnis und bisherige Auswahl stehen lassen. */
-    if (from === 2) render(false); else { S.step = 1; render(true); }
+    if (here()) { if (from === 2) render(false); else { S.step = 1; render(true); } }
+    else if (reachable()) toast('Prüfung ohne Verbindung abgebrochen.');
   });
 }
 function stepNeed(by) {
   const n = needNum();
-  S.needStr = Math.min(500, Math.max(0.5, Math.round(((n.bad ? 14 : n.n) + by) * 10) / 10)).toFixed(1);
+  /* Das Trennzeichen bleibt, wie die Person es getippt hat: "15,5" wird "16,0", nicht "16.0". */
+  S.needStr = Math.min(500, Math.max(0.5, Math.round(((n.bad ? 14 : n.n) + by) * 10) / 10)).toFixed(1).replace('.', String(S.needStr).includes(',') ? ',' : '.');
   dirty(); render(false);
 }
 /* Jede Änderung an Bedarf oder Boxen macht ein früheres Ergebnis ungültig: Zurück/Vorwärts zeigt es dann nicht mehr. */
@@ -844,13 +1165,29 @@ app.addEventListener('click', (e) => {
   const a = el.dataset.act, i = Number(el.dataset.i);
   if (S.busy && S.step === 1 && a !== 'check') return; /* während der Prüfung bleibt die Auswahl stehen */
   if (a === 'size') { S.boxes[i] = fromCat(CATALOG.find((c) => c.id === el.dataset.id)); dirty(); render(false); }
-  else if (a === 'own') { S.boxes[i].mode = 'own'; dirty(); render(false); const f = app.querySelector('input[data-i="' + i + '"]'); if (f) f.focus(); }
+  else if (a === 'own') { if (S.boxes[i].mode !== 'own') { S.boxes[i].mode = 'own'; dirty(); render(false); } const f = app.querySelector('input[data-i="' + i + '"]'); if (f) f.focus(); }
+  else if (a === 'modeCat') {
+    /* Zurück zur Grössenwahl: passen die Masse zu einer Katalog-Grösse, ist sie gewählt, sonst noch keine (Masse bleiben für "Eigene Masse"). */
+    const b = S.boxes[i];
+    if (b.mode === 'own') { const c = CATALOG.find((x) => Number(x.l) === Number(b.l) && Number(x.b) === Number(b.b) && Number(x.h) === Number(b.h)); S.boxes[i] = c ? fromCat(c) : Object.assign({}, b, { mode: null }); dirty(); render(false); }
+  }
   else if (a === 'add') { if (S.boxes.length < MAX_BOXES) S.boxes.push(emptyBox()); S.showErr = false; dirty(); render(false); }
   else if (a === 'remove') { S.boxes.splice(i, 1); dirty(); render(false); }
   else if (a === 'need-') stepNeed(-0.5);
   else if (a === 'need+') stepNeed(0.5);
   else if (a === 'reco') { const n = needNum(); if (!n.bad) { S.boxes = recommend(n.n).boxes.map(fromCat); S.showErr = false; dirty(); render(false); } }
   else if (a === 'check') check();
+  else if (a === 'calc') { S.calcOpen = !S.calcOpen; render(false); }
+  else if (a === 'jump') {
+    S.showErr = true; render(false);
+    const f = app.querySelector('input[data-i="' + i + '"][data-k="' + el.dataset.field + '"]');
+    if (f) { f.scrollIntoView({ block: 'center' }); f.focus({ preventScroll: true }); }
+  }
+  else if (a === 'editNeed') {
+    go(1);
+    const f = document.getElementById('need');
+    if (f) { f.scrollIntoView({ block: 'center' }); f.focus({ preventScroll: true }); f.select(); }
+  }
   else if (a === 'recoFix') check(S.res.over.boxes.map(fromCat));
   else if (a === 'fix') { const f = (S.fx || [])[Number(el.dataset.j)]; if (f) check(f.boxes); }
   else if (a === 'hideUndo') { UNDO = null; saveUndo(); render(false); }
@@ -863,7 +1200,11 @@ app.addEventListener('click', (e) => {
       saveBooking(); S.editing = false; goFlash(4, 'Reservierung geändert.');
     } else go(3);
   }
-  else if (a === 'login') { ACCOUNT = Object.assign({}, DEMO); saveAccount(); S.profile = Object.assign({}, ACCOUNT); render(true); FLASH = 'Angemeldet als ' + ACCOUNT.name + '.'; render(false); }
+  else if (a === 'login') {
+    const L = S.login || { mail: '', pass: '' };
+    if (!L.mail.trim() || !L.pass) { L.err = true; S.login = L; render(false); const f = app.querySelector('input.bad'); if (f) f.focus(); return; }
+    ACCOUNT = Object.assign({}, DEMO, { mail: L.mail.trim() }); S.login = null; saveAccount(); S.profile = Object.assign({}, ACCOUNT); render(true); FLASH = 'Angemeldet als ' + ACCOUNT.name + '.'; render(false);
+  }
   else if (a === 'logout') { ACCOUNT = null; saveAccount(); S.profile = null; const back = S.prevStep && S.prevStep !== 5 ? S.prevStep : 1; go(back === 4 && !BOOKING ? 1 : (back > 1 && !S.res ? 1 : back)); }
   else if (a === 'closeAccount') { const back = S.prevStep && S.prevStep !== 5 ? S.prevStep : 1; go(back === 4 && !BOOKING ? 1 : (back > 1 && !S.res ? 1 : back)); }
   else if (a === 'saveProfile') {
@@ -884,10 +1225,21 @@ app.addEventListener('click', (e) => {
   else if (a === 'cancelAsk') { S.confirmCancel = true; render(false); }
   else if (a === 'cancelNo') { S.confirmCancel = false; render(false); }
   else if (a === 'cancelYes') {
-    UNDO = BOOKING; BOOKING = null; saveBooking(); saveUndo(); S = fresh();
+    /* UNDO im Speicher behält Name und E-Mail bis zum Neuladen; gespeichert wird nur die Minimalfassung (saveUndo). */
+    /* Eine geparkte Prüfung (Tab-Wechsel, F11) bleibt erhalten. */
+    UNDO = BOOKING; BOOKING = null; saveBooking(); saveUndo(); S = DRAFT || fresh(); DRAFT = null; S.busy = PENDING === S;
+    /* Der geparkte Stand kann Name und E-Mail aus dem Formular tragen: nach dem Stornieren in keinem Speicher mehr, auch nicht in der Sitzung. */
+    S.form.name = ''; S.form.mail = '';
     go(1);
   }
-  else if (a === 'undoCancel') { if (UNDO) { BOOKING = UNDO; UNDO = null; saveBooking(); saveUndo(); openBooking('Reservierung wiederhergestellt.'); } }
+  else if (a === 'undoCancel') {
+    if (UNDO) {
+      BOOKING = UNDO; UNDO = null; saveBooking(); saveUndo();
+      /* Nach einem Neuladen fehlen Name und E-Mail (nicht gespeichert): direkt nachfragen. */
+      if (!BOOKING.form.name.trim() || !BOOKING.form.mail.trim()) { loadBooking(); S.editForm = true; goFlash(3, 'Reservierung ' + BOOKING.resNo + ' wiederhergestellt. Bitte Name und E-Mail ergänzen.'); }
+      else openBooking('Reservierung wiederhergestellt.');
+    }
+  }
   else if (a === 'reserve') {
     if (S.bookBusy) return;
     const bad = formBad();
@@ -909,10 +1261,10 @@ app.addEventListener('click', (e) => {
         BOOKING = { resNo: S.resNo, form: Object.assign({}, S.form), needStr: S.needStr, boxes: copyBoxes(S.boxes), res: S.res };
         UNDO = null; saveBooking(); saveUndo();
         go(4);
-      }, SIM.delay + 300);
+      }, latency() + 300);
     }
   }
-  else if (a === 'reset') { S = fresh(); go(1); }
+  else if (a === 'reset') { S = fresh(); DRAFT = null; go(1); }
   /* Die Ansicht wurde neu aufgebaut: Fokus zurück auf dasselbe Bedienelement (oder die Rückfrage), nicht auf den Seitenanfang. */
   if (!app.contains(document.activeElement) || document.activeElement === document.body) {
     const d = el.dataset;
@@ -926,7 +1278,7 @@ document.querySelector('.tabs').addEventListener('click', (e) => {
   const t = b.dataset.tab;
   if (t === 'account') { if (S.step !== 5) go(5); }
   else if (t === 'booking') { if (S.step !== 4) { if (BOOKING) openBooking(); else go(4); } }
-  else if (S.step > 3 || S.editing || S.editForm) { S.editing = false; S.editForm = false; go(1); }
+  else if (S.isBooking || S.step > 3 || S.editing || S.editForm) backToCheck();
 });
 document.getElementById('back').addEventListener('click', () => {
   if (S.step === 3) { if (S.editForm && BOOKING) openBooking(); else go(2); }
@@ -936,7 +1288,8 @@ document.getElementById('back').addEventListener('click', () => {
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && S.confirmCancel) { S.confirmCancel = false; render(false); const b = app.querySelector('[data-act="cancelAsk"]'); if (b) b.focus(); } });
 app.addEventListener('input', (e) => {
   const el = e.target, ds = el.dataset || {};
-  setTimeout(save, 0);
+  /* Gespeichert wird am Ende dieses Handlers, sofort: ein Neuladen direkt nach dem Tippen verliert nichts. */
+  queueMicrotask(save);
   if (ds.need || ds.k) {
     /* Geänderte Eingabe: altes Ergebnis und alte Fehlermeldung gelten nicht mehr. */
     const hadErr = S.apiErr; dirty();
@@ -946,57 +1299,96 @@ app.addEventListener('input', (e) => {
     S.needStr = el.value;
     document.getElementById('reco').innerHTML = recoHtml();
     document.getElementById('needHint').textContent = needHint();
-    document.getElementById('pickSum').textContent = pickSum();
+    document.getElementById('pickSum').innerHTML = pickSum();
     if (S.showErr) { const b = needNum().bad || ''; el.classList.toggle('bad', !!b); document.getElementById('needErr').textContent = b; }
   } else if (ds.k) {
     const i = Number(ds.i);
     S.boxes[i][ds.k] = el.value;
     const wn = document.getElementById('warn' + i); if (wn) wn.textContent = plaus(S.boxes[i]);
     if (S.showErr) { el.classList.toggle('bad', !!dimNum(el.value).bad); document.getElementById('err' + i).textContent = boxBad(S.boxes[i]); }
-    document.getElementById('pickSum').textContent = pickSum();
+    document.getElementById('pickSum').innerHTML = pickSum();
+  } else if (ds.l) {
+    if (S.login) S.login[ds.l] = el.value;
   } else if (ds.p) {
     if (S.profile) S.profile[ds.p] = el.value;
     if (S.profileErr) { const b = profileBad(S.profile)[ds.p] || ''; el.classList.toggle('bad', !!b); const pe = document.getElementById('perr-' + ds.p); if (pe) pe.textContent = b; }
   } else if (ds.f) {
-    S.form[ds.f] = el.value;
-    if (S.formErr) { const b = formBad()[ds.f]; el.classList.toggle('bad', !!b); document.getElementById('ferr-' + ds.f).textContent = b; }
+    S.form[ds.f] = ds.f === 'date' || ds.f === 'until' ? parseDate(el.value) : el.value;
+    if (S.formErr) {
+      /* Feldfehler und Sammelzeile verschwinden, sobald das Feld gültig ist, nicht erst beim nächsten Absenden. */
+      const all = formBad(), b = all[ds.f];
+      el.classList.toggle('bad', !!b); if (b) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+      const fe = document.getElementById('ferr-' + ds.f); if (fe && fe.textContent !== b) fe.textContent = b;
+      if (ds.f === 'date' && all.until !== undefined) { const ue = document.getElementById('ferr-until'); if (ue) ue.textContent = all.until; }
+      const miss = Object.keys(FORM_LABELS).filter((k) => all[k]).map((k) => FORM_LABELS[k]);
+      const fs = document.getElementById('formSum'), txt = miss.length ? 'Bitte prüfen: ' + miss.join(', ') : '';
+      if (fs && fs.textContent !== txt) fs.textContent = txt;
+    }
   }
 });
+/* Schmale Bildschirme: solange ein Feld den Fokus hat, weicht die Tab-Leiste; im Formular kommt das Feld mittig ins Bild. */
+/* Während ein Finger oder die Maus unten ist, bleibt das Layout stehen: sonst rückt die Leiste zwischen Drücken und Loslassen und der Tipp geht daneben. */
+let holding = false;
+function typing() { if (holding) return; const a = document.activeElement; document.body.classList.toggle('typing', !!a && a.tagName === 'INPUT' && app.contains(a) && window.innerWidth < 860); }
+const release = () => setTimeout(() => { holding = false; typing(); }, 0);
+document.addEventListener('pointerdown', () => { holding = true; }, true);
+document.addEventListener('pointerup', release, true);
+document.addEventListener('pointercancel', release, true);
+app.addEventListener('focusin', (e) => {
+  typing();
+  if (e.target.tagName === 'INPUT' && S.step === 3 && window.innerWidth < 860) setTimeout(() => { if (document.activeElement === e.target) e.target.scrollIntoView({ block: 'center' }); }, 50);
+});
+app.addEventListener('focusout', () => setTimeout(typing, 0));
 app.addEventListener('keydown', (e) => {
   if (e.key !== 'Enter' || e.target.tagName !== 'INPUT') return;
   if (S.step === 1) check();
   else if (S.step === 3) app.querySelector('[data-act=reserve]').click();
 });
 
-/* Testmodus: nur mit ?test in der Adresse sichtbar, nicht Teil des Designs. */
-if (/[?&]test\b/.test(location.search)) {
-  const box = document.getElementById('test'), tab = document.getElementById('simtab');
-  box.classList.add('on'); tab.classList.add('on');
-  box.innerHTML = '<div><h2>Simulation</h2><p class="hint">Nur für Tests, nicht Teil des Designs. Sichtbar mit ?test in der Adresse.</p></div>' +
-    '<label>Szenario laden (Bedarf 14.0 m³)<select id="ex"><option value="">Leer starten</option>' + Object.keys(EXAMPLES).map((k) => '<option>' + k + '</option>').join('') + '</select></label>' +
-    '<label class="chk"><input type="checkbox" id="simApi"> Prüfung schlägt fehl (API-Fehler)</label>' +
-    '<label class="chk"><input type="checkbox" id="simBook"> Reservierung schlägt fehl</label>' +
-    '<label>Antwortzeit der API<select id="simDelay"><option value="500">Normal (0.5 s)</option><option value="0">Sofort</option><option value="3000">Langsam (3 s)</option></select></label>' +
-    '<button type="button" class="btn2" id="simReset">Alles zurücksetzen</button>';
-  const loadEx = (key) => {
-    const rows = EXAMPLES[key];
-    S = fresh();
-    if (rows) S.boxes = rows.map((r) => { const c = CATALOG.find((x) => x.l === r[0] && x.b === r[1] && x.h === r[2]); return c ? fromCat(c) : { mode: 'own', l: r[0], b: r[1], h: r[2] }; });
+/* Vorführung: nur mit ?demo oder ?test in der Adresse. Lädt jeden Pflichtfall in einen sauberen Startzustand;
+   geprüft wird danach mit dem echten "Prüfen". Der Griff bleibt in der Kopfzeile, die Schublade klappt weg. */
+if (/[?&](demo|test)\b/.test(location.search)) {
+  const box = document.getElementById('demo');
+  box.hidden = false; document.body.classList.add('demo-on');
+  const CHEV = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+  const chk = (id, label) => '<label class="chk"><input type="checkbox" id="' + id + '">' + label + '</label>';
+  box.innerHTML = '<button type="button" class="handle" id="demoHandle" aria-expanded="false" aria-controls="demoPanel" aria-label="Vorführung v2">' + CHEV + 'v2</button>' +
+    '<div class="panel" id="demoPanel"><div class="ph"><h2>Vorführung</h2><span class="ver">v2</span></div>' +
+    '<h3>Pflichtfälle</h3><div class="cases">' + PRESETS.map((p) => '<button type="button" class="case" aria-pressed="false" data-preset="' + p.id + '">' + p.name + '</button>').join('') + '</div>' +
+    chk('simApi', 'API-Fehler') +
+    '<h3>Weitere</h3>' + chk('simSlow', 'Langsame API (3 s)') + chk('simBook', 'Reservierung schlägt fehl') +
+    '<button type="button" class="btn2" id="simReset">Demo zurücksetzen</button></div>';
+  const handle = document.getElementById('demoHandle');
+  const setOpen = (o) => { box.classList.toggle('open', o); handle.setAttribute('aria-expanded', String(o)); };
+  const wide = () => window.innerWidth >= 860;
+  setOpen(wide());
+  handle.addEventListener('click', () => setOpen(!box.classList.contains('open')));
+  const mark = (id) => box.querySelectorAll('[data-preset]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.preset === id)));
+  /* Ein Pflichtfall startet sauber: auch die Schalter (API-Fehler, langsam, Reservierung schlägt fehl) gehen aus. */
+  const loadPreset = (p) => {
+    Object.assign(SIM, { apiErr: false, bookErr: false, slow: false });
+    ['simApi', 'simSlow', 'simBook'].forEach((id) => { document.getElementById(id).checked = false; });
+    S = fresh(); DRAFT = null; FLASH = '';
+    if (p) S.boxes = p.boxes.map((r) => { const c = CATALOG.find((x) => x.l === r[0] && x.b === r[1] && x.h === r[2]); return c ? fromCat(c) : { mode: 'own', l: r[0], b: r[1], h: r[2] }; });
+    mark(p ? p.id : '');
     history.replaceState({ step: 1 }, '', location.pathname + location.search);
-    render(false);
+    render(true);
+    if (!wide()) setOpen(false);
   };
-  document.getElementById('ex').addEventListener('change', (e) => loadEx(e.target.value));
-  document.getElementById('simApi').addEventListener('change', (e) => { SIM.apiErr = e.target.checked; });
-  document.getElementById('simBook').addEventListener('change', (e) => { SIM.bookErr = e.target.checked; });
-  document.getElementById('simDelay').addEventListener('change', (e) => { SIM.delay = Number(e.target.value); });
+  box.querySelector('.cases').addEventListener('click', (e) => { const b = e.target.closest('[data-preset]'); if (b) loadPreset(PRESETS.find((p) => p.id === b.dataset.preset)); });
+  /* Auf dem Handy klappt die Schublade nach jeder Aktion weg und liegt nie über den Knöpfen des Ablaufs; ein Tipp daneben schliesst sie auch. */
+  const fold = () => { if (!wide()) setOpen(false); };
+  document.getElementById('simApi').addEventListener('change', (e) => { SIM.apiErr = e.target.checked; fold(); });
+  document.getElementById('simSlow').addEventListener('change', (e) => { SIM.slow = e.target.checked; fold(); });
+  document.getElementById('simBook').addEventListener('change', (e) => { SIM.bookErr = e.target.checked; fold(); });
+  document.addEventListener('click', (e) => { if (box.classList.contains('open') && !box.contains(e.target)) fold(); }, true);
   document.getElementById('simReset').addEventListener('click', () => {
-    Object.assign(SIM, { apiErr: false, bookErr: false, delay: 500 });
-    document.getElementById('simApi').checked = false; document.getElementById('simBook').checked = false;
-    document.getElementById('simDelay').value = '500'; document.getElementById('ex').value = '';
-    BOOKING = null; UNDO = null; FLASH = ''; saveBooking(); saveUndo(); ACCOUNT = null; saveAccount();
-    loadEx('');
+    Object.assign(SIM, { apiErr: false, bookErr: false, slow: false });
+    ['simApi', 'simSlow', 'simBook'].forEach((id) => { document.getElementById(id).checked = false; });
+    BOOKING = null; UNDO = null; saveBooking(); saveUndo(); ACCOUNT = null; saveAccount();
+    try { localStorage.removeItem(KEY); } catch (e) { /* ohne Speicher nichts zu löschen */ }
+    loadPreset(null);
   });
-  tab.addEventListener('click', () => { const o = box.classList.toggle('open'); tab.setAttribute('aria-expanded', String(o)); tab.textContent = o ? 'Schliessen' : 'Simulation'; });
 }
 history.replaceState({ step: 1 }, '', location.pathname + location.search);
 load();
@@ -1014,8 +1406,20 @@ let shared = false;
   const q = P.toString().replace(/=(&|$)/g, '$1');
   history.replaceState({ step: 1 }, '', location.pathname + (q ? '?' + q : ''));
 })();
+/* Neuladen auf Ergebnis oder Formular: Formular aus der Sitzung zurück, Ergebnis aus den gespeicherten Eingaben neu berechnen. */
+let resume = 0;
+try {
+  const s = JSON.parse(sessionStorage.getItem(KEY_S) || 'null');
+  if (s && s.form && typeof s.form === 'object') {
+    ['date', 'until', 'name', 'mail'].forEach((k) => { if (typeof s.form[k] === 'string') S.form[k] = s.form[k]; });
+    if (PAYS.some((p) => p.id === s.form.pay)) S.form.pay = s.form.pay;
+    if (typeof s.resNo === 'string' && /^LR-\d{6}$/.test(s.resNo)) S.resNo = s.resNo;
+    if (s.step === 2 || s.step === 3) resume = s.step;
+  }
+} catch (e) { /* defekter Sitzungseintrag: normal starten */ }
 render(false);
 if (shared) check();
+else if (resume && !nothingPicked() && !needNum().bad && S.boxes.every((b) => !boxBad(b))) { S.resume = resume; S.restored = false; check(); }
 </script>
 </body>
 </html>

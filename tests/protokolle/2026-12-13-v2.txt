@@ -1,0 +1,250 @@
+# Lauf gegen den Prototyp v2 (docs/app), Volumen-API simuliert (?test bzw. localhost) fuer reproduzierbare Pruefungen
+# Datum: 2026-12-13, Branch feature/hcd-v2 (Stand vor dem Merge nach main)
+# Aufruf: docs/app per python3 -m http.server ausliefern, dann BASE_URL=http://127.0.0.1:<port>/ node tests/flows.mjs <bildordner>
+# Chromium ueber Playwright 1.64.0. Ein erster Lauf brach bei Pruefung 113 mit 'Target crashed' ab (Speicher des Testrechners voll); Wiederholung:
+
+PASS CW01 start: no catalogue suggestion before a first result
+PASS CW02 size figure is labelled with its height
+PASS CW09 tab reads "Konto"
+PASS price: catalogue shows a monthly price per size :: 1.62 m
+Grösse S
+4.0 m³ · 62 € pro Monat
+2.0 × 1.0 × 2.0 m · ≈ 50 Kartons
+≈ begehbarer Schrank
+PASS realism: no "Beispiel" or "Demo" markers on start
+PASS F2 fonts come from the app folder :: font requests 8
+PASS one L box: not enough + cartons (sentence in cartons, gap figure in m³) :: Nein. Es fehlen etwa 50 Umzugskartons. / 4.0m³
+
+fehlen
+ausserhalb der Knappzone
+PASS C4 fixes on the page: smallest sufficient first, labelled reserve option second, both with price difference :: Kleinste Lösung, knapp
+Grösse S dazunehmen
+14.0 m³, keine Reserve (knapp) · 179 € pro Monat
++62 € pro Monat | Mit Reserve
+Stattdessen Grösse XL nehmen
+18.0 m³, 4.0 m³ Reserve · 191 € pro Monat
++74 € pro Monat
+PASS C3 clear miss keeps the red cross banner
+PASS result shows the monthly rent :: Miete pro Monat117 €
+PASS result bar has one button :: Auswahl ändern
+PASS F12 every action bar sits inside main
+PASS U1 first check shows no re-check line
+PASS F12 result announced in a live region :: Passt nicht. Es fehlen 4.0 m³, etwa 50 Umzugskartons.
+PASS F12 focus on the step heading
+PASS U1 after an accepted suggestion the verdict says why it was checked again :: Neu geprüft, weil wir mit dem genauen Wert rechnen.
+PASS CW04 knapp note: estimate, what to check, no re-measuring :: Das reicht nur bei genauer Schätzung. Prüf deine Liste: Kommt noch etwas dazu, auch Sperriges wie ein Sessel?
+PASS CW05 primary action reads "Reservieren" with the monthly rent :: Reservieren
+· 179 € pro Monat
+PASS C5 knapp note has at most 2 sentences :: Das reicht nur bei genauer Schätzung. Prüf deine Liste: Kommt noch etwas dazu, auch Sperriges wie ein Sessel?
+PASS C5 exact sum vs need right under the sentence :: 14.0 von 14.0 m³
+PASS CW07 date fields show the format
+PASS price: form shows the monthly rent :: Deine Auswahl
+
+Abteil 1 · Grösse L · 2.0 × 2.0 × 2.5 m
+
+Abteil 2 · Grösse S · 2.0 × 1.0 × 2.0 m
+
+14.0 m³ für 14.0 m³ Bedarf
+179 € pro Monat
+PASS form: three errors on empty submit
+PASS form: summary names the three fields :: Bitte prüfen: Einlagern ab, Name, E-Mail
+PASS CW06 summary and field error clear as the date becomes valid :: Bitte prüfen: Name, E-Mail
+PASS CW06 summary gone once every field is valid
+PASS CW07 impossible date named with the format :: Bitte als TT.MM.JJJJ eingeben, z. B. 13.12.2026
+PASS booking: number and rent shown, no prototype markers :: Reserviert
+
+Deine Abteile sind ab Dienstag, 12.01. bereit.
+
+Ab 12.01.2027 für Julia Muster. Die Bestätigung geht an julia@beispiel.ch.
+
+Reservierungsnummer
+LR-565670
+Bei der Übergabe zeigen
+Abteile
+Gr
+PASS CW08 new calculation is labelled, cancel is a danger action
+PASS C6 confirmation: one timing statement, handover address, hours, phone :: Reserviert
+
+Deine Abteile sind ab Dienstag, 12.01. bereit.
+
+Ab 12.01.2027 für Julia Muster. Die Bestätigung geht an julia@beispiel.ch.
+
+Reservierungsnummer
+LR-565670
+Bei der Übergabe zeigen
+Abteile
+Grösse L + Grösse S
+Zeitraum
+ab 12.01.2027
+Miete
+179 € pro Monat, ab Mietbeginn
+Zahlung
+Rechnung per E-Mail
+
+Lagerraum Basel Nord
+Rheinlagerweg 7, 4057 Basel
+
+Öffnungszeiten
+Mo–Fr 7.00–19.00 Uhr, Sa 8.0
+PASS R5 back after the confirmation shows the reservation, not a second form :: Reserviert
+PASS reload: reservation + inputs still there
+PASS edit date: saved + flash :: Reservierung geändert.
+Reserviert
+
+Deine Abteile sind ab Mittwoch, 27.01. bereit.
+
+Ab 27.01.2027 für Julia Muster. Die Bestätigung geht an julia@beispiel.ch.
+
+R
+PASS edit boxes: banner
+PASS edit boxes: primary label
+PASS edit boxes: booking updated, same number :: [{"mode":"XL","l":"3.0","b":"2.5","h":"2.4"}]
+PASS cancel: "Nein" keeps it
+PASS cancel: removed + undo offered
+PASS F4 after cancel no name or e-mail in local or session storage
+PASS undo: restored with name (same session)
+PASS F4 undo after reload asks for name and e-mail again
+PASS undo after reload: completed booking
+PASS CW03 own dimensions: fields shown at once, no size cards to scroll past
+PASS invalid: message names the field :: Breite: Muss grösser als 0 sein
+PASS CW06 box error clears as the field becomes valid
+PASS CW03 no sum while a value is missing :: Abteil 2: Grösse oder Masse fehlt noch
+PASS CW03 live sum with own dimensions :: Gewählt: 13.6 m³ · Bedarf 14.0 m³
+PASS implausible: hint while typing :: Länge 42.0 m ist sehr gross für ein Lagerabteil. Masse bitte in Metern, z. B. 2.5 statt 250.
+PASS implausible: result note + primary is "Masse prüfen" :: Masse prüfen | Masse stimmen, reservieren
+PASS oversize: note + smaller option
+PASS U1 same line after the "Kleinere Auswahl" suggestion :: Neu geprüft, weil wir mit dem genauen Wert rechnen.
+PASS oversize: one tap switches to suggestion
+PASS CW01 suggestion appears after a first result, neutrally labelled :: Kleinste Auswahl mit Reserve
+Grösse XL, 18.0 m³
+4.0 m³ Reserve · 191 € pro Monat
+Übernehmen
+PASS edge 13.3 knapp (edge inclusive) :: Passt nicht, knapp / Zusammen13.3 m³
+PASS edge 14.7 knapp (edge inclusive) :: Passt, aber knapp / Zusammen14.7 m³
+PASS edge 13.29 not knapp :: Passt nicht / Zusammen13.29 m³
+PASS edge 14.71 not knapp :: Passt / Zusammen14.71 m³
+PASS edge 13.98 passt nicht, never 14.0 :: Passt nicht, knapp / Zusammen13.98 m³
+PASS F9 13.98: missing 0.02, not 0.0 :: Es fehlen0.02 m³
+PASS F9 14.71: reserve 0.71, not 0.7 :: Reserve0.71 m³
+PASS F9b edge 13.2996 just below the zone: sum and gap shown exactly, never on the zone edge :: Passt nicht / 13.2996 von 14.0 m³ / 0.7004m³ / Es fehlen0.7004 m³
+PASS F9b edge 14.7004 just above the zone: sum and gap shown exactly, never on the zone edge :: Passt / 14.7004 von 14.0 m³ / 0.7004m³ / Reserve0.7004 m³
+PASS F9c fix row total never shown on the zone edge :: Kleinste Lösung, mit Reserve
+Grösse L dazunehmen
+14.7004 m³, 0.7004 m³ Reserve · 185 € pro Monat
++117 € pro Monat || Mit Reserve
+Stattdessen Grösse XL nehmen
+18.0 m³, 4.0 m³ Reserve · 191 € pro Monat
++123 € pro Monat
+PASS B1/B2 float noise at 14.0: verdict and every display agree :: Gewählt: 14.0 m³ · Bedarf 14.0 m³ / Passt, aber knapp / Zusammen14.0 m³
+PASS F1 malformed API answer (string): error + retry
+PASS F1 malformed API answer (null): error + retry
+PASS F1 malformed API answer (missing key): error + retry
+PASS F1 malformed API answer (NaN): error + retry
+PASS F1 malformed API answer (negative): error + retry
+PASS F3 unknown stored box type ignored, no script
+PASS demo drawer: collapsed to a handle at phone width, shows v2
+PASS preset normal: clean start, drawer folds away
+PASS preset normal -> Passt (22.5) :: Passt / Zusammen22.5 m³
+PASS preset exact: clean start, drawer folds away
+PASS preset exact -> Passt, aber knapp (14.0) :: Passt, aber knapp / Zusammen14.0 m³
+PASS preset below: clean start, drawer folds away
+PASS preset below -> Passt nicht, knapp (13.6) :: Passt nicht, knapp / Zusammen13.6 m³
+PASS preset above: clean start, drawer folds away
+PASS preset above -> Passt, aber knapp (14.5) :: Passt, aber knapp / Zusammen14.5 m³
+PASS preset round: clean start, drawer folds away
+PASS preset round -> Passt nicht, knapp (13.98) :: Passt nicht, knapp / Zusammen13.98 m³
+PASS preset invalid -> stays on input, names the field :: Höhe: Muss grösser als 0 sein
+PASS C2/E4 bar names the real error and its field :: Abteil 1: Höhe muss grösser als 0 sein
+Zum Feld
+PASS C2 "Zum Feld" jumps to the bad field
+PASS R2 a preset switches the toggles off
+PASS R1 drawer folds after a toggle
+PASS preset API-Fehler -> retryable error, inputs kept
+PASS slow API: loading state shown
+PASS reservation fails: message, data kept
+PASS reset demo: clean start, toggles off
+PASS ?test still opens the drawer
+PASS need hint in cartons :: ≈ 175 Umzugskartons (1 Karton ≈ 0.08 m³)
+PASS U-Test R3 stepper keeps the decimal comma (15,5 + 0.5 = 16,0) :: 16,0
+PASS U-Test R3 stepper keeps the decimal comma downwards (16,0 - 1.0 = 15,0) :: 15,0
+PASS U-Test R3 a typed decimal point stays a point (15.5 + 0.5 = 16.0) :: 16.0
+PASS CW09 account screen says it is optional
+PASS C7 sign-in: e-mail and password, no persona name, no "beispiel" :: Konto
+
+Ein Konto ist freiwillig. Prüfen und reservieren geht auch ohne. Mit Konto sind deine Angaben bei der Reservierung schon ausgefüllt.
+
+Anmelden
+E-Mail
+Passwort
+Anmelden
+Zurück zum Abteil-Check
+PASS C7 empty password is refused :: Bitte Passwort eingeben
+PASS login: header shows name
+PASS profile: invalid mail rejected
+PASS profile: saved + feedback
+PASS reserve form prefilled from account
+PASS calendar file offered :: lagerraum-LR-141703.ics
+PASS C6 calendar entry carries the handover address :: LOCATION:Lagerraum Basel Nord\, Rheinlagerweg 7\, 4057 Basel
+PASS account lists the reservation
+PASS logout: header back to "Konto", booking kept
+PASS F11 tab switch keeps the input in progress :: 9
+PASS F11 opening the reservation did not overwrite the saved input
+PASS check disabled until a size is picked
+PASS running sum from catalogue
+PASS browser back after changing boxes: no stale result :: Passt dein Hausrat ins Lagerabteil?
+PASS forward with different box count: no crash
+PASS failed fix: stays on result, selection untouched
+PASS end before start is blocked, summary names it :: Bitte prüfen: Einlagern bis
+PASS confirmation shows period with days :: Dein Abteil ist ab Montag, 17.01. bereit.Ab 17.01.2028 bis 02.03.2028 (45 Tage) für Anna Test. Die Bestätigung geht an anna@beispiel.ch.
+PASS back out of edit form shows the saved booking :: Dein Abteil ist ab Montag, 17.01. bereit.Ab 17.01.2028 bis 02.03.2028 (45 Tage) für Anna Test. Die Bestätigung geht an anna@beispiel.ch.
+PASS back out of edit boxes shows the saved boxes :: Abteil 1 · Grösse XL · 3.0 × 2.5 × 2.4 m18.0 m³ | Dein Bedarf (geschätzt)14.0 m³ | Miete pro Monat191 € | Reserve4.0 m³
+PASS focus moves to the safe answer
+PASS undo survives a reload
+PASS malformed stored entries are ignored
+PASS cm typed as m: hint while typing :: Höhe 250.0 m ist sehr gross für ein Lagerabteil. Masse bitte in Metern, z. B. 2.5 statt 250.
+PASS three decimals rejected :: Höhe: Höchstens zwei Nachkommastellen, z. B. 2.5
+PASS every bad field is named :: Breite: Bitte ausfüllen · Höhe: Bitte eine Zahl eingeben, z. B. 2.5
+PASS 1e2 is not a number here :: Bitte eine Zahl eingeben, z. B. 14 oder 12.5
+PASS shared link 14.4: knapp, more-reserve option, bulky hint
+PASS no horizontal scroll at 320
+PASS no horizontal scroll at 390
+PASS B3 result arriving on the reservation tab does not navigate :: Reserviert
+PASS B3 browser back after it: result shown, nothing frozen :: Passt nicht
+PASS B4 result arriving on Konto does not pull the user away :: Konto
+PASS B4 returning to Prüfen shows the stored result :: Passt nicht
+PASS R4 re-check result arriving on the Reservierung tab does not navigate :: Reservierung
+PASS R4 returning to Prüfen shows the new result :: Passt
+PASS B5a v1 undo entry loses name and e-mail on load, undo still offered
+PASS B5b cancelling the reservation keeps the parked check :: 17.5
+PASS R6 reload on the result recomputes and shows it :: Reserve4.0 m³
+PASS R6 reload on the form keeps the typed fields
+PASS R6 no name or e-mail in localStorage
+PASS F4b cancel after a tab switch, then reload: no name or e-mail in local or session storage
+PASS C3 knapp below: own state (half square, red like every "passt nicht"), sentence in cartons, gap in m³ :: Fast. Es fehlen etwa 5 Umzugskartons.
+PASS C4 knapp below: smallest sufficient fix first with its price difference, reserve option labelled, need edit offered :: Kleinste Lösung, knapp
+Abteil 2 durch Grösse S ersetzen
+14.0 m³, keine Reserve (knapp) · 179 € pro Monat
++4 € pro Monat | Mit Reserve
+Stattdessen nur Grösse XL
+18.0 m³, 4.0 m³ Reserve · 191 € pro Monat
++16 € pro Monat
+PASS C5 knapp-below note at most 2 sentences :: Fallen 0.4 m³ weg, reicht es. Prüf deine Liste: Ist etwas dabei, das nicht sicher mitkommt?
+PASS C4 "Bedarf anpassen" opens the need field
+PASS W1 start: rented unit named "Lagerabteil", add button and size cards read as storage units :: Zweites Abteil dazunehmen
+Aus der Liste oder mit eigenen Massen
+PASS W2 carton grid: two open units with a raised door, "5 draussen" outside, labels name the Abteil :: Abteil 1 · L | Abteil 2 · eigene | 5 draussen
+PASS W3 confirmation: "Deine Abteile sind ab … bereit", ticket lists "Abteile", edit button "Abteile ändern" :: Deine Abteile sind ab Montag, 28.12. bereit.
+PASS W4 no visible "Box"/"Boxen" in text, aria-labels or titles (start, knapp-below result, form, confirmation, Konto)
+PASS C1 start 390x664: first size card whole above the action bar :: {"cb":518.109375,"at":521}
+PASS C1 cards show cartons, need names its source
+PASS R3 form 390x664: fixed bars take at most 25 % :: 20.6 %
+PASS R3 focused field 390x664: in view above the bar, tab bar yields :: {"top":204.359375,"bottom":256.359375,"bar":591,"tabs":"none"}
+PASS C1 start 375x553: whole first card or a scroll cue in the bar :: {"cb":518.109375,"at":410} cue=true
+PASS C1 cards show cartons, need names its source
+PASS R3 form 375x553: fixed bars take at most 25 % :: 24.8 %
+PASS R3 focused field 375x553: in view above the bar, tab bar yields :: {"top":148.359375,"bottom":200.359375,"bar":480,"tabs":"none"}
+PASS R1 phone drawer folds after a toggle, the reserve button is tappable
+PASS R1 tap outside folds the drawer
+PASS no request leaves the origin
+PASS no page errors
+SUMMARY: 159 PASS, 0 FAIL

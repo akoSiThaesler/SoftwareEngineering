@@ -2,7 +2,9 @@
 title: "Cognitive Walkthrough"
 ---
 
-# Cognitive Walkthrough: Prototyp "Lagerraum Box-Check"
+# Cognitive Walkthrough: Prototyp v1 «Lagerraum Box-Check» (heute: Abteil-Check)
+
+Der Walkthrough wurde an v1 (Commit `2d8b39e`, 23.11.2026) durchgeführt; die umgesetzten Befunde stehen in [Vorher-Nachher](vorher-nachher.html).
 
 > **Status (23.11.2026):** Dies ist der eigene Cognitive Walkthrough des Teams. Er ist ein Experten-Urteil aus der Sicht der Persona und **kein Test mit echten Personen**. Alle Befunde sind Hypothesen, die das Team prüfen muss (Abschnitt "Offene Fragen für den Usability-Test" und [Testplan](testplan.html)).
 

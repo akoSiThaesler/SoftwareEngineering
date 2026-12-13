@@ -2,38 +2,39 @@
 title: "Testplan"
 ---
 
-# Testplan: Usability-Test "Lagerraum Box-Check"
+# Testplan: Usability-Test "Lagerraum Abteil-Check"
 
-> **Status (23.11.2026):** Entwurf des Teams, noch zu prüfen. Er beruht auf dem [Cognitive Walkthrough](cognitive-walkthrough.html). Die Befund-IDs (CW01 bis CW09) verweisen dorthin. Es liegen noch keine Testergebnisse vor.
+> **Status (23.11.2026):** Entwurf des Teams, noch zu prüfen. Er beruht auf dem [Cognitive Walkthrough](cognitive-walkthrough.html). Die Befund-IDs (CW01 bis CW09) verweisen dorthin. Die Ergebnisse der fünf Testrunden stehen in [Usability-Test](usability-test.html); Abschnitt 7 verweist auf die Auswertung dort.
 
 ## 1 Ziel und Fragen
 
-Der Test soll zeigen, ob eine Person, die das Produkt nicht kennt, mit dem Prototyp ohne Hilfe herausfindet, ob ihre Möbel in eine oder zwei Boxen passen, ein "knapp" richtig versteht und eine Reservierung abschliessen und anpassen kann. Er prüft den Prototyp, nicht die Person.
+Der Test soll zeigen, ob eine Person, die das Produkt nicht kennt, mit dem Prototyp ohne Hilfe herausfindet, ob ihre Möbel in ein oder zwei Lagerabteile passen, ein "knapp" richtig versteht und eine Reservierung abschliessen und anpassen kann. Er prüft den Prototyp, nicht die Person.
 
-**Hinweis zum Prototyp:** Der Fallsteckbrief setzt den Bedarf fest auf 14.0 m³ und spricht von 1 oder 2 Boxen. Der Prototyp lässt den Bedarf änderbar (Startwert 14.0 m³) und erlaubt bis zu vier Boxen. Grössenkatalog (S, M, L, XL), Konto, Zahlungsarten, Haltefrist und Reservierungsnummer sind erfunden und in der Oberfläche als Beispiel gekennzeichnet.
+**Hinweis zum Prototyp:** Der Fallsteckbrief setzt den Bedarf fest auf 14.0 m³ und spricht von 1 oder 2 Boxen. Der Prototyp lässt den Bedarf änderbar (Startwert 14.0 m³) und erlaubt bis zu vier Abteile (der Steckbrief nennt sie "Boxen"; in der Oberfläche heissen sie "Lagerabteil", weil "Box" in einem Test als Umzugskarton verstanden wurde). Grössenkatalog (S, M, L, XL), Konto, Zahlungsarten, Haltefrist und Reservierungsnummer sind erfunden; die Oberfläche trägt nur die Kennzeichnung "Prototyp" in der Kopfzeile. Aufgabenerfolg je Runde wurde nicht erfasst.
 
 | Nr. | Frage an den Test | Bezug zum Walkthrough |
 |---|---|---|
-| F-A | Wählt die Testperson selbst eine Lösung, oder greift sie zum vorgeschlagenen Vorschlag mit der grössten Box? | CW01 |
-| F-B | Versteht sie die Symbole auf den Grössenkarten und den Tab "Anmelden" richtig und wird sie dadurch verunsichert? | CW02, CW09 |
-| F-C | Findet sie bei der zweiten Box die eigenen Masse und behält sie die Übersicht über die Summe? | CW03 |
+| F-A | Wählt die Testperson selbst eine Lösung, oder greift sie zum grössten Abteil? | CW01 |
+| F-B | Versteht sie die Symbole auf den Grössenkarten und den Tab "Konto" richtig und wird sie dadurch verunsichert? | CW02, CW09 |
+| F-C | Findet sie beim zweiten Abteil die eigenen Masse und behält sie die Übersicht über die Summe? | CW03 |
 | F-D | Erklärt sie "knapp" und die Knappzone in eigenen Worten richtig? Weiss sie, was sie nachprüfen könnte? | CW04, CW05 |
-| F-E | Füllt sie das Formular flüssig aus, oder stört die stehende Fehlerzeile und das Datumsformat? | CW06, CW07 |
-| F-F | Unterscheidet sie "Neue Prüfung starten" und "Reservierung stornieren" und findet sie die Datumsänderung? | CW08 |
+| F-E | Füllt sie das Formular flüssig aus, oder stört eine Fehlerzeile oder das Datumsformat (TT.MM.JJJJ)? | CW06, CW07 |
+| F-F | Unterscheidet sie "Neue Berechnung" und "Reservierung stornieren" und findet sie die Datumsänderung? | CW08 |
+| F-G | Wie nennt die Testperson, was sie mietet? Versteht sie "Lagerabteil" als gemieteten Raum und nicht als Karton? | AB |
 
 ## 2 Aufbau und Rollen
 
-- **Umfang:** etwa 3 Einzeltests pro Prototyp, je 10 bis 12 Minuten.
+- **Umfang:** geplant waren etwa 3 Einzeltests pro Prototyp, je 10 bis 12 Minuten; durchgeführt wurden fünf Runden.
 - **Rollen je Test:** 1 Moderation (liest vor, hilft nicht, fragt nach), 1 bis 2 Notizen (füllen das Beobachtungsblatt in Abschnitt 6 aus, nehmen die Zeit). Eine Person kann Rolle und Zeitnahme übernehmen.
-- **Gerät:** Smartphone oder Browser mit Handy-Breite (etwa 390 × 844 px), Prototyp-Adresse **ohne** Zusatz hinter dem Pfad, damit keine Simulationsleiste erscheint. Bildschirmaufzeichnung nur mit Einverständnis.
+- **Gerät:** Smartphone oder Browser mit Handy-Breite (etwa 390 × 844 px), Prototyp-Adresse **ohne** Zusatz hinter dem Pfad, damit keine Vorführungs-Schublade erscheint. Bildschirmaufzeichnung nur mit Einverständnis.
 - **Raum:** ruhiger Ort, die Testperson hält das Gerät selbst. Die Beobachtenden sitzen seitlich und schauen mit.
 - **Material:** dieser Testplan, ausgedrucktes Beobachtungsblatt je Person und Aufgabe, Aufgabenkarten (nur der Text aus Abschnitt 4, einzeln ausgeteilt), Karte mit Beispieldaten (Name "Alex Muster", E-Mail "alex@beispiel.ch").
 - **Zurücksetzen vor jedem Test (wichtig):** Der Prototyp speichert Eingaben und eine Reservierung auf dem Gerät und behält sie nach dem Neuladen. Vor jeder Person muss die Moderation deshalb:
   1. eine vorhandene Reservierung stornieren und den Hinweis "Reservierung … storniert." mit "Ausblenden" schliessen, **oder** die Websitedaten des Browsers löschen, **oder** ein neues privates Fenster öffnen (am einfachsten);
-  2. "Neue Prüfung starten" bzw. "Neu beginnen" tippen, falls Eingaben stehen.
+  2. "Neue Berechnung" bzw. "Neu beginnen" tippen, falls Eingaben stehen.
 
-  "Neue Prüfung starten" allein genügt nicht: Es leert nur die Eingaben, eine Reservierung bleibt bestehen und erscheint auf dem Start als "Deine Reservierung" (siehe CW08). Zwischen den Aufgaben setzt die Moderation nur die Eingaben zurück, und zwar ohne Kommentar.
-- **Erreichbar machen (keine grosse Änderung am Prototyp vor dem Test):** Die drei Pfade (Prüfen, zwei Boxen, Reservieren und ändern) funktionieren im Prototyp. Notfall, falls eine Person bei Aufgabe 2 nicht weiterkommt: Die Moderation öffnet den vorbereiteten Link zum Ergebnis, notiert dies als "nein" bei Erfolg und fährt mit Aufgabe 3 fort.
+  "Neue Berechnung" allein genügt nicht: Es leert nur die Eingaben (darunter steht "Reservierung bleibt bestehen"), eine Reservierung bleibt bestehen und erscheint auf dem Start als "Deine Reservierung" (siehe CW08). Zwischen den Aufgaben setzt die Moderation nur die Eingaben zurück, und zwar ohne Kommentar.
+- **Erreichbar machen (keine grosse Änderung am Prototyp vor dem Test):** Die drei Pfade (Prüfen, zwei Abteile, Reservieren und ändern) funktionieren im Prototyp. Notfall, falls eine Person bei Aufgabe 2 nicht weiterkommt: Die Moderation öffnet den vorbereiteten Link zum Ergebnis, notiert dies als "nein" bei Erfolg und fährt mit Aufgabe 3 fort.
 
 ## 3 Einstiegsszenario (vorlesen, ohne Hilfen)
 
@@ -43,25 +44,25 @@ Die Beobachtenden sagen vorher keine Wörter vom Bildschirm, der Anbieter wird n
 
 ## 4 Aufgaben
 
-Die Aufgaben sind Ziele der Nutzerin, enthalten keine Schritte und keine Wörter aus der Oberfläche. Sie werden nacheinander ausgeteilt. Das Wort "Abteil" wird von uns eingeführt und steht nicht auf dem Bildschirm. Der erwartete Pfad ist **nur für Notierende** und wird nie gezeigt.
+Die Aufgaben sind Ziele der Nutzerin, enthalten keine Schritte und keine Wörter aus der Oberfläche. Sie werden nacheinander ausgeteilt. Die Aufgaben sagen "Lagerfläche", weil "Lagerabteil" auf dem Bildschirm steht und die Aufgabe das Wort sonst vorgäbe. Der erwartete Pfad ist **nur für Notierende** und wird nie gezeigt.
 
-### Aufgabe 1: Passt alles in ein Abteil?
+### Aufgabe 1: Passt alles auf eine Lagerfläche?
 
-**Text an die Testperson:** "Du möchtest herausfinden, ob du alles in einem einzigen Abteil unterbringen kannst. Finde das mit dieser Seite heraus und sag mir, was du erfährst."
+**Text an die Testperson:** "Du möchtest herausfinden, ob du alles auf einer einzigen Lagerfläche unterbringen kannst. Finde das mit dieser Seite heraus und sag mir, was du erfährst."
 
-- **Erfolg (ja):** Die Testperson wählt selbst ein einzelnes Abteil, sieht das Resultat und sagt in eigenen Worten, ob es reicht und wie viel fehlt oder übrig ist.
+- **Erfolg (ja):** Die Testperson wählt selbst ein einzelnes Lagerabteil, sieht das Resultat und sagt in eigenen Worten, ob es reicht und wie viel fehlt oder übrig ist.
 - **mit Hilfe:** Sie braucht einen Hinweis der Moderation oder liest das Resultat falsch vor.
 - **nein:** Sie gibt auf oder nennt ein falsches Resultat.
 - **Erwarteter Pfad (nur für Notierende, nicht zeigen):** Start, eine der vier Grössen antippen, "Prüfen, ob es passt", Resultat ansehen. Beliebige Grösse ist in Ordnung (S, M, L: "Passt nicht"; XL: "Passt").
 
-### Aufgabe 2: Zwei Abteile ohne Verschwendung
+### Aufgabe 2: Zwei Lagerflächen ohne Verschwendung
 
-**Text an die Testperson:** "Du willst alles unterbringen und dabei nicht mehr Fläche bezahlen, als nötig ist. Setze dafür zwei Abteile zusammen, mit denen es reicht, und erkläre mir danach, wie viel Spielraum du dann hast."
+**Text an die Testperson:** "Du willst alles unterbringen und dabei nicht mehr Fläche bezahlen, als nötig ist. Setze dafür zwei Lagerflächen zusammen, mit denen es reicht, und erkläre mir danach, wie viel Spielraum du dann hast."
 
-- **Erfolg (ja):** Die Testperson stellt zwei Abteile zusammen, deren Summe mindestens 14.0 m³ beträgt, und nennt den Spielraum in eigenen Worten (z. B. "genau auf der Grenze", "es ist eng", "4 Kubikmeter Luft").
+- **Erfolg (ja):** Die Testperson stellt zwei Lagerabteile zusammen, deren Summe mindestens 14.0 m³ beträgt, und nennt den Spielraum in eigenen Worten (z. B. "genau auf der Grenze", "es ist eng", "4 Kubikmeter Luft").
 - **mit Hilfe:** Sie braucht einen Hinweis oder die Moderation bei der Summe.
 - **nein:** Sie findet keine Kombination oder missdeutet das Resultat (z. B. hält "knapp" für "geht nicht").
-- **Erwarteter Pfad (nur für Notierende, nicht zeigen):** Start oder "Neu beginnen", erste Grösse, "+ Weitere Box kombinieren", zweite Grösse (oder "Eigene Masse eingeben"), "Prüfen, ob es passt". Alternativ über "Auswahl ändern" und die Zeile "Grösse S dazunehmen" unter "So könnte es passen". Beispiele: L plus S ergeben 14.0 m³ ("Passt, aber knapp", Reserve 0.0 m³); XL plus S ergeben 22.0 m³.
+- **Erwarteter Pfad (nur für Notierende, nicht zeigen):** Start oder "Neu beginnen", erste Grösse, "Zweites Abteil dazunehmen", zweite Grösse (oder der Umschalter "Eigene Masse"), "Prüfen, ob es passt". Alternativ über "Auswahl ändern" und eine Zeile unter "So passt es" (z. B. "Abteil 2 durch Grösse S ersetzen"). Beispiele: L plus S ergeben 14.0 m³ ("Passt, aber knapp", Reserve 0.0 m³); XL plus S ergeben 22.0 m³.
 
 ### Aufgabe 3: Die Lösung sichern und später verschieben
 
@@ -72,7 +73,7 @@ Die Aufgaben sind Ziele der Nutzerin, enthalten keine Schritte und keine Wörter
 - **Erfolg Teil a (ja):** Eine Bestätigung mit Datum Mitte Januar ist erreicht, die Testperson sagt, dass es geklappt hat.
 - **Erfolg Teil b (ja):** Das neue Datum ist gespeichert (Hinweis "Reservierung geändert." sichtbar) und die Testperson sagt, dass es geklappt hat.
 - **mit Hilfe / nein:** wie bei den anderen Aufgaben; Teil a und b werden getrennt bewertet.
-- **Erwarteter Pfad (nur für Notierende, nicht zeigen):** Von einem Resultat zur Reservierung ("Reservieren" bzw. "Trotzdem reservieren" bei einem knappen Resultat), Formular ausfüllen ("Einlagern ab", Name, E-Mail), "Jetzt reservieren". Teil b: Reservierungsdetail, "Zeitraum oder Kontakt ändern", Datum anpassen, Änderung speichern.
+- **Erwarteter Pfad (nur für Notierende, nicht zeigen):** Von einem Resultat zur Reservierung ("Reservieren", auch bei einem knappen Resultat), Formular ausfüllen ("Einlagern ab" als TT.MM.JJJJ, Name, E-Mail), "Jetzt reservieren". Teil b: Reservierungsdetail, "Zeitraum oder Kontakt ändern", Datum anpassen, Änderung speichern.
 - **Zusatzfrage nach Teil b (keine Aufgabe, nur mündlich):** "Angenommen, du brauchst die Lösung doch nicht. Was würdest du tun? Zeig es mir, aber tippe nicht auf die Bestätigung." So wird CW08 beobachtet, ohne dass die Reservierung gelöscht wird.
 
 Zeitvorschlag: Begrüssung und Einverständnis 2 Minuten, Aufgabe 1 etwa 2 Minuten, Aufgabe 2 etwa 3 Minuten, Aufgabe 3 etwa 3 Minuten, Nachfragen und Abschluss etwa 2 Minuten.
@@ -145,31 +146,17 @@ Bezug zum Walkthrough (Befund-ID notieren, falls beobachtet):
 | CW07 | ja / nein | |
 | CW08 | ja / nein | |
 | CW09 | ja / nein | |
+| AB | ja / nein | |
 | neu | ja / nein | |
 
 ## 7 Auswertung
 
-Nach den drei Tests trägt das Team die Befunde zusammen. Häufigkeit zählt, bei wie vielen der 3 Personen das Problem auftrat. Schweregrad: Hoch = verhindert das Ziel oder führt zu einer falschen Entscheidung; Mittel = Umweg oder Zweifel; Niedrig = kleine Irritation. Status: **bestätigt** (Walkthrough-Befund trat auf), **widerlegt** (trat nicht auf, Begründung festhalten) oder **neu** (nicht vorhergesagt).
-
-| Finding-ID | Beschreibung | Häufigkeit (x von 3) | Schweregrad | bestätigt / widerlegt / neu | Änderung (konkret, mit Begründung) |
-|---|---|---|---|---|---|
-| CW01 | Vorschlag XL vor jeder Eingabe | | | | |
-| CW02 | Figur neben den Karten wirkt wie "i" | | | | |
-| CW03 | Eigene Masse bei Box 2, keine Summe vorab | | | | |
-| CW04 | Text zur Knappzone setzt Messung voraus | | | | |
-| CW05 | "Trotzdem reservieren" | | | | |
-| CW06 | Stehende Fehlerzeile im Formular | | | | |
-| CW07 | Datumsformat | | | | |
-| CW08 | "Neue Prüfung starten" und "Reservierung stornieren" | | | | |
-| CW09 | Tab "Anmelden" | | | | |
-| T01 | (neuer Befund aus dem Test) | | | neu | |
-
-Aus der Tabelle ergeben sich die **3 bis 5 wichtigsten Befunde** mit einer konkreten Änderung und einer Begründung (Häufigkeit und Schweregrad). Vor dem Test wird nichts am Entwurf umgebaut; Änderungen entstehen erst aus der Auswertung.
+Durchgeführt wurden fünf Runden; Auswertung nach Impact x Häufigkeit in [usability-test.html](usability-test.html), Abschnitte 5 und 6.
 
 ## 8 Grenzen
 
 - **Testpersonen:** Wir testen vermutlich mit Mitstudierenden. Sie gehören nicht zur eigentlichen Zielgruppe (Menschen mit Umzug, ohne Self-Storage-Erfahrung, unter Zeitdruck, oft müde). Die Übertragbarkeit ist begrenzt und wird in der Auswertung benannt.
-- **Drei Personen** zeigen Muster, keine Häufigkeiten. Ein Problem, das bei einer Person auftrat, ist ein Hinweis, kein Beleg.
+- **Fünf Personen** zeigen Muster, keine Häufigkeiten. Ein Problem, das bei einer Person auftrat, ist ein Hinweis, kein Beleg.
 - **Prototyp mit simuliertem Hintergrund:** Es gibt keine Anbindung an ein echtes System, nichts wird gebucht, und die Katalogwerte sind erfunden. Die Reaktion der Testperson auf Preis, Vertrag oder Zahlungsdaten lässt sich damit nicht prüfen.
 - **Kontext:** Im Test fehlen Zeitdruck, Müdigkeit, Unterbrechungen und ein schwaches Mobilnetz. Diese Punkte der Persona bleiben ungetestet.
 - **Moderationseinfluss:** Auch freundliche Nachfragen können Antworten lenken. Darum werden sie vorab festgelegt (Abschnitt 5).
