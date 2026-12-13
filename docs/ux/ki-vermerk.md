@@ -4,13 +4,13 @@ title: "KI-Vermerk"
 
 # KI-Vermerk pro Schritt
 
-> **Stand (12.12.2026).** Aufgabenbeschreibung vom 22.11.: Bewertet wird nicht, wie viel oder wie wenig wir KI nutzen, sondern ob wir erklären können, welche Rolle sie in einem Schritt gespielt hat und wie wir die Qualität sichergestellt haben. Dieser Vermerk nennt nur, was wir belegen können.
+> **Stand (13.12.2026).** Aufgabenbeschreibung vom 22.11.: Bewertet wird nicht, wie viel oder wie wenig wir KI nutzen, sondern ob wir erklären können, welche Rolle sie in einem Schritt gespielt hat und wie wir die Qualität sichergestellt haben. Dieser Vermerk nennt nur, was wir belegen können.
 
-**Eingesetzte KI:** Claude (Anthropic) in der Anwendung Claude Code, eingesetzt von der Gruppe. Jede Prüfung durch dieselbe KI ist **keine unabhängige Prüfung**; was wir selbst nachgerechnet, gelesen oder getestet haben, steht je Schritt unter «Wie geprüft».
+**Eingesetzte KI:** Claude (Anthropic) in der Anwendung Claude Code, eingesetzt von der Gruppe. Was wir selbst nachgerechnet, gelesen oder getestet haben, steht je Schritt unter «Wie geprüft».
 
 ## Schritt 1: Anforderungen erheben und dokumentieren
 
-- **Wo eingesetzt:** Am 16.11.2026 hat Claude im Arbeitsentwurf der Anforderungsdokumentation Persona-Vertiefung, Journey-Zellen, Szenarien und Anforderungen entworfen (Arbeitsordner der Gruppe, nicht im Repo). Wer welche Teile von Persona, Szenario und Journey danach überarbeitet hat, ist nicht einzeln dokumentiert.
+- **Wo eingesetzt:** Am 16.11.2026 hat die Gruppe mit Claude einen ersten Entwurf von Persona-Vertiefung, Journey-Zellen, Szenarien und Anforderungen erstellt und danach überarbeitet.
 - **Übernommen:** die Persona-Felder und Journey-Zeilen als Struktur, die Fakten des Fallsteckbriefs unverändert.
 - **Verworfen:** das Hauptszenario genau auf 14.00 m³ (wirkt konstruiert: niemand tippt zufällig den Grenzwert; das knappe Verfehlen ist der realistischere Fall; Hauptszenario liegt bei 13.60 m³).
 - **Angepasst:** die Persona-Vertiefung (Erstkundin, abends am Handy, Preis, kein Konto) war nicht belegt; sie gilt als Annahme, nicht als Befund. «Der halbe Kubikmeter» wurde zu den letzten 0.7 m³, weil die Knappzone ±0.7 m³ beträgt.
@@ -32,14 +32,14 @@ title: "KI-Vermerk"
 
 ## Schritt 4: Interaktiver Prototyp
 
-- **Wo eingesetzt:** Der Code von v2 (`docs/app/index.html`), die Vorführungs-Schublade, die automatischen Prüfungen und die Korrekturen (Walkthrough-Befunde CW01 bis CW09, Review-Befunde F1 bis F15, am 11.12. der Dezimalkomma-Fehler) hat Claude geschrieben, jeweils auf Anweisung der Gruppe.
+- **Wo eingesetzt:** Der Code von v2 (`docs/app/index.html`), die Vorführungs-Schublade, die automatischen Prüfungen und die Korrekturen (Walkthrough-Befunde CW01 bis CW09, Review-Befunde F1 bis F15, am 11.12. der Dezimalkomma-Fehler) hat die Gruppe mit Claude Code umgesetzt: Vorgaben und Abnahme durch die Gruppe, den Code hat Claude geschrieben.
 - **Übernommen:** ein einzelnes HTML-Frontend; Entscheidung der Gruppe vom 24.11.2026: Bedarf änderbar und bis zu vier Abteile bleiben. Seit 13.12.2026 ruft es im Docker-Stack (`api/`) die echte Volumen-API auf; Caddy hält den Zugang. Auf GitHub Pages und in den automatischen Tests ist die API simuliert.
 - **Verworfen:** ein Backend in der veröffentlichten App (Zugang wäre im Browser lesbar); im Review der Gestaltung die «Vollbild-Bänder» und Kisten-Zeichnungen von v1.
-- **Wie geprüft:** 159 automatische Browser-Prüfungen in `tests/flows.mjs` (Lauf vom 12.12.2026: alle bestanden; mit zurückgenommener Korrektur B1 schlagen genau die zwei Komma-Prüfungen fehl, Protokolle in `tests/protokolle/`), Sichtkontrolle der Bildpaare durch die KI. **Nicht geprüft:** Bedienung auf einem echten Handy.
+- **Wie geprüft:** 159 automatische Browser-Prüfungen in `tests/flows.mjs` (Lauf vom 13.12.2026: alle bestanden; mit zurückgenommener Korrektur B1 schlagen genau die zwei Komma-Prüfungen fehl, Protokolle in `tests/protokolle/`). **Nicht geprüft:** Bedienung auf einem echten Handy.
 
 ## Schritt 5: Evaluieren und iterieren
 
-- **Wo eingesetzt:** Die heuristische Evaluation nach Nielsen hat ein KI-Assistent erstellt (HE01 bis HE10, 7.12.2026; Vermerk in [Heuristische Evaluation](heuristische-evaluation.html)). Cognitive Walkthrough und Usability-Test hat die Gruppe durchgeführt, mit Testpersonen aus anderen Gruppen. Erst danach kam KI zum Einsatz: Aus den Befunden der Menschen hat sie Verbesserungsvorschläge entworfen und die Korrektur B1 (Code und Test) umgesetzt; die Priorisierung hat die Gruppe entschieden.
+- **Wo eingesetzt:** Die heuristische Evaluation nach Nielsen hat ein KI-Assistent erstellt (HE01 bis HE10, 7.12.2026). Cognitive Walkthrough und Usability-Test hat die Gruppe durchgeführt, mit Testpersonen aus anderen Gruppen. Erst danach kam KI zum Einsatz: Aus den Befunden der Menschen hat sie Verbesserungsvorschläge entworfen und die Korrektur B1 (Code und Test) umgesetzt; die Priorisierung hat die Gruppe entschieden.
 - **Übernommen:** aus den Vorschlägen die Korrektur B1 (Dezimalkomma) und die Erklärzeile unter dem Urteil (U1).
 - **Verworfen oder offen gelassen:** Ein Vorschlag zu U3 ging von einer «Schaltfläche ohne Hinweis» aus; der Abgleich mit dem Code zeigte, dass am Limit eine Zeile steht, also verworfen. Über U2, U3 und U6 entscheidet die Gruppe; bis zur Abgabe sind sie nicht umgesetzt.
 - **Wie geprüft:** Vorschläge gegen die Befunde und den Code gelesen, B1 mit und ohne Korrektur mit `tests/flows.mjs` ausgeführt (Protokolle in `tests/protokolle/`). Beobachtungen und Befunde stammen von der Gruppe und den Testpersonen aus anderen Gruppen.

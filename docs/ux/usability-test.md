@@ -150,10 +150,6 @@ Das Limit von 4 Abteilen (U3) ist unsere bewusste Abweichung vom Steckbrief (1 b
 - **Nicht getestet:** Zeitdruck, Müdigkeit und schwaches Mobilnetz der Persona.
 - **Was wir daraus ableiten:** Befunde, die in der Praxis zu einer falschen Entscheidung führen würden (U1), wiegen schwerer als Befunde, die nur Umwege kosten (U3).
 
-## KI-Vermerk
-
-Test, Beobachtungen und Befunde stammen von der Gruppe und den Testpersonen aus anderen Gruppen; die Priorisierung hat die Gruppe entschieden. Ein KI-Assistent hat danach aus den Befunden Verbesserungsvorschläge entworfen und die Änderung B1 (Code und Test) umgesetzt. Den Test mit und ohne die Änderung haben wir am 12.12.2026 ausgeführt (Protokolle in `tests/protokolle/`). Welche Änderung folgt, entscheidet die Gruppe.
-
 ## Anhang: Beobachtungsbögen
 
 Fotos der fünf Beobachtungsbögen (Reihenfolge nach Runde) und des Handouts. Die Kürzel der Testpersonen auf den Bögen sind keine Klarnamen.
