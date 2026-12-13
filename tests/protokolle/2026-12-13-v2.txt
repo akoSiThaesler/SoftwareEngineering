@@ -1,8 +1,7 @@
-# Lauf gegen den Prototyp v2 (docs/app), Volumen-API simuliert (?test bzw. localhost) fuer reproduzierbare Pruefungen
-# Datum: 2026-12-13, Stand Commit 44e77be. Die danach geaenderte Erkennung des API-Modus (Docker-Stack gegen GitHub Pages)
-# betrifft diesen Lauf nicht: auf localhost:<port> ausser 8080 simuliert die App die API immer. Die echte API prueft tests/live-api.mjs.
+# Lauf gegen den Prototyp v2 (docs/app), Volumen-API simuliert (localhost:8471, nicht der Docker-Stack)
+# Datum: 2026-12-13, Stand Commit 7365930 (main). Die echte API prueft tests/live-api.mjs, Protokoll 2026-12-13-live-api.txt.
 # Aufruf: docs/app per python3 -m http.server ausliefern, dann BASE_URL=http://127.0.0.1:<port>/ node tests/flows.mjs <bildordner>
-# Chromium ueber Playwright 1.64.0. Ein erster Lauf brach bei Pruefung 113 mit 'Target crashed' ab (Speicher des Testrechners voll); Wiederholung:
+# Chromium ueber Playwright 1.64.0, Viewport laut Skript
 
 PASS CW01 start: no catalogue suggestion before a first result
 PASS CW02 size figure is labelled with its height
@@ -59,7 +58,7 @@ Deine Abteile sind ab Dienstag, 12.01. bereit.
 Ab 12.01.2027 für Julia Muster. Die Bestätigung geht an julia@beispiel.ch.
 
 Reservierungsnummer
-LR-565670
+LR-256609
 Bei der Übergabe zeigen
 Abteile
 Gr
@@ -71,7 +70,7 @@ Deine Abteile sind ab Dienstag, 12.01. bereit.
 Ab 12.01.2027 für Julia Muster. Die Bestätigung geht an julia@beispiel.ch.
 
 Reservierungsnummer
-LR-565670
+LR-256609
 Bei der Übergabe zeigen
 Abteile
 Grösse L + Grösse S
@@ -184,7 +183,7 @@ PASS login: header shows name
 PASS profile: invalid mail rejected
 PASS profile: saved + feedback
 PASS reserve form prefilled from account
-PASS calendar file offered :: lagerraum-LR-141703.ics
+PASS calendar file offered :: lagerraum-LR-183880.ics
 PASS C6 calendar entry carries the handover address :: LOCATION:Lagerraum Basel Nord\, Rheinlagerweg 7\, 4057 Basel
 PASS account lists the reservation
 PASS logout: header back to "Konto", booking kept
