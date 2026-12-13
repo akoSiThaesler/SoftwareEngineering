@@ -1,0 +1,29 @@
+# Prototyp mit echter Volumen-API: math-formulas (Kurs-API mit /v1/cuboid/volume) + Caddy.
+# Start: docker compose -f api/docker-compose.yml up   ->  http://localhost:8080/app/
+# Das Image math-formulas-hcd:cuboid wird aus dem math-formulas-Checkout gebaut (Branch feature/cuboid-volume),
+# Pfad über MATH_FORMULAS_DIR (Standard: ../../math-formulas neben diesem Repository).
+services:
+  api:
+    image: math-formulas-hcd:cuboid
+    build: ${MATH_FORMULAS_DIR:-../../math-formulas}
+    networks: [internal]   # kein veröffentlichter Port: nur Caddy erreicht die API
+    restart: unless-stopped
+
+  web:
+    image: caddy:2-alpine
+    ports:
+      - "127.0.0.1:${PORT:-8080}:8080"   # anderer Port: PORT=8090, dann ?api=live an die URL hängen
+    environment:
+      # Basic-Zugang der API (Standardnutzer aus dem math-formulas-Code); bleibt im Server, nie im Browser.
+      MF_BASIC: ${MF_BASIC:-cmVzdFVzZXI6Y2hhbmdlaXQ=}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ../docs:/srv:ro
+    networks: [internal, public]
+    depends_on: [api]
+    restart: unless-stopped
+
+networks:
+  internal:
+    internal: true
+  public: {}

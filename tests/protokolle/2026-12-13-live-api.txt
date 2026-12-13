@@ -1,0 +1,17 @@
+# Lauf gegen den Prototyp v2 mit echter Volumen-API (Docker-Stack api/docker-compose.yml: Caddy + math-formulas-hcd:cuboid)
+# Datum: 2026-12-13. App unter http://127.0.0.1:8090/app/?demo&api=live (PORT=8090, weil 8080 auf dem Testrechner belegt war)
+# Pruefskript: tests/live-api.mjs (Playwright 1.64.0), klickt die Pflichtfall-Presets im Vorfuehr-Panel und liest Urteil und Summe; keine Anfrage wird abgefangen
+
+## API laeuft
+API_SIMULATED = false
+PASS normal -> Passt / Zusammen22.5 m³
+PASS exact -> Passt, aber knapp / Zusammen14.0 m³
+PASS below -> Passt nicht, knapp / Zusammen13.6 m³
+PASS above -> Passt, aber knapp / Zusammen14.5 m³
+PASS round -> Passt nicht, knapp / Zusammen13.98 m³
+raw API 1.0x3.0x3.8 = {"volume":11.399999999999999}
+
+
+## API-Container gestoppt (docker compose stop api)
+API_SIMULATED = false
+PASS api down -> error state: Passt dein Hausrat ins Lagerabteil? / Keine Verbindung. Deine Eingaben sind gespeichert. Versuch es gleich nochmal.

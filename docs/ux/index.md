@@ -4,7 +4,7 @@ title: "UX"
 
 # UX-Teil
 
-> **API-Anbindung.** Der Prototyp ruft für jedes Abteil die Volumen-API des Kurses auf (math-formulas, `POST /v1/cuboid/volume`). Weil eine statische Seite keinen Zugang geheim halten kann, geht der Aufruf über einen Server-Proxy (`julianthaesler.com/lagerraum-api`), der den Basic-Zugang serverseitig ergänzt und nur diesen einen Endpunkt freigibt. **Abweichung vom Fallsteckbrief:** Bedarf änderbar, bis zu 4 Abteile.
+> **API-Anbindung.** Mit echter API läuft der Prototyp im Docker-Stack `api/docker-compose.yml`: Caddy liefert die App aus und leitet `/lagerraum-api/v1/cuboid/volume` an die Volumen-API des Kurses weiter (math-formulas, ein Aufruf pro Abteil); den Basic-Zugang ergänzt Caddy, der Browser sieht ihn nie. Start: `docker compose -f api/docker-compose.yml up`, dann http://localhost:8080/app/. Die Seite auf GitHub Pages ist statisch, hat keinen Server und simuliert deshalb die API (Fehlerfälle über das Vorführ-Panel). **Abweichung vom Fallsteckbrief:** Bedarf änderbar, bis zu 4 Abteile.
 
 Fallstudie 7, Lagerraumplanung: Ein Self-Storage-Anbieter bietet ein Online-Tool, mit dem Kundinnen vor der Buchung die passende Grösse des Lagerabteils finden.
 

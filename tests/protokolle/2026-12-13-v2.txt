@@ -1,5 +1,6 @@
 # Lauf gegen den Prototyp v2 (docs/app), Volumen-API simuliert (?test bzw. localhost) fuer reproduzierbare Pruefungen
-# Datum: 2026-12-13, Branch feature/hcd-v2 (Stand vor dem Merge nach main)
+# Datum: 2026-12-13, Stand Commit 44e77be. Die danach geaenderte Erkennung des API-Modus (Docker-Stack gegen GitHub Pages)
+# betrifft diesen Lauf nicht: auf localhost:<port> ausser 8080 simuliert die App die API immer. Die echte API prueft tests/live-api.mjs.
 # Aufruf: docs/app per python3 -m http.server ausliefern, dann BASE_URL=http://127.0.0.1:<port>/ node tests/flows.mjs <bildordner>
 # Chromium ueber Playwright 1.64.0. Ein erster Lauf brach bei Pruefung 113 mit 'Target crashed' ab (Speicher des Testrechners voll); Wiederholung:
 

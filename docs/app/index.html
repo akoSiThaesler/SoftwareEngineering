@@ -450,12 +450,12 @@ let PENDING = null;
 const volCm = (l, b, h) => (Math.round(l * 100) * Math.round(b * 100) * Math.round(h * 100)) / 1e6;
 
 /* ---- API: die Volumen-API des Kurses (math-formulas, POST /v1/cuboid/volume), ein Aufruf pro Box. ----
-   Der Aufruf geht an einen Server-Proxy auf julianthaesler.com; er hält den Basic-Zugang der API, der Browser sieht ihn nie.
-   Echte Anfrage im Normalbetrieb und mit ?demo; die Schalter im Demo-Panel (API-Fehler, langsam) wirken davor.
-   Simuliert nur für die automatischen Tests: ?test oder ?sim, oder lokal (localhost/Datei) ohne ?api=live. */
-const API_URL = 'https://julianthaesler.com/lagerraum-api/v1/cuboid/volume';
-const LOCAL = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-const API_SIMULATED = /[?&](test|sim)\b/.test(location.search) || (LOCAL && !/[?&]api=live\b/.test(location.search));
+   Echt im Docker-Stack (api/docker-compose.yml, http://localhost:8080/app/): Caddy leitet /lagerraum-api/ an math-formulas
+   weiter und ergänzt dort den Basic-Zugang, der Browser sieht ihn nie. Die statische Seite auf GitHub Pages hat keinen
+   Server und simuliert die API; ebenso die automatischen Tests (?test, ?sim). ?api=live erzwingt den echten Aufruf. */
+const API_URL = '/lagerraum-api/v1/cuboid/volume';
+const IN_STACK = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && location.port === '8080';
+const API_SIMULATED = /[?&](test|sim)\b/.test(location.search) || !(IN_STACK || /[?&]api=live\b/.test(location.search));
 function apiLive(l, b, h) {
   return fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ a: l, b: b, c: h }), credentials: 'omit', cache: 'no-store' })
     .then((r) => { if (!r.ok) throw new Error('API-Fehler ' + r.status); return r.json(); })

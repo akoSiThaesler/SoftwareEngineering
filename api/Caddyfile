@@ -1,0 +1,29 @@
+# Liefert die App aus docs/ aus und gibt genau einen Endpunkt der Volumen-API frei.
+# Der Browser ruft /lagerraum-api/v1/cuboid/volume (gleiche Herkunft, kein CORS); Caddy ergänzt den Basic-Zugang.
+{
+	admin off
+}
+:8080 {
+	handle_path /lagerraum-api/* {
+		@volume {
+			method POST
+			path /v1/cuboid/volume
+		}
+		handle @volume {
+			request_body {
+				max_size 1KB
+			}
+			reverse_proxy api:8888 {
+				header_up Authorization "Basic {$MF_BASIC}"
+				header_up -Cookie
+			}
+		}
+		handle {
+			respond 404
+		}
+	}
+	handle {
+		root * /srv
+		file_server
+	}
+}
