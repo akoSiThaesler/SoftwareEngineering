@@ -1,0 +1,29 @@
+# Statische Konfiguration (nur beim Start gelesen)
+entryPoints:
+  web:
+    address: ":8000"
+    http:
+      redirections:
+        entryPoint:
+          to: ":18443"                # Port, wie ihn der Client sieht (Host-Port aus docker-compose.yml)
+          scheme: https
+          permanent: true             # 308
+  websecure:
+    address: ":8443"
+    http:
+      tls: {}
+  admin:                              # nur 127.0.0.1 publiziert, nie am oeffentlichen Eintritt
+    address: ":9000"
+
+providers:
+  file:
+    directory: /etc/traefik/dynamic   # kein Docker-Provider -> kein docker.sock im Proxy
+    watch: true
+
+api:
+  dashboard: true                     # nur ueber den admin-Entrypoint geroutet (dynamic/10-routes.yml)
+
+log:
+  level: INFO
+accessLog: {}
+ping: {}

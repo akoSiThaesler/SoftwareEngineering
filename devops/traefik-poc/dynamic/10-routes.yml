@@ -1,0 +1,70 @@
+http:
+  routers:
+    # Oeffentlich: nur /api/v1/* (Trailing Slash!), alles andere hat keine Route -> 404 von Traefik
+    api-public:
+      entryPoints: [websecure]
+      rule: "Host(`localhost`) && PathPrefix(`/api/v1/`)"
+      # Reihenfolge zaehlt: public-auth (Proxy-Zugang, generiert in 20-auth.generated.yml) vor inject-basic
+      # (Backend-Zugang). Fehlt die generierte Datei, kennt Traefik public-auth nicht und liefert 404 statt offen zu sein.
+      middlewares: [secure-headers, rate-limit, body-limit, public-auth, strip-api, inject-basic]
+      service: math-formulas
+      tls: {}
+    # Intern: Swagger UI, OpenAPI, Health. Nur ueber 127.0.0.1:${ADMIN_PORT}
+    api-admin:
+      entryPoints: [admin]
+      rule: "PathPrefix(`/q/`)"
+      middlewares: [admin-headers]
+      service: math-formulas
+    dashboard:
+      entryPoints: [admin]
+      rule: "PathPrefix(`/dashboard`) || PathPrefix(`/api`)"
+      service: api@internal
+
+  services:
+    math-formulas:
+      loadBalancer:
+        servers:
+          - url: "http://api:8888"
+        healthCheck:                  # Traefik prueft selbst, nicht ueber die oeffentliche Route
+          path: /q/health
+          interval: 10s
+          timeout: 3s
+
+  middlewares:
+    strip-api:
+      stripPrefix:
+        prefixes: ["/api"]            # /api/v1/triangle -> /v1/triangle
+    rate-limit:
+      rateLimit:
+        average: 30                   # 30 Anfragen pro Minute je Client-IP, wie im Prototyp-Backend
+        period: 1m
+        burst: 5
+    body-limit:
+      buffering:
+        maxRequestBodyBytes: 4096     # Dreiecks-JSON ist < 100 Byte
+        memRequestBodyBytes: 4096
+    admin-headers:                    # Admin-Router: ohne CSP, sonst laedt Swagger UI seine Skripte/Styles nicht
+      headers:
+        contentTypeNosniff: true
+        referrerPolicy: "no-referrer"
+    secure-headers:
+      headers:
+        stsSeconds: 31536000
+        stsIncludeSubdomains: false
+        contentTypeNosniff: true
+        frameDeny: true
+        referrerPolicy: "no-referrer"
+        contentSecurityPolicy: "default-src 'none'; frame-ancestors 'none'"
+        customResponseHeaders:
+          Cache-Control: "no-store"
+          Server: ""                  # leer = Header entfernen
+          X-Powered-By: ""
+
+tls:
+  options:
+    default:
+      minVersion: VersionTLS12
+      sniStrict: true
+  certificates:
+    - certFile: /certs/localhost.crt
+      keyFile: /certs/localhost.key

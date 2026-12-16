@@ -6,17 +6,17 @@ title: "Threat Model"
 
 Die SDLC-Folie liegt als eigene Datei bei.
 
-Der Prototyp hat kein Backend; die Massnahmen beschreiben die fertige App. Was schon im Prototyp steht und was geplant ist, zeigt die Spalte «Status» in der Massnahmen-Tabelle.
+Konto, Login und Reservierung sind im Prototyp nicht gebaut; nur die Volumen-API läuft im Docker-Stack api/. Die Massnahmen beschreiben die fertige App. Was schon im Prototyp steht und was geplant ist, zeigt die Spalte «Status» in der Massnahmen-Tabelle.
 
 ## Allgemeine Informationen
 
 | | |
 |---|---|
 | **Teilnehmende** | Julian Thäsler, Dustin Siffringer, Luis Sayer, Leon Aissa (Advanced SE, TIF24B, Gruppe D) |
-| **Verantwortlich für Sicherheitsanforderungen** | Leon Aissa (Security Champion) [Gruppe bestätigen] |
+| **Verantwortlich für Sicherheitsanforderungen** | Security Champion der Gruppe; die Zuordnung zu einer Person ist nicht dokumentiert |
 | **Vertiefung** | Benutzerkonten und Login (Folie 22 der Vorlesung: TT01; Moodle-Wahlliste: TT03) |
 | **Produkt** | Lagerraumplanung: Julia prüft, ob ihr Hausrat in ein bis vier Boxen passt, und reserviert |
-| **Stand** | 11.12.2026 |
+| **Stand** | 14.12.2026 |
 
 **Datenbeschreibung.** Welche Daten wohin fliessen, steht in der Tabelle unter dem Bild («Welche Daten wohin fliessen»); die Pfeil-Nummern sind die des Diagramms.
 
@@ -30,8 +30,8 @@ Wer es versuchen könnte: jemand aus dem Internet mit geleakten Passwörtern ode
 
 ## So sieht die fertige App aus
 
-![ase sec threat model dfd](ase-sec-threat-model-dfd.svg)
-*Figure: Datenflüsse für Konto und Login. Die gelben Marken zeigen, wo eine Bedrohung ansetzt.*
+![Datenflussdiagramm: Konto und Login in der fertigen App](dfd-v3.svg)
+*Figure: Datenflüsse für Konto und Login. Rechteck: Person oder fremdes System; Kreis: unser Prozess; zwei Linien: Datenspeicher; gestrichelt: Trust Boundary. Die Punkte zeigen, wo die Szenarien T12 bis T16 ansetzen; die Klassiker T1 bis T11 stehen grau an ihrem Pfeil.*
 
 Kurz erklärt:
 
@@ -57,7 +57,7 @@ Die Pfeile im Bild:
 | 10 | Julia öffnet den Link aus der Mail | Mail-Programm | Julia. Der Link führt je nach Mail zum Konto-Dienst (Bestätigen, Reset) oder zum Reservierungs-Dienst (Ansehen, Ändern, Stornieren, Hinzufügen) |
 | 11 | Konto ändern für einen Anrufer | HTTPS | Mitarbeiterin der Hotline, mit Support-Login (Pflicht-MFA, E1) |
 
-Die fünf roten Kästen zeigen, wo die Kontrolle wechselt (Trust Boundary):
+Die fünf gestrichelten Rahmen zeigen, wo die Kontrolle wechselt (Trust Boundary):
 
 - **Julias Gerät.** Gehört ihr, nicht uns. Es kann ein geteilter Rechner sein. Allem, was von dort kommt, trauen wir erst nach einer Prüfung.
 - **Unser Server.** Hier läuft unser Code und liegen die Daten. Jede Anfrage wird hier geprüft.
@@ -76,7 +76,7 @@ Die fünf roten Kästen zeigen, wo die Kontrolle wechselt (Trust Boundary):
 | Sperrliste, Startmarker, Fehlversuchs-Zähler | Cache | 5, 6 | Sperrliste bis das Token abläuft, Zähler laufen von selbst ab, der Startmarker bleibt |
 | Reservierung: Boxen, Zeitraum, Reservierungsnummer, Umzugstag; Wohnadresse erst ab Mietbeginn (T16) | Datenbank (Reservierung) | 2, 7 | bis zum Mietende |
 | Link aus einer Mail: Bestätigen und Reset (Konto-Dienst) oder Ansehen, Ändern, Stornieren und Hinzufügen einer Reservierung (Reservierungs-Dienst) | der jeweilige Dienst, versandt über den E-Mail-Dienst | 8, 9, 10 | 15 Minuten, einmal einlösbar |
-| Support-Aktionen mit Mitarbeiter-ID | Audit-Log des Support-Tools | 11 | [Gruppe bestätigen: Aufbewahrungsdauer] |
+| Support-Aktionen mit Mitarbeiter-ID | Audit-Log des Support-Tools | 11 | nicht festgelegt |
 
 Die Dauern sind Entwurfswerte der fertigen App; der Prototyp speichert nichts auf einem Server.
 
@@ -227,11 +227,11 @@ Jede der 16 Bedrohungen hat eine Antwort, eine Rolle, die sie umsetzt, einen Sta
 
 **Typ** (Folie 180): mitigieren = Kontrolle einbauen, die das Risiko senkt; eliminieren = Funktion weglassen oder anders bauen; transferieren = an einen geprüften Dienst abgeben; akzeptieren = bewusst, begründet, mit Verantwortlichem. Transferieren wählen wir bei keiner der 16 Bedrohungen; die Anmeldung an einen Identity Provider abzugeben haben wir verworfen (E1).
 
-**Rollen** [Gruppe bestätigen: Zuordnung der Rollen zu Personen. Vorschlag: Security Champion = Leon Aissa, Reviewer = Julian Thäsler; «Entwicklung», «Betrieb» und «Hotline-Leitung» sind Rollen der fertigen App, keine Namen aus der Gruppe].
+**Rollen.** «Entwicklung», «Betrieb» und «Hotline-Leitung» sind Rollen der fertigen App, keine Namen aus der Gruppe. Security Champion und Reviewer sind Rollen der Gruppe; die Zuordnung zu Personen ist nicht dokumentiert.
 
 **Aufwand.** Grobe Schätzung der Entwicklung, keine Messung: klein = eine Funktion oder Konfiguration; mittel = mehrere Teile (Dienst, Frontend, Mail); gross = dazu Betrieb und laufende Pflege. Er fliesst in die Bauordnung ein, nicht in die Priorität.
 
-**Status.** «geplant» heisst: im Prototyp nicht vorhanden, weil er kein Backend hat. «Umgesetzt im Prototyp» steht nur dort, wo der Code es zeigt.
+**Status.** «geplant» heisst: im Prototyp nicht vorhanden, weil Konto, Login und Reservierung dort nicht gebaut sind. «Umgesetzt im Prototyp» steht nur dort, wo der Code es zeigt.
 
 | Nr. | Massnahme | Typ | Umsetzende Rolle | Aufwand | Status | Verworfene Alternative |
 |---|---|---|---|---|---|---|
@@ -243,7 +243,7 @@ Jede der 16 Bedrohungen hat eine Antwort, eine Rolle, die sie umsetzt, einen Sta
 | T6 | Immer dieselbe Antwort: «Wenn es ein Konto gibt, ist eine Mail unterwegs.» Auch bei «Konto anlegen». | mitigieren | Entwicklung Konto-Dienst | klein | geplant | **Verworfen:** ehrliche Meldung «Adresse schon vergeben», weil sie die Bedienung verbessert, aber Kundinnen verrät und Ziele für T1 und T3 liefert. |
 | T7 | Beim Abmelden kommt das Token auf die Sperrliste; nach Reset oder «überall abmelden» gelten ältere Token des Kontos nicht mehr; der Reservierungs-Dienst schaut nach (Pfeil 6). Gegen eingeschleuste Skripte (XSS): Content-Security-Policy und Output-Encoding für alles, was Nutzerinnen eingeben; das Token liegt im HttpOnly-Cookie (E2). Bis zu 15 Minuten Restfenster akzeptieren. | mitigieren, Rest akzeptieren | Entwicklung Konto- und Reservierungs-Dienst; Owner des Restrisikos: Security Champion | mittel | geplant | **Verworfen:** Token kürzer als 15 Minuten, weil sich Julia beim Ausfüllen des Formulars ständig neu anmelden müsste. Die Server-Sitzung statt Token gilt nur für die erste Version (siehe E2 und «In welcher Reihenfolge wir bauen»). |
 | T8 | Eine bewährte Bibliothek prüft Unterschrift und Ablaufzeit; wir schreiben das nicht selbst. | mitigieren | Entwicklung Reservierungs-Dienst | klein | geplant | **Verworfen:** eigene Prüfung, weil Kryptografie nicht selbst zu schreiben ist; eine Bibliothek haben viele Augen geprüft. |
-| T9 | Der Schlüssel liegt als Geheimnis auf dem Server, nicht im Repository; nur der Konto-Dienst kennt den privaten Teil, der Reservierungs-Dienst hat nur den öffentlichen zum Prüfen. Secret-Scan an Gate G2. | mitigieren | Betrieb; Reviewer (Gate G2) | klein | geplant | **Verworfen:** ein gemeinsamer geheimer Schlüssel in beiden Diensten, weil dann auch der Reservierungs-Dienst Token ausstellen könnte und ein Leck doppelt so viele Stellen träfe. |
+| T9 | Der Schlüssel liegt als Geheimnis auf dem Server, nicht im Repository; nur der Konto-Dienst kennt den privaten Teil, der Reservierungs-Dienst hat nur den öffentlichen zum Prüfen. Secret-Scan (Suche nach Passwörtern und Schlüsseln im Code) an Gate G2. | mitigieren | Betrieb; Reviewer (Gate G2) | klein | geplant | **Verworfen:** ein gemeinsamer geheimer Schlüssel in beiden Diensten, weil dann auch der Reservierungs-Dienst Token ausstellen könnte und ein Leck doppelt so viele Stellen träfe. |
 | T10 | Startmarker im Cache: Der Reservierungs-Dienst lehnt jede Anfrage mit Token ab, solange der Marker fehlt oder der Cache nicht erreichbar ist, und sonst jedes Token, das vor dem Marker ausgestellt wurde (Mechanismus: siehe unten). | mitigieren, Rest akzeptieren | Entwicklung Konto- und Reservierungs-Dienst; Owner des Restrisikos: Security Champion | mittel | geplant | **Verworfen:** Sperrliste in der Datenbank statt im Cache, weil bei getrennten Diensten der Reservierungs-Dienst die Konto-Datenbank lesen müsste (Kopplung) und jede Anfrage dort nachfragte, was der Cache sparen soll; und «fail open» (bei Ausfall weiterarbeiten), weil gesperrte Token wieder gälten. |
 | T11 | Passwörter nur als Argon2id-Hash mit eigenem Salt, nie im Klartext. | mitigieren | Entwicklung Konto-Dienst | klein | geplant | **Verworfen:** bcrypt, weil es nicht speicherhart ist (Grafikkarten rechnen billiger) und Passwörter ab 72 Byte abschneidet; Argon2id ist die Empfehlung von OWASP für neue Systeme. |
 | T12 | Adresse ändern nur mit Passwort (und zweitem Faktor, falls eingerichtet); Mail an die alte Adresse mit «Das war ich nicht»; 48 Stunden kein Reset an die neue Adresse. | mitigieren | Entwicklung Konto-Dienst | mittel | geplant | **Verworfen:** Bestätigung an beide Adressen statt Passwort, weil sie Julia aussperrt, wenn ihr altes Postfach wirklich weg ist (der Fall aus T15; Vorschlag für den Ausweg unter «Bewusst offen»). |
@@ -305,7 +305,7 @@ Beantwortet die Frage «Wie weiss der Reservierungs-Dienst, wer anfragt, und wo 
 
 ## Womit wir leben
 
-Akzeptierte Restrisiken, bewusst und mit Verantwortlichem. Die Annahme zeichnet der Security Champion ab; der Reviewer prüft sie am Gate G1 ([SDLC-Skizze](sdlc.html)). [Gruppe bestätigen: Security Champion = Leon Aissa, Reviewer = Julian Thäsler.]
+Akzeptierte Restrisiken, bewusst und mit Verantwortlichem. Die Annahme zeichnet der Security Champion ab; der Reviewer prüft sie am Gate G1 ([SDLC-Skizze](sdlc.html)).
 
 | Risiko | Warum wir es annehmen | Typ | Owner |
 |---|---|---|---|
@@ -335,5 +335,5 @@ Zuerst die Regeln aus den Szenarien, weil sie in unserer eigenen Geschäftslogik
 - Bleibt die Box nach einem Storno wirklich 48 Stunden frei (T5, T16)? Das kostet den Anbieter etwas.
 - Reichen 2 offene Reservierungen je Konto (T14), oder brauchen Firmenkunden mehr?
 - Darf die Hotline gar keine Adresse ändern (T15), auch wenn Julia ihr Postfach wirklich verloren hat? Dann braucht es einen anderen Weg.
-  - **Vorschlag, nicht entschieden: Wiederherstellung bei verlorenem Postfach.** Entweder persönlich am Standort mit Ausweis, oder ein verzögerter Adresswechsel, bei dem die alte Adresse benachrichtigt wird und widersprechen kann. **«[Gruppe bestätigen: Wiederherstellung bei verlorenem Postfach]»**
+  - **Vorschlag, nicht entschieden: Wiederherstellung bei verlorenem Postfach.** Entweder persönlich am Standort mit Ausweis, oder ein verzögerter Adresswechsel, bei dem die alte Adresse benachrichtigt wird und widersprechen kann.
 - Wie hoch ist die Obergrenze für unbestätigte Reservierungen je Grösse und Standort (T14)? Entwurfswert noch offen.

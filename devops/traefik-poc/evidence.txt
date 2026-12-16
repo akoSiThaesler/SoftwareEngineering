@@ -1,0 +1,54 @@
+# Evidence 2026-12-11T16:50:36+01:00, traefik v3.6.25, api math-formulas:v1.1-main (Lauf 4, nach Fix-Runde 3: Router api-admin mit admin-headers ohne CSP; Demo-Host localhost)
+Anfrage                                                        Status   erwartet
+HTTP  POST /api/v1/triangle (Port 18080)                       308      308 (Redirect auf HTTPS)
+       Location-Header                                         https://localhost:18443/api/v1/triangle https://localhost:<HTTPS_PORT>/...
+HTTP  POST /api/v1/triangle mit Proxy-Zugang, dem 308 folgen   200      200 (Redirect-Ziel antwortet, SNI localhost)
+HTTPS POST ueber IP-Literal 127.0.0.1 (kein SNI, sniStrict)    000      000 (Handshake abgelehnt; Demo nur mit localhost)
+HTTPS POST /api/v1/triangle ohne Authorization (public-auth)   401      401 (kein Proxy-Zugang)
+HTTPS POST /api/v1/triangle, Proxy-Benutzer, falsches Passwort 401      401
+HTTPS POST /api/v1/triangle, fremder Benutzer foo:bar          401      401
+HTTPS POST /api/v1/triangle mit Proxy-Zugang                   200      200 (Proxy setzt danach das Backend-Basic)
+HTTPS GET  /api/v1/triangle/doc mit Proxy-Zugang               200      200
+HTTPS GET  /api/v1/triangle/doc ohne Zugang                    401      401
+HTTPS GET  /q/health                                           404      404
+HTTPS GET  /q/openapi                                          404      404
+HTTPS GET  /q/swagger-ui/                                      404      404
+HTTPS GET  /api/q/health (Prefix-Trick)                        404      404
+HTTPS GET  /api/v1/../q/health (--path-as-is)                  404      404
+HTTPS GET  /api/v1/%2e%2e/q/health                             404      404
+HTTPS POST Body > 4 KiB                                        413      413
+TLS 1.1 (openssl s_client, SECLEVEL=0)                         alert protocol version alert protocol version (Server lehnt ab)
+TLS 1.2 (openssl s_client)                                     Protocol: TLSv1.2 Protocol: TLSv1.2
+Proxy-Prozess: Benutzer (docker top, Spalte UID)               jth      nicht root (Compose: user PUID:PGID)
+ADMIN GET  /q/health  (127.0.0.1:19000)                        200      200
+ADMIN GET  /q/openapi                                          200      200 oder 401
+ADMIN GET  /q/swagger-ui/                                      200      200
+ADMIN GET  /q/swagger-ui/ CSP-Header (Anzahl)                  0        0 (sonst bleibt Swagger UI leer)
+ADMIN GET  /dashboard/                                         200      200
+
+--- Header einer HTTPS-Antwort ---
+HTTP/2 200 
+cache-control: no-store
+content-security-policy: default-src 'none'; frame-ancestors 'none'
+content-type: application/json;charset=UTF-8
+referrer-policy: no-referrer
+strict-transport-security: max-age=31536000
+x-content-type-options: nosniff
+x-frame-options: DENY
+content-length: 29
+date: Fri, 11 Dec 2026 15:50:12 GMT
+
+--- Body (mit Proxy-Zugang) ---
+{"area":6.0,"perimeter":12.0}
+--- Antwort ohne Zugang: Header (WWW-Authenticate erwartet, kein Backend-Zugang) ---
+HTTP/2 401 
+www-authenticate: Basic realm="traefik"
+--- Netz: api direkt aus dem internen Netz, ohne Basic (erwartet 401), und Ausgang ins Internet (erwartet Fehler) ---
+  HTTP/1.1 401 Unauthorized
+internet:
+wget: can't connect to remote host (1.1.1.1): Network unreachable
+--- Port 8888 auf dem Host (erwartet: kein Listener) ---
+000
+keine Verbindung (curl exit 7)
+--- Rate-Limit (30/min, burst 5): 12 schnelle Anfragen nach 12 s Pause ---
+200 200 200 200 200 429 429 429 429 429 429 429 

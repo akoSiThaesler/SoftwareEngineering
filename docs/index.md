@@ -22,6 +22,9 @@ Der Prototyp läuft im Browser und ist für das Handy gebaut. Die Volumen-API un
   <li><a href="{{ '/ux/ki-vermerk.html' | relative_url }}"><strong>KI-Vermerk</strong><span>Pro HCD-Schritt: wo KI eingesetzt wurde, was übernommen, verworfen und wie geprüft wurde.</span></a></li>
   <li><a href="{{ '/ux/vorfuehrung.html' | relative_url }}"><strong>Pflichtfälle vorführen</strong><span>Eine Seite: Schublade öffnen, die sechs Pflichtfälle und die Fehlerfälle mit erwartetem Ergebnis.</span></a></li>
   <li><a href="{{ '/threat-model/' | relative_url }}"><strong>Threat Model</strong><span>Benutzerkonto und Login: Datenflüsse, Trust Boundaries, Bedrohungen und was die fertige App dagegen tut.</span></a></li>
+  <li><a href="{{ '/threat-model/sdlc.html' | relative_url }}"><strong>SDLC-Skizze</strong><span>Was der KI-Agent macht, was die Pipeline prüft und was ein Mensch entscheidet, mit drei Gates.</span></a></li>
+  <li><a href="https://github.com/akoSiThaesler/SoftwareEngineering/tree/main/devops/traefik-poc"><strong>DevOps: Traefik-PoC</strong><span>Reverse-Proxy vor der Volumen-API, mit Konfiguration, Prüfskript und Beleg.</span></a></li>
+  <li><a href="{{ '/praesentation/Modulpraesentation.pdf' | relative_url }}"><strong>Präsentation</strong><span>Die Folien vom 18.12.2026 als PDF.</span></a></li>
 </ul>
 
 ## Stand
@@ -31,4 +34,4 @@ Der Prototyp läuft im Browser und ist für das Handy gebaut. Die Volumen-API un
 - **Gestaltung:** Aus drei Richtungen (A: ruhiges Lineal, B: gezeichnete Füllszene, C: Antwort als Satz in Umzugskartons) haben drei KI-Beurteilungen und Julian Thäsler C gewählt, ergänzt um das Lineal aus A. Begründung und verworfene Alternativen: [Vorher-Nachher](ux/vorher-nachher.html).
 - **Begriff:** Der Fallsteckbrief nennt die Mieteinheiten "Boxen"; in der Oberfläche heissen sie "Lagerabteil", weil "Box" im Test als Umzugskarton verstanden wurde.
 - **UX-Dokumente:** Die Ergebnisse der fünf Testrunden stehen im [Usability-Test](ux/usability-test.html). Die Persona selbst ist noch nicht mit Zielpersonen validiert: «[Gruppe bestätigen: Interviews durchgeführt?]»
-- **Threat Model:** erste Version zur Besprechung. Die Architektur ist eine Annahme, weil der Prototyp noch kein Backend hat.
+- **Threat Model:** Stand 14.12.2026. Konto, Login und Reservierung sind im Prototyp nicht gebaut, nur die Volumen-API läuft im Docker-Stack `api/`; die Architektur der fertigen App ist eine Annahme.

@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="930" height="700" viewBox="0 0 930 700" role="img">
+<title>Datenflussdiagramm: Konto und Login in der fertigen App</title><desc>Externe Einheiten als Rechtecke: Julia im Browser, Julias Postfach, E-Mail-Dienst, Hotline mit Support-Tool. Prozesse als Kreise: Reservierungs-Dienst, Konto-Dienst. Datenspeicher als offene Doppellinien: Cache, Datenbank. Fünf Trust Boundaries gestrichelt. Pfeile 1 bis 11 nummeriert. T12 bis T16 petrol dort, wo sie ansetzen; T1 bis T11 grau.</desc>
+<style>@font-face{font-family:'Barlow';font-weight:400;src:url('../build/fonts/Barlow-Regular.ttf')}@font-face{font-family:'Barlow';font-weight:600;src:url('../build/fonts/Barlow-SemiBold.ttf')}@font-face{font-family:'Barlow';font-weight:700;src:url('../build/fonts/Barlow-Bold.ttf')}@font-face{font-family:'Barlow Condensed';font-weight:600;src:url('../build/fonts/BarlowCondensed-SemiBold.ttf')}@font-face{font-family:'Barlow Condensed';font-weight:700;src:url('../build/fonts/BarlowCondensed-Bold.ttf')}
+text{font-family:Barlow,sans-serif;fill:#18211F;font-variant-numeric:tabular-nums lining-nums;}
+.c{font-family:'Barlow Condensed',sans-serif;}
+.halo{paint-order:stroke;stroke:#ECEFEE;stroke-width:6px;stroke-linejoin:round;}
+</style>
+<rect width="930" height="700" fill="#ECEFEE"/>
+<style>.fl{fill:none;stroke:#56615E;stroke-width:1.8}.tb{fill:none;stroke:#56615E;stroke-width:1.2;stroke-dasharray:6 5}
+.lb{paint-order:stroke;stroke:#ECEFEE;stroke-width:5px;stroke-linejoin:round}</style>
+<rect class="tb" x="16" y="14" width="534" height="118" rx="6"/>
+<text x="28.0" y="36.0" font-size="16" font-weight="600" fill="#56615E" text-anchor="start" class="lb">Julias Gerät</text>
+<text x="118.0" y="36.0" font-size="15" font-weight="500" fill="#6F7A77" text-anchor="start" class="lb">T4</text>
+<rect class="tb" x="656" y="14" width="258" height="118" rx="6"/>
+<text x="668.0" y="36.0" font-size="16" font-weight="600" fill="#56615E" text-anchor="start" class="lb">Mail-Anbieter</text>
+<text x="769.2" y="36.0" font-size="15" font-weight="500" fill="#6F7A77" text-anchor="start" class="lb">T5</text>
+<rect class="tb" x="16" y="318" width="584" height="330" rx="6"/>
+<text x="28.0" y="340.0" font-size="16" font-weight="600" fill="#56615E" text-anchor="start" class="lb">Unser Server</text>
+<rect class="tb" x="656" y="318" width="258" height="128" rx="6"/>
+<text x="668.0" y="340.0" font-size="16" font-weight="600" fill="#56615E" text-anchor="start" class="lb">Drittanbieter</text>
+<rect class="tb" x="656" y="470" width="258" height="178" rx="6"/>
+<text x="668.0" y="492.0" font-size="16" font-weight="600" fill="#56615E" text-anchor="start" class="lb">Hotline</text>
+<text x="28.0" y="300.0" font-size="15" font-weight="400" fill="#6F7A77" text-anchor="start" font-style="italic">Internet</text>
+<path class="fl" d="M170.0,116.0 L170.0,356.0"/>
+<polygon points="170.0,356.0 165.8,346.9 174.2,346.9" fill="#56615E"/>
+<path class="fl" d="M400.0,116.0 L400.0,370.0"/>
+<polygon points="400.0,370.0 395.8,360.9 404.2,360.9" fill="#56615E"/>
+<path class="fl" d="M490.0,116.0 L490.0,380.1"/>
+<polygon points="490.0,380.1 485.8,371.0 494.2,371.0" fill="#56615E"/>
+<path class="fl" d="M500.8,400.0 L680.0,400.0"/>
+<polygon points="680.0,400.0 670.9,404.2 670.9,395.8" fill="#56615E"/>
+<path class="fl" d="M210.0,370.0 L210.0,346.0 Q210.0,338.0 218.0,338.0 L620.0,338.0 Q628.0,338.0 628.0,346.0 L628.0,370.0 Q628.0,378.0 636.0,378.0 L680.0,378.0"/>
+<polygon points="680.0,378.0 670.9,382.2 670.9,373.8" fill="#56615E"/>
+<path class="fl" d="M790.0,362.0 L790.0,116.0"/>
+<polygon points="790.0,116.0 794.2,125.1 785.8,125.1" fill="#56615E"/>
+<path class="fl" d="M680.0,83.0 L530.0,83.0"/>
+<polygon points="530.0,83.0 539.1,78.8 539.1,87.2" fill="#56615E"/>
+<path class="fl" d="M150.0,480.8 L150.0,548.0"/>
+<polygon points="150.0,548.0 145.8,538.9 154.2,538.9" fill="#56615E"/>
+<path class="fl" d="M470.0,476.5 L470.0,548.0"/>
+<polygon points="470.0,548.0 465.8,538.9 474.2,538.9" fill="#56615E"/>
+<path class="fl" d="M410.0,476.5 L410.0,492.0 Q410.0,500.0 402.0,500.0 L228.0,500.0 Q220.0,500.0 220.0,508.0 L220.0,548.0"/>
+<polygon points="220.0,548.0 215.8,538.9 224.2,538.9" fill="#56615E"/>
+<path class="fl" d="M106.0,420.0 L44.0,420.0 Q36.0,420.0 36.0,428.0 L36.0,618.0 Q36.0,626.0 44.0,626.0 L432.0,626.0 Q440.0,626.0 440.0,618.0 L440.0,600.0"/>
+<polygon points="440.0,600.0 444.2,609.1 435.8,609.1" fill="#56615E"/>
+<path class="fl" d="M680.0,540.0 L648.0,540.0 Q640.0,540.0 640.0,532.0 L640.0,460.0 Q640.0,452.0 632.0,452.0 L495.4,452.0"/>
+<polygon points="495.4,452.0 504.5,447.8 504.5,456.2" fill="#56615E"/>
+<text x="182" y="160" font-size="16" text-anchor="start" class="lb"><tspan font-weight="700">2</tspan> Reservieren, ändern</text>
+<text x="182.0" y="180.0" font-size="16" font-weight="400" fill="#56615E" text-anchor="start" class="lb">HTTPS, mit Token;</text>
+<text x="182.0" y="199.0" font-size="16" font-weight="400" fill="#56615E" text-anchor="start" class="lb">ohne Konto: Mail-Link</text>
+<text x="388" y="244" font-size="16" text-anchor="end" class="lb"><tspan font-weight="700">1</tspan> Anmelden, Konto</text>
+<text x="388.0" y="263.0" font-size="16" font-weight="400" fill="#56615E" text-anchor="end" class="lb">anlegen, ändern;</text>
+<text x="388.0" y="282.0" font-size="16" font-weight="400" fill="#56615E" text-anchor="end" class="lb">HTTPS, zurück: Token</text>
+<text x="502" y="160" font-size="16" text-anchor="start" class="lb"><tspan font-weight="700">3</tspan> Passwort zurücksetzen</text>
+<text x="502.0" y="180.0" font-size="16" font-weight="400" fill="#56615E" text-anchor="start" class="lb">HTTPS, Link aus der Mail</text>
+<text x="560" y="392" font-size="16" text-anchor="middle" class="lb"><tspan font-weight="700">8</tspan> Mail</text>
+<text x="232" y="332" font-size="16" text-anchor="start" class="lb"><tspan font-weight="700">8</tspan> Mail mit Link</text>
+<text x="802" y="240" font-size="16" text-anchor="start" class="lb"><tspan font-weight="700">9</tspan> Mail</text>
+<text x="802.0" y="259.0" font-size="16" font-weight="400" fill="#56615E" text-anchor="start" class="lb">SMTP</text>
+<text x="593" y="75" font-size="16" text-anchor="middle" class="lb"><tspan font-weight="700">10</tspan> Link</text>
+<text x="140" y="510" font-size="16" text-anchor="end" class="lb"><tspan font-weight="700">6</tspan> gesperrt?</text>
+<text x="140.0" y="528.0" font-size="16" font-weight="400" fill="#56615E" text-anchor="end" class="lb">Marker da?</text>
+<text x="482" y="528" font-size="16" text-anchor="start" class="lb"><tspan font-weight="700">4</tspan> Konten</text>
+<text x="230" y="524" font-size="16" text-anchor="start" class="lb"><tspan font-weight="700">5</tspan> Zähler, Sperrliste,</text>
+<text x="230.0" y="542.0" font-size="16" font-weight="400" fill="#56615E" text-anchor="start" class="lb">Startmarker</text>
+<text x="300" y="619" font-size="16" text-anchor="start" class="lb"><tspan font-weight="700">7</tspan> Reservierungen</text>
+<text x="785" y="600" font-size="16" text-anchor="middle" class="lb"><tspan font-weight="700">11</tspan> Konto ändern</text>
+<text x="785.0" y="619.0" font-size="16" font-weight="400" fill="#56615E" text-anchor="middle" class="lb">HTTPS, Support-Login</text>
+<rect x="40" y="50" width="490" height="66" fill="#FFFFFF" stroke="#18211F" stroke-width="1.4"/>
+<text x="285.0" y="81.0" font-size="19" font-weight="600" fill="#18211F" text-anchor="middle">Julia</text>
+<text x="285.0" y="102.0" font-size="16" font-weight="400" fill="#56615E" text-anchor="middle">im Browser</text>
+<rect x="680" y="50" width="210" height="66" fill="#FFFFFF" stroke="#18211F" stroke-width="1.4"/>
+<text x="785.0" y="81.0" font-size="19" font-weight="600" fill="#18211F" text-anchor="middle">Julias Postfach</text>
+<text x="785.0" y="102.0" font-size="16" font-weight="400" fill="#56615E" text-anchor="middle">bei ihrem Anbieter</text>
+<rect x="680" y="362" width="210" height="64" fill="#FFFFFF" stroke="#18211F" stroke-width="1.4"/>
+<text x="785.0" y="392.0" font-size="19" font-weight="600" fill="#18211F" text-anchor="middle">E-Mail-Dienst</text>
+<text x="785.0" y="413.0" font-size="16" font-weight="400" fill="#56615E" text-anchor="middle">verschickt für uns</text>
+<rect x="680" y="506" width="210" height="64" fill="#FFFFFF" stroke="#18211F" stroke-width="1.4"/>
+<text x="785.0" y="536.0" font-size="19" font-weight="600" fill="#18211F" text-anchor="middle">Hotline</text>
+<text x="785.0" y="557.0" font-size="16" font-weight="400" fill="#56615E" text-anchor="middle">Support-Tool</text>
+<circle cx="170" cy="420" r="64" fill="#FFFFFF" stroke="#18211F" stroke-width="1.6"/>
+<text x="170.0" y="415.0" font-size="19" font-weight="600" fill="#18211F" text-anchor="middle">Reservie-</text>
+<text x="170.0" y="437.0" font-size="19" font-weight="600" fill="#18211F" text-anchor="middle">rungs-Dienst</text>
+<circle cx="440" cy="420" r="64" fill="#FFFFFF" stroke="#18211F" stroke-width="1.6"/>
+<text x="440.0" y="415.0" font-size="19" font-weight="600" fill="#18211F" text-anchor="middle">Konto-</text>
+<text x="440.0" y="437.0" font-size="19" font-weight="600" fill="#18211F" text-anchor="middle">Dienst</text>
+<path d="M80,550 H260 M80,600 H260" stroke="#18211F" stroke-width="1.6"/>
+<rect x="80" y="551" width="180" height="48" fill="#FFFFFF" opacity="0.55"/>
+<text x="170.0" y="573.0" font-size="19" font-weight="600" fill="#18211F" text-anchor="middle">Cache</text>
+<text x="170.0" y="592.0" font-size="16" font-weight="400" fill="#56615E" text-anchor="middle">Zähler, Sperrliste</text>
+<path d="M350,550 H530 M350,600 H530" stroke="#18211F" stroke-width="1.6"/>
+<rect x="350" y="551" width="180" height="48" fill="#FFFFFF" opacity="0.55"/>
+<text x="440.0" y="573.0" font-size="19" font-weight="600" fill="#18211F" text-anchor="middle">Datenbank</text>
+<text x="440.0" y="592.0" font-size="16" font-weight="400" fill="#56615E" text-anchor="middle">Konten, Reservierungen</text>
+<circle cx="400" cy="146" r="6" fill="#0D5566" stroke="#ECEFEE" stroke-width="2"/>
+<text x="390.0" y="152.0" font-size="17" font-weight="700" fill="#0D5566" text-anchor="end" class="lb">T12</text>
+<circle cx="400" cy="180" r="6" fill="#0D5566" stroke="#ECEFEE" stroke-width="2"/>
+<text x="390.0" y="186.0" font-size="17" font-weight="700" fill="#0D5566" text-anchor="end" class="lb">T16</text>
+<circle cx="170" cy="236" r="6" fill="#0D5566" stroke="#ECEFEE" stroke-width="2"/>
+<text x="160.0" y="242.0" font-size="17" font-weight="700" fill="#0D5566" text-anchor="end" class="lb">T13</text>
+<circle cx="170" cy="270" r="6" fill="#0D5566" stroke="#ECEFEE" stroke-width="2"/>
+<text x="160.0" y="276.0" font-size="17" font-weight="700" fill="#0D5566" text-anchor="end" class="lb">T14</text>
+<circle cx="640" cy="500" r="6" fill="#0D5566" stroke="#ECEFEE" stroke-width="2"/>
+<text x="632.0" y="506.0" font-size="17" font-weight="700" fill="#0D5566" text-anchor="end" class="lb">T15</text>
+<text x="390.0" y="214.0" font-size="15" font-weight="500" fill="#6F7A77" text-anchor="end" class="lb">T1, T3</text>
+<text x="482.0" y="236.0" font-size="15" font-weight="500" fill="#6F7A77" text-anchor="end" class="lb">T2, T6</text>
+<text x="160.0" y="306.0" font-size="15" font-weight="500" fill="#6F7A77" text-anchor="end" class="lb">T7, T8</text>
+<text x="508.0" y="372.0" font-size="15" font-weight="500" fill="#6F7A77" text-anchor="start" class="lb">T9</text>
+<text x="268.0" y="580.0" font-size="15" font-weight="500" fill="#6F7A77" text-anchor="start" class="lb">T10</text>
+<text x="538.0" y="580.0" font-size="15" font-weight="500" fill="#6F7A77" text-anchor="start" class="lb">T11</text>
+<rect x="16" y="664" width="22" height="16" fill="#FFFFFF" stroke="#18211F" stroke-width="1.2"/>
+<text x="46.0" y="678.0" font-size="15" font-weight="400" fill="#56615E" text-anchor="start">Person oder fremdes System</text>
+<circle cx="263.640625" cy="672" r="9" fill="#FFFFFF" stroke="#18211F" stroke-width="1.2"/>
+<text x="280.6" y="678.0" font-size="15" font-weight="400" fill="#56615E" text-anchor="start">unser Prozess</text>
+<path d="M393.609375,664 h24 M393.609375,680 h24" stroke="#18211F" stroke-width="1.4"/>
+<text x="425.6" y="678.0" font-size="15" font-weight="400" fill="#56615E" text-anchor="start">Datenspeicher</text>
+<path d="M542.140625,672 h28" class="tb"/>
+<text x="578.1" y="678.0" font-size="15" font-weight="400" fill="#56615E" text-anchor="start">Trust Boundary</text>
+<circle cx="705.28125" cy="672" r="6" fill="#0D5566"/>
+<text x="717.3" y="678.0" font-size="15" font-weight="400" fill="#56615E" text-anchor="start">T12–T16 setzt hier an</text>
+</svg>

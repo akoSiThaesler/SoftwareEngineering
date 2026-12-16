@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1456" height="680" viewBox="0 0 1456 680" role="img">
+<title>SDLC nach Rollen: KI-Agent, Pipeline, Mensch</title><desc>Drei Bahnen: KI-Agent, Pipeline, Mensch. Eine petrolfarbene Linie zeigt den Pull Request für T12 von Plan bis Monitor. Ein Mensch schreibt oder genehmigt an G1 den Test zum Abuse Case, bevor Code entsteht. Die KI schreibt den Code; G2 und G3 prüft die Pipeline. Nur Login- und Konto-Code liest an G2 zusätzlich ein Mensch. Der Alarm aus Monitor wird ein neues Ticket in Plan.</desc>
+<style>@font-face{font-family:'Barlow';font-weight:400;src:url('../build/fonts/Barlow-Regular.ttf')}@font-face{font-family:'Barlow';font-weight:600;src:url('../build/fonts/Barlow-SemiBold.ttf')}@font-face{font-family:'Barlow';font-weight:700;src:url('../build/fonts/Barlow-Bold.ttf')}@font-face{font-family:'Barlow Condensed';font-weight:600;src:url('../build/fonts/BarlowCondensed-SemiBold.ttf')}@font-face{font-family:'Barlow Condensed';font-weight:700;src:url('../build/fonts/BarlowCondensed-Bold.ttf')}
+text{font-family:Barlow,sans-serif;fill:#18211F;font-variant-numeric:tabular-nums lining-nums;}
+.c{font-family:'Barlow Condensed',sans-serif;}
+.halo{paint-order:stroke;stroke:#ECEFEE;stroke-width:6px;stroke-linejoin:round;}
+</style>
+<rect width="1456" height="680" fill="#ECEFEE"/>
+<text x="199.0" y="28.0" font-size="25" font-weight="600" fill="#18211F" text-anchor="middle" class="c">Plan</text>
+<text x="406.5" y="28.0" font-size="25" font-weight="600" fill="#18211F" text-anchor="middle" class="c">Code</text>
+<text x="619.0" y="28.0" font-size="25" font-weight="600" fill="#18211F" text-anchor="middle" class="c">Build</text>
+<text x="779.0" y="28.0" font-size="25" font-weight="600" fill="#18211F" text-anchor="middle" class="c">Test</text>
+<text x="934.0" y="28.0" font-size="25" font-weight="600" fill="#18211F" text-anchor="middle" class="c">Release</text>
+<text x="1091.5" y="28.0" font-size="25" font-weight="600" fill="#18211F" text-anchor="middle" class="c">Deploy</text>
+<text x="1234.0" y="28.0" font-size="25" font-weight="600" fill="#18211F" text-anchor="middle" class="c">Operate</text>
+<text x="1374.0" y="28.0" font-size="25" font-weight="600" fill="#18211F" text-anchor="middle" class="c">Monitor</text>
+<path d="M274,40 V572" stroke="#D6DDDA" stroke-width="1"/>
+<path d="M539,40 V572" stroke="#D6DDDA" stroke-width="1"/>
+<path d="M699,40 V572" stroke="#D6DDDA" stroke-width="1"/>
+<path d="M859,40 V572" stroke="#D6DDDA" stroke-width="1"/>
+<path d="M1009,40 V572" stroke="#D6DDDA" stroke-width="1"/>
+<path d="M1174,40 V572" stroke="#D6DDDA" stroke-width="1"/>
+<path d="M1294,40 V572" stroke="#D6DDDA" stroke-width="1"/>
+<path d="M0,40 H1456" stroke="#C9D1CE" stroke-width="1.2"/>
+<path d="M0,150 H1456" stroke="#C9D1CE" stroke-width="1.2"/>
+<path d="M0,400 H1456" stroke="#C9D1CE" stroke-width="1.2"/>
+<path d="M0,572 H1456" stroke="#C9D1CE" stroke-width="1.2"/>
+<polygon points="10,63.5 17.5,71 10,78.5 2.5,71" fill="#ECEFEE" stroke="#18211F" stroke-width="1.7"/>
+<text x="26.0" y="78.0" font-size="25" font-weight="600" fill="#18211F" text-anchor="start" class="c">KI-Agent</text>
+<rect x="4.4" y="175.4" width="11.2" height="11.2" fill="#ECEFEE" stroke="#18211F" stroke-width="1.7"/>
+<text x="26.0" y="188.0" font-size="25" font-weight="600" fill="#18211F" text-anchor="start" class="c">Pipeline</text>
+<circle cx="10" cy="431" r="6.2" fill="#ECEFEE" stroke="#18211F" stroke-width="1.7"/>
+<text x="26.0" y="438.0" font-size="25" font-weight="600" fill="#18211F" text-anchor="start" class="c">Mensch</text>
+<circle cx="145" cy="420" r="6.2" fill="#18211F" stroke="#18211F" stroke-width="1.7"/>
+<text x="160.0" y="426.0" font-size="18" font-weight="600" fill="#0D5566" text-anchor="start">Abuse Cases</text>
+<text x="160.0" y="448.0" font-size="18" font-weight="600" fill="#0D5566" text-anchor="start">T12–T16</text>
+<polygon points="323,56.5 330.5,64 323,71.5 315.5,64" fill="#ECEFEE" stroke="#18211F" stroke-width="1.7"/>
+<text x="338.0" y="70.0" font-size="18" font-weight="600" fill="#0D5566" text-anchor="start">kleiner Pull Request,</text>
+<text x="338.0" y="92.0" font-size="18" font-weight="600" fill="#0D5566" text-anchor="start">ein Ticket</text>
+<rect x="317.4" y="166.4" width="11.2" height="11.2" fill="#ECEFEE" stroke="#18211F" stroke-width="1.7"/>
+<text x="338.0" y="178.0" font-size="18" font-weight="400" fill="#18211F" text-anchor="start">Suche nach</text>
+<text x="338.0" y="200.0" font-size="18" font-weight="400" fill="#18211F" text-anchor="start">Passwörtern,</text>
+<text x="338.0" y="222.0" font-size="18" font-weight="400" fill="#18211F" text-anchor="start">Code-Scan</text>
+<rect x="550.4" y="166.4" width="11.2" height="11.2" fill="#18211F" stroke="#18211F" stroke-width="1.7"/>
+<text x="571.0" y="178.0" font-size="18" font-weight="400" fill="#18211F" text-anchor="start">automatische</text>
+<text x="571.0" y="200.0" font-size="18" font-weight="400" fill="#18211F" text-anchor="start">Tests</text>
+<rect x="710.4" y="166.4" width="11.2" height="11.2" fill="#18211F" stroke="#18211F" stroke-width="1.7"/>
+<text x="731.0" y="178.0" font-size="18" font-weight="400" fill="#18211F" text-anchor="start">Browser-Tests</text>
+<rect x="710.4" y="198.4" width="11.2" height="11.2" fill="#ECEFEE" stroke="#18211F" stroke-width="1.7"/>
+<text x="731.0" y="210.0" font-size="18" font-weight="600" fill="#0D5566" text-anchor="start">Kettentests</text>
+<text x="731.0" y="232.0" font-size="18" font-weight="600" fill="#0D5566" text-anchor="start">T12–T16</text>
+<rect x="870.4" y="166.4" width="11.2" height="11.2" fill="#ECEFEE" stroke="#18211F" stroke-width="1.7"/>
+<text x="891.0" y="178.0" font-size="18" font-weight="400" fill="#18211F" text-anchor="start">Checkliste</text>
+<text x="891.0" y="200.0" font-size="18" font-weight="400" fill="#18211F" text-anchor="start">automatisch</text>
+<text x="891.0" y="222.0" font-size="18" font-weight="400" fill="#18211F" text-anchor="start">geprüft</text>
+<rect x="1020.4" y="166.4" width="11.2" height="11.2" fill="#ECEFEE" stroke="#18211F" stroke-width="1.7"/>
+<text x="1041.0" y="178.0" font-size="18" font-weight="400" fill="#18211F" text-anchor="start">erst wenige</text>
+<text x="1041.0" y="200.0" font-size="18" font-weight="400" fill="#18211F" text-anchor="start">Nutzer, bei</text>
+<text x="1041.0" y="222.0" font-size="18" font-weight="400" fill="#18211F" text-anchor="start">Fehler zurück</text>
+<circle cx="1191" cy="420" r="6.2" fill="#ECEFEE" stroke="#18211F" stroke-width="1.7"/>
+<text x="1206.0" y="426.0" font-size="18" font-weight="400" fill="#18211F" text-anchor="start">Notfallablauf Übernahme</text>
+<rect x="1305.4" y="166.4" width="11.2" height="11.2" fill="#ECEFEE" stroke="#18211F" stroke-width="1.7"/>
+<text x="1326.0" y="178.0" font-size="18" font-weight="600" fill="#0D5566" text-anchor="start">Alarm:</text>
+<text x="1326.0" y="200.0" font-size="18" font-weight="600" fill="#0D5566" text-anchor="start">Adresswechsel,</text>
+<text x="1326.0" y="222.0" font-size="18" font-weight="600" fill="#0D5566" text-anchor="start">dann Reset</text>
+<path d="M128,462 H294 q10,0 10,-10 V150 q0,-10 10,-10 H499 q10,0 10,10 V240 q0,10 10,10 H1444" fill="none" stroke="#0D5566" stroke-width="4" stroke-linejoin="round"/>
+<path d="M1444,250 q8,0 8,8 V582 q0,8 -8,8 H136 q-8,0 -8,-8 V478" fill="none" stroke="#0D5566" stroke-width="2" stroke-dasharray="7 5"/>
+<polygon points="128.0,468.0 132.2,477.1 123.8,477.1" fill="#0D5566"/>
+<text x="1434.0" y="580.0" font-size="17" font-weight="600" fill="#0D5566" text-anchor="end" class="halo">Alarm wird Ticket</text>
+<circle cx="145" cy="462" r="6.5" fill="#0D5566"/>
+<circle cx="323" cy="140" r="6.5" fill="#0D5566"/>
+<circle cx="716" cy="250" r="6.5" fill="#0D5566"/>
+<circle cx="1311" cy="250" r="6.5" fill="#0D5566"/>
+<text x="158.0" y="486.0" font-size="17" font-weight="700" fill="#0D5566" text-anchor="start" class="halo">T12</text>
+<rect x="270.5" y="442" width="7" height="40" fill="#18211F"/>
+<circle cx="261.3671875" cy="499" r="6.2" fill="#ECEFEE" stroke="#18211F" stroke-width="1.7"/>
+<text x="283.0" y="506.0" font-size="26" font-weight="700" fill="#18211F" text-anchor="middle" class="c">G1</text>
+<text x="284.0" y="530.0" font-size="20" font-weight="400" fill="#18211F" text-anchor="middle">Test zum Abuse Case freigegeben</text>
+<path d="M204.0859375,547 h11" stroke="#56615E" stroke-width="1.6" fill="none"/>
+<polygon points="219.1,547.0 212.6,550.0 212.6,544.0" fill="#56615E"/>
+<text x="294.0" y="553.0" font-size="20" font-weight="600" fill="#18211F" text-anchor="middle">kein KI-Auftrag</text>
+<rect x="535.5" y="230" width="7" height="40" fill="#18211F"/>
+<rect x="518.99375" y="281.4" width="11.2" height="11.2" fill="#ECEFEE" stroke="#18211F" stroke-width="1.7"/>
+<text x="548.0" y="294.0" font-size="26" font-weight="700" fill="#18211F" text-anchor="middle" class="c">G2</text>
+<text x="439.0" y="318.0" font-size="20" font-weight="400" fill="#18211F" text-anchor="middle">Pull Request klein, alle</text>
+<text x="439.0" y="341.0" font-size="20" font-weight="400" fill="#18211F" text-anchor="middle">Tests grün, Scans sauber</text>
+<path d="M378.7265625,358 h11" stroke="#56615E" stroke-width="1.6" fill="none"/>
+<polygon points="393.7,358.0 387.2,361.0 387.2,355.0" fill="#56615E"/>
+<text x="449.0" y="364.0" font-size="20" font-weight="600" fill="#18211F" text-anchor="middle">kein Merge</text>
+<rect x="855.5" y="230" width="7" height="40" fill="#18211F"/>
+<rect x="839.0171875" y="281.4" width="11.2" height="11.2" fill="#ECEFEE" stroke="#18211F" stroke-width="1.7"/>
+<text x="868.0" y="294.0" font-size="26" font-weight="700" fill="#18211F" text-anchor="middle" class="c">G3</text>
+<text x="859.0" y="318.0" font-size="20" font-weight="400" fill="#18211F" text-anchor="middle">alle Tests grün, keine schwere</text>
+<text x="859.0" y="341.0" font-size="20" font-weight="400" fill="#18211F" text-anchor="middle">Lücke, Image mit</text>
+<text x="859.0" y="364.0" font-size="20" font-weight="400" fill="#18211F" text-anchor="middle">Herkunftsnachweis</text>
+<path d="M790.96875,381 h11" stroke="#56615E" stroke-width="1.6" fill="none"/>
+<polygon points="806.0,381.0 799.5,384.0 799.5,378.0" fill="#56615E"/>
+<text x="869.0" y="387.0" font-size="20" font-weight="600" fill="#18211F" text-anchor="middle">kein Release</text>
+<path d="M579,250 V448" fill="none" stroke="#0D5566" stroke-width="2"/>
+<polygon points="579.0,454.0 575.4,446.2 582.6,446.2" fill="#0D5566"/>
+<circle cx="593" cy="466" r="6.2" fill="#ECEFEE" stroke="#18211F" stroke-width="1.7"/>
+<text x="607.0" y="472.0" font-size="18" font-weight="600" fill="#18211F" text-anchor="start">nur Login-/Konto-Code:</text>
+<text x="607.0" y="494.0" font-size="18" font-weight="400" fill="#18211F" text-anchor="start">Mensch prüft diese Dateien</text>
+<path d="M0,608 H1456" stroke="#C9D1CE" stroke-width="1.2"/>
+<text x="2.0" y="642.0" font-size="18" font-weight="600" fill="#18211F" text-anchor="start">Über alle Phasen</text>
+<circle cx="168.140625" cy="636" r="6.2" fill="#18211F" stroke="#18211F" stroke-width="1.7"/>
+<text x="183.1" y="642.0" font-size="18" font-weight="400" fill="#18211F" text-anchor="start">Prompt ohne Passwörter und Kundendaten</text>
+<path d="M533.125,625 v22" stroke="#C9D1CE" stroke-width="1.2"/>
+<circle cx="556.125" cy="636" r="6.2" fill="#ECEFEE" stroke="#18211F" stroke-width="1.7"/>
+<text x="571.1" y="642.0" font-size="18" font-weight="400" fill="#18211F" text-anchor="start">Security Champion</text>
+<path d="M736.578125,625 v22" stroke="#C9D1CE" stroke-width="1.2"/>
+<circle cx="759.578125" cy="636" r="6.2" fill="#ECEFEE" stroke="#18211F" stroke-width="1.7"/>
+<text x="774.6" y="642.0" font-size="18" font-weight="400" fill="#18211F" text-anchor="start">Schwachstellen-Management</text>
+<circle cx="9" cy="661" r="6.2" fill="#18211F" stroke="#18211F" stroke-width="1.7"/>
+<circle cx="27" cy="661" r="6.2" fill="#ECEFEE" stroke="#18211F" stroke-width="1.7"/>
+<text x="42.0" y="666.0" font-size="16" font-weight="400" fill="#56615E" text-anchor="start">gefüllt: umgesetzt, hohl: geplant</text>
+<path d="M298.640625,661 h34" stroke="#0D5566" stroke-width="4"/>
+<circle cx="315.640625" cy="661" r="5.5" fill="#0D5566"/>
+<text x="342.6" y="666.0" font-size="16" font-weight="700" fill="#0D5566" text-anchor="start">T12</text>
+</svg>

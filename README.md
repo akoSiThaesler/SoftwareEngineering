@@ -11,6 +11,9 @@ Prototyp und Dokumentation zum Programmentwurf im Modul Advanced Software Engine
 | `docs/app/` | Der Prototyp: eine einzelne HTML-Datei ohne Build-Schritt. Volumen-API und Reservierung sind simuliert. |
 | `docs/ux/` | Persona und Szenario, eigener Cognitive Walkthrough mit Screenshots, Testplan für den Usability-Test, Vorher-Nachher von v1 zu v2 mit Bildern, Anleitung zum Vorführen der Pflichtfälle. |
 | `docs/threat-model/` | Threat Model zum Schwerpunkt Benutzerkonten und Login: Datenflussdiagramm der fertigen App, fünf Szenarien aus unserem Produkt und elf klassische Bedrohungen mit Massnahmen, SDLC-Skizze, beide Präsentationen, dazu eine interaktive Fassung des Diagramms (noch ohne Hotline und T12 bis T16). |
+| `docs/praesentation/` | Die Modulpräsentation vom 18.12.2026 als PDF (11 Folien). |
+| `api/` | Docker-Stack, der den Prototyp mit der echten Volumen-API verbindet (Caddy davor). |
+| `devops/traefik-poc/` | DevOps-Teil: Traefik als Reverse-Proxy vor der Volumen-API, mit TLS, Login, Rate-Limit und Prüfskript. Die API selbst liegt in [math-formulas](https://github.com/akoSiThaesler/math-formulas). |
 | `tools/` | Skripte für Datenflussdiagramm, SDLC-Bild und beide Präsentationen (`deckkit.py` hält die gemeinsamen Bausteine), und die Beschreibung der interaktiven Fassung; `vorher-nachher.mjs` erzeugt die Bildpaare für Vorher-Nachher (v1 aus Commit `2d8b39e`, v2 aus dem Arbeitsstand). |
 | `tests/` | Browser-Prüfungen des Prototyps mit Playwright. |
 

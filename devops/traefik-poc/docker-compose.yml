@@ -1,0 +1,34 @@
+# Traefik-PoC vor math-formulas. Start: ./start.sh (Projektname ase-traefik).
+# Image-Tag ist ueberschreibbar: API_IMAGE=math-formulas:v1.1 ./start.sh
+name: ase-traefik
+
+services:
+  traefik:
+    image: traefik:v3.6.25            # gepinnt, per docker pull bestaetigt (Digest in README)
+    restart: unless-stopped
+    command: ["--configFile=/etc/traefik/traefik.yml"]
+    ports:                            # alles nur auf 127.0.0.1
+      - "127.0.0.1:${HTTP_PORT:-18080}:8000"
+      - "127.0.0.1:${HTTPS_PORT:-18443}:8443"
+      - "127.0.0.1:${ADMIN_PORT:-19000}:9000"   # Admin-Entrypoint: /q/*, Dashboard
+    volumes:
+      - ./traefik.yml:/etc/traefik/traefik.yml:ro
+      - ./dynamic:/etc/traefik/dynamic:ro
+      - ./certs:/certs:ro
+    networks: [edge, backend]
+    user: "${PUID:-1000}:${PGID:-1000}"   # kein root im Proxy; Ports > 1024, daher keine Capability noetig
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    depends_on: [api]
+
+  api:                                # unveraendertes Image aus main, kein Port, kein Label
+    image: ${API_IMAGE:-math-formulas:v1.1-main}
+    restart: unless-stopped
+    networks: [backend]               # nur internes Netz
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+networks:
+  edge: {}
+  backend:
+    internal: true                    # kein Weg ins Internet, kein Port-Publishing
